@@ -1,0 +1,458 @@
+# Portfolio Website PRD — Quest Log
+
+Owner: Alejandro Luque Reigal · Draft for handoff to a coding agent · Stack: React + TypeScript + Vite + Tailwind · Static site, no backend
+
+## Progress tracker (build checklist)
+
+Tick items here as you finish them. The rules for each task are in section 18.
+
+Work in milestones and commit after each. Tick items as they are done.
+
+**M0 — Setup**
+
+- [ ] Vite + React + TypeScript project, ESLint, Prettier, Vitest
+- [ ] Tailwind with the color tokens as CSS variables
+- [ ] Self-hosted fonts
+- [ ] GitHub repo and a CI workflow that runs lint, typecheck, tests and build
+
+**M1 — Theme and shell**
+
+- [ ] Dark/light tokens, `data-theme`, system default, saved choice, no flash on load
+- [ ] EN/ES context and switch, `<html lang>` updates
+- [ ] Desktop shell: About column + main area; responsive switch to the mobile layout
+
+**M2 — Data and timeline**
+
+- [ ] `Entry` type and `entries.ts` with real content (replace every placeholder)
+- [ ] `lib/timeline.ts`: scale, min height, sub-lane layout, with unit tests for overlap, 1-week item, same-month items, ongoing and planned
+- [ ] Timeline view with three lanes, year axis, solid cards, dashed planned card
+
+**M3 — Details**
+
+- [ ] Selection state synced with `#id` in the URL
+- [ ] Drawer (Timeline view) and permanent panel (List view)
+- [ ] Legendary/Common loot, screenshots, store and GitHub buttons
+- [ ] List view with colored left border and type labels; Timeline/List choice remembered
+
+**M4 — Mobile**
+
+- [ ] Collapsed About accordion, button row with icons, 44px tap targets
+- [ ] Grouped list and bottom sheet
+
+**M5 — Contact**
+
+- [ ] Email button, copy icon with confirmation, visible address, runtime-built address
+- [ ] CV download per language, GitHub and LinkedIn links
+
+**M6 — Quality**
+
+- [ ] Keyboard and screen-reader pass, focus handling in drawer/sheet
+- [ ] Contrast check for every color pair in both themes
+- [ ] Lighthouse 90+ across the board; images compressed
+- [ ] Meta tags, Open Graph image, favicon, `robots.txt`
+- [ ] Edge cases: 320px width, long Spanish strings, entry without screenshots, very long title
+
+**M7 — Deploy**
+
+- [ ] Deploy workflow green on `main`
+- [ ] Live URL works, HTTPS on, both languages and both themes verified on a real phone
+- [ ] URL added to LinkedIn, CV and GitHub profile README
+
+## 1. Goal and context
+
+A personal portfolio that recruiters and hiring managers can skim in under a minute. The owner is a Senior Mobile Engineer (Flutter/Dart, React Native, learning Kotlin/Spring). The site replaces "paste my GitHub link" with a clear story: jobs, side projects and training on one interactive timeline, plus contact buttons.
+
+**Success criteria**
+
+- Main content visible in under 2 seconds on a mid-range phone.
+- Lighthouse 90+ in Performance, Accessibility, Best Practices and SEO.
+- WCAG 2.1 AA contrast and full keyboard use.
+- English and Spanish, light and dark, desktop and mobile.
+- Content editable by changing one data file, with no code changes.
+
+**Users**
+
+- Recruiters (30–60 seconds, mostly mobile): want name, role, stack, CV, email.
+- Engineers/hiring managers: want projects, tech used, repo and store links.
+
+## 2. Scope
+
+**In scope:** About column, proportional timeline, grouped list, detail panel/drawer/sheet, EN/ES switch, dark/light toggle, email button with copy, CV download, GitHub and LinkedIn links, screenshots per project, deployment with CI.
+
+**Out of scope (for now):** blog, CMS, contact form, backend, analytics, authentication, animations beyond simple transitions.
+
+## 3. Design reference
+
+The approved mockups are in the Claude design canvas "Quest Log Portfolio – Mockups" (desktop timeline, drawer open, desktop list, mobile list, mobile sheet, light desktop, light mobile). If the agent cannot open it, use the specs below.
+
+**Concept:** a quest log. Jobs are **Campaigns**, projects are **Side quests**, education is **Training**. Use the words as labels, but keep content easy to read.
+
+**Type colors** (never use color alone: always pair with shape and text label)
+
+| Type | Shape | Dark mode | Light mode (fill) | Light mode (text/borders) |
+| --- | --- | --- | --- | --- |
+| Campaign (jobs, main accent) | ● | #E8B04A | #E8B04A | #9A6410 |
+| Side quest (projects) | ◆ | #3FB8A0 | #3FB8A0 | #17806A |
+| Training (education) | ▲ | #9C86F0 | #9C86F0 | #6D55D6 |
+
+**Surface tokens**
+
+| Token | Dark | Light |
+| --- | --- | --- |
+| Page background | #15131C | #EFE8DA |
+| Card/panel | #1F1C2A | #F7F5EF |
+| Border | #34304A | #D6CDB8 |
+| Text | #EDE6D6 | #1B1A22 |
+| Muted text | #A39FB0 | #5E5B6B |
+| Text on colored fills | #15131C | #1B1A22 |
+
+**Typography:** headings Space Grotesk (500/700), body Inter (400/500/600). Self-host with `@fontsource` packages instead of Google Fonts (faster, no third-party request).
+
+**Light mode rule:** bright gold/green/violet are used as fills with dark text. For any thin text, outline or chip on a light surface, use the darker variants in the table above.
+
+All contrast pairs must be verified with a contrast checker; the values above are estimates.
+
+## 4. Screens and behavior
+
+### 4.1 Desktop layout (1280px reference)
+
+- **Left column (about 260–280px, always visible):** EN/ES switch and theme toggle on top, avatar (initials), name, title, short bio with "Read more" expander, stack in three tiers (Main / Also worked with / Learning), `Email me` button + copy icon + visible address, CV (PDF), GitHub, LinkedIn.
+- **Main area:** title "Quest log", a `Timeline | List` switch, then the active view.
+- **Timeline view (default):** years on the left axis (newest at the top), three lanes: Campaigns, Side quests, Training. Cards are solid color blocks with dark text. Card height is proportional to duration.
+- **Detail in Timeline view:** clicking a card opens a slide-over drawer on the right (about 380px) that overlays the lanes, so the layout never shifts. The selected card stays highlighted. Esc or the close button closes it.
+- **List view:** a narrower chronological list with year headers, plus a permanent info panel column on the right (about 380px) showing the selected item. List rows are neutral cards with a colored left border and a small same-color label (`● CAMPAIGN`, `◆ SIDE QUEST`, `▲ TRAINING`), main tech chips and a duration pill. The first/most recent item is selected by default.
+- The choice Timeline/List is remembered.
+
+### 4.2 Mobile layout (390px reference)
+
+- Top bar with EN/ES switch and theme toggle.
+- Avatar, name, title, then a collapsed "About me" accordion (bio, stack tiers, address text).
+- Button row: `Email me` (primary), copy icon, CV, GitHub icon, LinkedIn icon. All tap targets at least 44px.
+- One grouped list only (no timeline, no filters), same neutral cards with colored left border and type label, year headers, duration pill.
+- Tapping a card opens a bottom sheet with the details (swipe handle, close button, focus trapped).
+
+### 4.3 Detail content (panel, drawer and sheet)
+
+For apps on a store: screenshot strip, one-line summary, **Legendary loot** (the 1–3 core technologies, in the type's highlight style) and **Common loot** (everything else), store and GitHub buttons. For repo-only projects: GitHub button and optionally an architecture diagram. For jobs: dates, org, 2–3 highlights, loot.
+
+## 5. Timeline algorithm
+
+- Scale: 4px per month (48px per year). `top = (maxDate − endDate) × scale`, `height = max(duration × scale, 36px)`.
+- **Minimum height 36px** so a one-week item still shows its title on one line.
+- **Overlaps inside a lane:** group items whose intervals overlap and place them side by side in sub-lanes (interval-graph coloring). Width is 100% divided by the number of sub-lanes in the group.
+- **Ongoing items** have no end date and end at today. **Planned items** (`status: planned`) render as a dashed outline with no fill.
+- **Tall cards** (above about 120px) show 2–3 highlights inside; shorter cards show title only. Titles stay visible while scrolling (sticky).
+- Long empty gaps stay literal for now. Optional later: compress gaps with a "···" break.
+- Keep this logic in pure functions (`layoutLane`, `monthsBetween`) so they are unit-tested.
+
+## 6. Data model
+
+All content lives in one typed file (`src/data/entries.ts`) with both languages. No code changes needed to add an entry.
+
+```ts
+type EntryType = 'campaign' | 'sidequest' | 'training';
+type Status = 'done' | 'ongoing' | 'planned';
+type L10n = { en: string; es: string };
+
+interface Entry {
+  id: string;                 // used in the URL hash, e.g. #pitwall
+  type: EntryType;
+  status: Status;
+  title: L10n;
+  org?: string;               // company, school or platform
+  start: string;              // 'YYYY-MM'
+  end?: string;               // omit when ongoing or planned
+  summary: L10n;              // one line
+  highlights?: { en: string[]; es: string[] };
+  tech: { legendary: string[]; common: string[] };
+  links?: { playStore?: string; github?: string; demo?: string };
+  screenshots?: { src: string; alt: L10n; w: number; h: number }[];
+}
+```
+
+Example:
+
+```ts
+{
+  id: 'senior-flutter',
+  type: 'campaign',
+  status: 'done',
+  title: { en: 'Senior Flutter Developer', es: 'Desarrollador Flutter Senior' },
+  org: 'Dots · Memories',
+  start: '2025-01',
+  summary: { en: '[ONE LINE]', es: '[UNA LÍNEA]' },
+  highlights: { en: ['[ACHIEVEMENT]'], es: ['[LOGRO]'] },
+  tech: { legendary: ['Flutter', 'Bloc / Cubit'], common: ['GetIt', 'Freezed', 'go_router', 'Firebase'] },
+}
+```
+
+Placeholders such as `[COMPANY]`, `[DATES]` and `[1-WEEK PROJECT]` in the mockups must be replaced with real content. Mark unknown fields `TODO` in code and never invent facts.
+
+## 7. Technologies and why
+
+| Technology | Why it is here |
+| --- | --- |
+| **React + TypeScript + Vite** | Matches the owner's React Native job targets and gives web credibility. Vite builds fast and outputs a static folder. |
+| **Tailwind CSS** | Quick, consistent styling. Define the color tokens above as CSS variables and map them in the Tailwind config. |
+| **CSS variables + `data-theme`** | Dark/light switching without re-rendering. Follow `prefers-color-scheme` by default, let the toggle override it, and save the choice in `localStorage`. |
+| **Inline script in `<head>`** | Sets `data-theme` before first paint, which avoids a flash of the wrong theme. |
+| **Simple i18n (typed dictionaries + React context)** | Only two languages, so avoid a heavy library. Detect `navigator.language`, save the choice, update `<html lang>`, `<title>` and meta description on switch. |
+| **Hash navigation (`#id`)** | No router needed. Opening `#pitwall` selects that entry; selecting an entry updates the hash so links are shareable. Never put private values in the hash. |
+| **Framer Motion (optional)** | Only for the drawer/sheet transition. Respect `prefers-reduced-motion`; CSS transitions are fine if it adds weight. |
+| **@fontsource (Space Grotesk, Inter)** | Self-hosted fonts, `font-display: swap`, no third-party requests. |
+| **Inline SVG icons** | GitHub, LinkedIn, copy, sun/moon. No icon library needed. |
+| **Vitest + React Testing Library** | Unit-test the timeline layout functions, date helpers and the i18n/theme hooks. |
+| **Playwright (optional)** | A smoke test: page loads, toggle theme, switch language, open an entry, copy email. |
+| **ESLint + Prettier + `tsc --noEmit`** | Keep the code consistent and typed; run in CI. |
+| **GitHub Actions** | Lint, typecheck, test, build and deploy on every push to `main`. |
+| **Images in WebP** | Compress screenshots, set width/height, lazy-load (`loading="lazy"`), always write alt text. |
+
+Do not add dependencies beyond this list without asking the owner.
+
+## 8. Email, CV and links
+
+Small details that matter:
+
+- **`Email me` button:** a `mailto:` link with a prefilled subject (`encodeURIComponent`), for example "Hello from your portfolio". Label it "Email Alejandro" for screen readers.
+- **Copy icon next to it:** `navigator.clipboard.writeText(address)`; if the Clipboard API is unavailable, fall back to a hidden `<textarea>` and `document.execCommand('copy')`. Show "Copied" for 1–2 seconds and announce it in an `aria-live="polite"` region.
+- **Visible address as text (desktop About column, and inside the expanded About on mobile):** some recruiters paste the address into their tracker, and some browsers have no mail app, so `mailto:` alone often fails.
+- **Spam protection:** do not write the full address in the static HTML. Build it at runtime from two parts (for example `user` + `@` + `domain`, stored in an env var or constant). This stops simple scrapers but not bots that run JavaScript, so use a dedicated address for job applications.
+- **CV:** a PDF download button. Keep `cv-en.pdf` and `cv-es.pdf` in `public/` and serve the one matching the active language.
+- **GitHub and LinkedIn:** icon links with `aria-label`s and `rel="noopener noreferrer"` when opening in a new tab.
+
+## 9. Accessibility
+
+- Every timeline card and list row is a real `<button>` with `aria-pressed` or `aria-selected`; visible focus ring.
+- Drawer and sheet: `role="dialog"`, focus moves in on open and returns on close, Esc closes, background not focusable while open.
+- Type is always shown by shape and text label as well as color (for color-blind visitors).
+- Respect `prefers-reduced-motion`.
+- Check at 320px width, at 200% zoom, with keyboard only and with a screen reader.
+
+## 10. Performance and SEO
+
+- Static build only. Target a small bundle (no heavy libraries) and lazy-load screenshots.
+- Meta title and description (EN/ES), canonical URL, Open Graph and Twitter card image (1200×630), favicon, `robots.txt` and a one-line sitemap.
+- Optional JSON-LD `Person` schema.
+- No analytics at first. If added later, choose a privacy-friendly one.
+
+## 11. Suggested structure
+
+```
+src/
+  data/entries.ts        # all content, EN + ES
+  i18n/                  # dictionaries + LanguageProvider
+  theme/                 # tokens.css, ThemeProvider
+  lib/timeline.ts        # layout functions (pure, tested)
+  components/
+    AboutColumn/ Timeline/ ListView/ DetailPanel/ Drawer/ Sheet/
+    EmailButton/ TypeLabel/ ViewToggle/ Controls/
+  App.tsx
+public/ cv-en.pdf cv-es.pdf og-image.png
+```
+
+## 12. Build checklist
+
+The build checklist moved to the top of this document, under Progress tracker, so it is easy to find.
+
+## 13. Deployment
+
+**Recommended: GitHub Pages with GitHub Actions** (free, same place as the code).
+
+1. Create the repo. If the site lives at `https://<user>.github.io/<repo>/`, set `base: '/<repo>/'` in `vite.config.ts`. For a user site (`<user>.github.io`) or a custom domain, keep `base: '/'`.
+2. In the repo, open Settings → Pages and set the source to "GitHub Actions".
+3. Add `.github/workflows/deploy.yml`:
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --run
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+Check the current major versions of these actions before using them.
+
+4. Push to `main`. The Actions tab shows progress, and the live URL appears in the deploy job.
+5. **Custom domain (optional):** add it under Settings → Pages, create the DNS record your registrar needs (a CNAME to `<user>.github.io` for a subdomain), wait for the certificate, and enable "Enforce HTTPS". Use `base: '/'`.
+6. **Environment values** (such as the email parts) go in `.env` files for local work and in repository variables for CI. They end up in the public bundle, so never put real secrets in a static site.
+
+**Alternatives:** Netlify or Cloudflare Pages. Connect the repo, set the build command to `npm run build` and the output folder to `dist`, add environment variables in their dashboard, and each push deploys automatically. Both give preview URLs for branches and easy custom domains.
+
+## 14. Content the owner must provide
+
+- [ ] Real dates (start/end by month) for every job, project and course
+- [ ] Bio in English and Spanish (2 lines + a longer version)
+- [ ] Per project: summary, 2–3 highlights, Legendary tech, Common tech, links
+- [ ] 2–3 screenshots per app on a store (WebP, with alt text)
+- [ ] CV PDFs in English and Spanish
+- [ ] Dedicated email address, GitHub and LinkedIn URLs, optional photo
+
+## 15. Working agreement for the coding agent
+
+- Follow the milestones in order; commit after each and keep commits small.
+- Ask before adding any dependency not listed in section 7.
+- Keep components small; put the timeline math in pure, tested functions.
+- Use `TODO` markers for missing content and never invent facts, dates or numbers.
+- No backend, no secrets in the repo, no tracking.
+- At the end of each milestone, report what was done, what is left and any decisions that need the owner.
+
+## 16. Selection, dimming and focus states
+
+These rules extend section 4. They apply to timeline cards and list rows.
+
+- **Selected item (all views):** a 2px solid ring in the text color (light on dark, dark on light) with a 2px offset. Do not rely on color alone. Set `aria-pressed` (or `aria-selected`) on the selected button.
+- **Timeline view, while the detail drawer is open:** dim all non-selected cards to about 70% opacity. Do not go lower, because text on the gold and green blocks becomes hard to read, and those cards stay clickable. Clicking another card swaps the drawer content without closing it.
+- **List view (desktop):** ring only, no dimming. The info panel is permanent and the list stays fully readable.
+- **Mobile:** no lasting selection state, because the bottom sheet covers the screen. Show a pressed state while tapping, and keep the ring on the card behind the sheet.
+- **Keyboard focus vs selected:** use two different looks. Focus is a thicker offset outline in the accent color (visible with keyboard only, via `:focus-visible`). Selected is the ring described above. Never let the two be confused.
+- **Reduced motion:** the dim and ring changes should not animate when `prefers-reduced-motion` is set.
+
+**Two lines per entry (nerd line and serious line):**
+
+- **Nerd line** (`tagline` in the data): quest-style, shown on tall timeline cards, in list rows (up to two lines on mobile), and in the detail view as a larger quote-style line.
+- **Serious line** (`summary` in the data): plain one-liner, shown only in the detail view, directly under the nerd line, in italics and a distinct blue (`#8DB8D8` in dark mode, `#3A6F96` in light mode). It must be worded differently from the CV text.
+
+**Open decision (owner to confirm):** in the timeline view the detail drawer currently overlays the right part of the lanes, which hides some cards while it is open. Alternative: push the layout so the lanes compress to make room (all cards stay visible and clickable, but lanes get narrow). Until confirmed, build the overlay version and keep it easy to change.
+
+## 17. Final desktop, light and mobile decisions (overrides sections 4.1, 4.2 and 16 where they conflict)
+
+The open decision in section 16 (overlay vs push) is settled: there is no overlay at 1280px and up. The detail drawer sits beside the lanes. Below that width it overlays them.
+
+### 17.1 Desktop states
+
+- **Idle (nothing selected):** the About column is expanded (about 280px) with the bio, stack tiers and buttons. There is no detail panel. The lanes use the remaining width.
+- **Entry selected:** the About column collapses to a 64px rail and a detail panel of about 320px appears on the right. The three lanes are about 240px each, so the four columns have similar widths and nothing is covered at 1280px.
+- **Rail contents (top to bottom):** expand/collapse button (`»` / `«`), avatar, Email, Copy email, CV, GitHub, LinkedIn (44px icon buttons), then at the bottom the language and theme buttons. In the expanded column the language and theme buttons are also at the bottom, so they never move.
+- **Collapse rules:** a manual collapse or expand is remembered. Selecting an entry auto-collapses the column only if it was expanded. Closing the panel restores the previous state.
+- **Auto-pan:** the timeline scrolls so the selected card is never covered by the panel. If the screen is too narrow for the lanes and the panel, the panel overlays the lanes and the timeline keeps the selected card in view.
+
+### 17.2 Detail panel (desktop) and sheet (mobile)
+
+Top to bottom: navigation row, “At the same time” pill, type label, title, org and dates, nerd line (quote style), serious line (italic, soft blue), highlights, Legendary loot (core stack), Common loot (also used), then screenshots and store/GitHub buttons when they exist.
+
+- **Navigation row:** `‹  n / N ▾  ›` and a close button. The arrows step through all entries in one fixed order: newest start date first, then newest end date, then type (Campaign, Side quest, Training), then title. Planned items come first. The counter is a button that opens a plain list of all entries to jump to any one. There is no dot strip and no scrolling strip.
+- **At the same time pill:** shown only when the entry overlaps in time with others (their date ranges intersect). It sits directly above the type label, in a subtle blue tint (`#8DB8D8` on `rgba(141,184,216,.14)` in dark mode, `#3A6F96` on `rgba(58,111,150,.12)` in light). Clicking it selects that entry. If there are several, show one pill each, wrapping onto lines.
+- **Esc** closes the panel, and arrow keys move to the previous or next entry when focus is inside the panel.
+
+### 17.3 Flexible layout (no hard-coded pixel widths)
+
+- Use CSS Grid with limits, for example: rail `64px`, lanes `repeat(3, minmax(160px, 1fr))`, detail panel `clamp(280px, 25vw, 340px)`, and a `24px` gap between major columns.
+- The pixel values in the mockups are for a 1280px frame only. Tokens below are the defaults.
+- Card content adapts with container queries: very narrow cards show an ellipsis title only, wider cards add the org and the nerd line. Overlapping half-width cards get a `title` tooltip.
+- Breakpoints: 1280px and up is the layout described here; about 1024–1279px shows the panel as an overlay; below 768px it becomes the mobile layout.
+- Fixed on purpose: the timeline scale (4px per month, 48px per year), the 36px minimum card height and the 44px minimum tap target.
+
+### 17.4 Spacing and shape tokens
+
+| Token | Value |
+| --- | --- |
+| Page padding | 32px |
+| Major column gap (rail to timeline, timeline to panel) | 24px |
+| Lane gap | 10px |
+| Year axis width | 34px |
+| Card padding | 8px vertical, 10px horizontal |
+| Panel padding | 16px vertical, 20px horizontal |
+| Card radius / panel radius | 8px / 16px |
+| Selected ring | 2px, offset 2px |
+| Minimum card height | 36px |
+| Minimum tap target | 44px |
+
+The canvas has a “SPEC – spacing redlines” screen that shows these measurements on the final dark screen.
+
+### 17.5 Light mode differences
+
+- Use the surface and accent tables in section 3. The page background is a warm sand (`#EFE8DA`) and cards and panels use `#F7F5EF`, so nothing is pure white.
+- Colored fills (cards, avatar, primary buttons) stay the same bright colors with dark text. Use the darker variants for any thin text or outline: `#9A6410` (gold), `#17806A` (green), `#6D55D6` (violet).
+- The planned (dashed) card uses `#17806A` for border and text in light mode.
+
+### 17.6 Mobile differences
+
+- No rail and no timeline: a top bar with the language and theme buttons, the name and role, a collapsed “About me” accordion, and a button row (Email, Copy, CV, GitHub icon, LinkedIn icon).
+- One grouped list with year headers and duration pills. Each card shows the nerd line, limited to two lines.
+- Tapping a card opens a bottom sheet with the same content and navigation row as the desktop panel, plus the At the same time pill.
+- No lasting selected state, no dimming and no auto-pan. Only a pressed state while tapping.
+- Touch targets stay at 44px or more.
+
+## 18. Working mode, quality gate and code rules (overrides section 15 where they conflict)
+
+The goal of this section is to avoid a big refactor at the end of the project. Small clean-ups happen inside every task.
+
+### 18.1 Working mode
+
+- **Tutor mode is the default**, as in the project's Copilot instructions: one concept at a time, a short explanation, then a small exercise for the owner to do. Give hints before answers. Give a full solution only when the owner asks for it.
+- This replaces “the agent writes the code” in section 15. The rest of section 15 still applies: ask before adding dependencies, use TODO placeholders for missing content, never invent facts, no secrets in the repo.
+- At the start of every session, read this PRD, say which milestone is in progress and what the next unchecked task is. Do not introduce work from later milestones unless the owner asks.
+- If UI details conflict between sections, section 17 wins.
+
+### 18.2 Quality gate (end of every task, before checking its box)
+
+Every milestone M0–M7 in the Progress tracker at the top ends with an extra item: **“\[ \] Quality gate passed”**. Run the gate after each task and again at the end of the milestone. In tutor mode the owner answers first and the agent gives hints.
+
+- [ ] No component over about 150 lines or about 4 levels of JSX nesting. What could be extracted?
+- [ ] No markup or group of classes repeated twice or more. Should it be a component?
+- [ ] No logic inside JSX that belongs in a custom hook or a pure function in `lib/`.
+- [ ] No hex colors and no visible hard-coded text. Colors come from tokens and text from the EN/ES dictionary.
+- [ ] No `any`. Types are shared, and content lives in `entries.ts`.
+- [ ] Lint, typecheck and tests pass.
+- [ ] Accessibility basics: semantic element, accessible name, visible focus.
+
+**Rules for findings:** fix them in the same task. Never leave a “refactor later” note. If a fix is too big for the task, add a checkbox to the current milestone, not a future one. The quality gate is part of the work and is not an unsolicited refactor.
+
+### 18.3 Code rules
+
+- **Components:** one component, one responsibility. One folder per component with an `index` file and its test next to it. Stateful logic goes in custom hooks (`useSomething`).
+- **Pure logic first:** timeline layout, ordering, overlap detection and date helpers live in `lib/` as pure functions. Write their Vitest tests before building the UI that uses them.
+- **Tailwind:** define the color and spacing tokens as CSS variables and map them in the Tailwind theme (surface, muted, text, border, campaign, side quest, training, serious line). No raw hex values in components. No dynamically built class names (such as `bg-${x}`), because Tailwind cannot detect them: use a lookup map with full class names. Inline `style` only for computed numbers such as timeline `top`, `height`, `left` and `width`. Repeated class groups become components. Use arbitrary values only for the timeline scale or true one-offs. Check the documentation of the Tailwind version in use, because the configuration style differs between major versions.
+- **i18n:** every visible string goes through the typed EN/ES dictionary from the first component, never added later.
+- **Accessibility:** semantic elements and accessible names from the start (cards are buttons, `aria-pressed` on the selected one).
+- **Imports and types:** use a `@/` path alias, no `any`, shared types in one place.
+- **Dependencies:** ask first. The allowed list is in section 7.
+
+### 18.4 Habits
+
+- One commit per checked box, with a clear prefix (`feat:`, `fix:`, `refactor:`, `test:`).
+- Run lint, typecheck and tests before checking a box.
+- Record any deviation from this PRD as a one-line note under the relevant milestone, so the document stays true.
+- At the end of a session, summarize what changed and the quality-gate results.
+
+### 18.5 Web gotchas for a Flutter developer
+
+- CSS `flex` defaults to `row` (React Native defaults to `column`).
+- State updates are batched, and effects and event handlers can capture stale values.
+- `useEffect` needs cleanup and correct dependency arrays (listeners, hash changes).
+- Do not store derived values in state. Compute them.
+- List items need stable `key`s, forms need controlled inputs, and JSX uses `className` and camelCase SVG attributes.
+- `localStorage` is synchronous (unlike React Native's AsyncStorage).
+- Vite and TypeScript errors look different from Metro and Dart errors.
