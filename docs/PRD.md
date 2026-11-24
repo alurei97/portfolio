@@ -10,7 +10,7 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M0 — Setup**
 
-- [ ] Vite + React + TypeScript project, ESLint, Prettier, Vitest
+- [x] Vite + React + TypeScript project, ESLint, Prettier, Vitest
 - [ ] Tailwind with the color tokens as CSS variables
 - [ ] Self-hosted fonts
 - [ ] GitHub repo and a CI workflow that runs lint, typecheck, tests and build
