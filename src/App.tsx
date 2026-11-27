@@ -9,14 +9,14 @@ function App() {
 
   return (
     <>
-      <section id="center">
+      <section id="center" className="page-bg">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div>
-          <h1 className='underline '>Get started</h1>
+        <div className='campaign'>
+          <h1>Get started</h1>
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
@@ -27,6 +27,12 @@ function App() {
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
+        </button>
+        <button 
+          onClick={() => document.documentElement.classList.toggle('dark')}
+          className="p-2 rounded"
+        >
+          {document.documentElement.classList.contains('dark') ? 'Light' : 'Dark'}
         </button>
       </section>
 

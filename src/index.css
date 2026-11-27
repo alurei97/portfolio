@@ -1,113 +1,89 @@
 @import 'tailwindcss';
 
+/* Light mode (default) */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --color-campaign: #E8B04A;
+  --color-campaign-text: #9A6410;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --color-sidequest: #3FB8A0;
+  --color-sidequest-text: #17806A;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  --color-training: #9C86F0;
+  --color-training-text: #6D55D6;
+
+  --color-page-bg: #EFE8DA;
+  --color-card-bg: #F7F5EF;
+  --color-border: #D6CDB8;
+  --color-text: #1B1A22;
+  --color-muted-text: #5E5B6B;
+  --color-onfill-text: #1B1A22;
+}
+
+/* Dark mode - activated via .dark class on <html> */
+.dark {
+  --color-campaign: #E8B04A;
+  --color-campaign-text: #9A6410;
+
+  --color-sidequest: #3FB8A0;
+  --color-sidequest-text: #17806A;
+
+  --color-training: #9C86F0;
+  --color-training-text: #6D55D6;
+
+  --color-page-bg: #15131C;
+  --color-card-bg: #1F1C2A;
+  --color-border: #34304A;
+  --color-text: #EDE6D6;
+  --color-muted-text: #A39FB0;
+  --color-onfill-text: #15131C;
+}
+
+/* Inline script sets data-theme before first paint */
+[data-theme] {
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+} 
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* Apply colors from CSS variables */
+.campaign {
+  --tw-bg-opacity: 1;
+  background-color: var(--color-campaign);
+}
+.campaign-text {
+  color: var(--color-campaign-text);
+}
+.sidequest {
+  --tw-bg-opacity: 1;
+  background-color: var(--color-sidequest);
+}
+.sidequest-text {
+  color: var(--color-sidequest-text);
+}
+.training {
+  --tw-bg-opacity: 1;
+  background-color: var(--color-training);
+}
+.training-text {
+  color: var(--color-training-text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Surface classes */
+.page-bg {
+  --tw-bg-opacity: 1;
+  background-color: var(--color-page-bg);
 }
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.card-bg {
+  --tw-bg-opacity: 1;
+  background-color: var(--color-card-bg);
 }
-
-body {
-  margin: 0;
+.border {
+  border-color: var(--color-border);
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.text {
+  color: var(--color-text);
 }
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.muted-text {
+  color: var(--color-muted-text);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.onfill-text {
+  color: var(--color-onfill-text);
 }
