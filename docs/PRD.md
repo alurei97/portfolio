@@ -13,7 +13,7 @@ Work in milestones and commit after each. Tick items as they are done.
 - [x] Vite + React + TypeScript project, ESLint, Prettier, Vitest
 - [x] Tailwind with the color tokens as CSS variables
 - [x] Self-hosted fonts
-- [ ] GitHub repo and a CI workflow that runs lint, typecheck, tests and build
+- [x] GitHub repo and a CI workflow that runs lint, typecheck, tests and build
 
 **M1 — Theme and shell**
 

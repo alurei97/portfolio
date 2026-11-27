@@ -41,7 +41,7 @@
 /* Inline script sets data-theme before first paint */
 [data-theme] {
   color-scheme: light dark;
-} 
+}
 
 /* Apply colors from CSS variables */
 .campaign {
