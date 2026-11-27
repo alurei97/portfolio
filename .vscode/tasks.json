@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run dev",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "options": {
+        "env": {
+          "BROWSER": "none"
+        }
+      },
+      "problemMatcher": "$tsc"
+    }
+  ]
+}
