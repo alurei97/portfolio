@@ -5,10 +5,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "preLaunchTask": "run dev",
+      "name": "Launch Chrome against localhost",
+      "preLaunchTask": "check then start dev server",
       "type": "chrome",
       "request": "launch",
-      "name": "Launch Chrome against localhost",
       "url": "http://localhost:4173",
       "webRoot": "${workspaceFolder}"
     }

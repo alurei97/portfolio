@@ -2,16 +2,34 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "run dev",
+      "label": "check",
       "type": "shell",
-      "command": "npm run dev",
+      "command": "npm run check",
+      "problemMatcher": []
+    },
+    {
+      "label": "dev server",
+      "type": "shell",
+      "command": "npm run dev -- --host 127.0.0.1 --port 4173 --strictPort",
       "isBackground": true,
-      "options": {
-        "env": {
-          "BROWSER": "none"
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^THIS_WILL_NEVER_MATCH$",
+          "file": 1,
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": ".*http://127\\.0\\.0\\.1:4173/.*"
         }
-      },
-      "problemMatcher": "$tsc"
+      }
+    },
+    {
+      "label": "check then start dev server",
+      "dependsOn": ["check", "dev server"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
     }
   ]
 }
