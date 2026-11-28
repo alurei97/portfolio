@@ -30,6 +30,12 @@
       "dependsOn": ["check", "dev server"],
       "dependsOrder": "sequence",
       "problemMatcher": []
+    },
+    {
+      "label": "start dev server",
+      "dependsOn": ["dev server"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
     }
   ]
 }
