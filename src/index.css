@@ -1,16 +1,17 @@
 @import 'tailwindcss';
 
-/* Light mode (default) */
-:root {
+@theme {
+  /* Type colors */
   --color-campaign: #E8B04A;
-  --color-campaign-text: #9A6410;
+  --color-campaign-foreground: #9A6410;
 
   --color-sidequest: #3FB8A0;
-  --color-sidequest-text: #17806A;
+  --color-sidequest-foreground: #17806A;
 
   --color-training: #9C86F0;
-  --color-training-text: #6D55D6;
+  --color-training-foreground: #6D55D6;
 
+  /* Surface colors (light defaults) */
   --color-page-bg: #EFE8DA;
   --color-card-bg: #F7F5EF;
   --color-border: #D6CDB8;
@@ -19,17 +20,8 @@
   --color-onfill-text: #1B1A22;
 }
 
-/* Dark mode - activated via .dark class on <html> */
-.dark {
-  --color-campaign: #E8B04A;
-  --color-campaign-text: #9A6410;
-
-  --color-sidequest: #3FB8A0;
-  --color-sidequest-text: #17806A;
-
-  --color-training: #9C86F0;
-  --color-training-text: #6D55D6;
-
+/* Dark mode - only when explicitly chosen */
+:root[data-theme="dark"] {
   --color-page-bg: #15131C;
   --color-card-bg: #1F1C2A;
   --color-border: #34304A;
@@ -38,67 +30,13 @@
   --color-onfill-text: #15131C;
 }
 
-/* Inline script sets data-theme before first paint */
-[data-theme] {
-  color-scheme: light dark;
-}
-
-/* Apply colors from CSS variables */
-.campaign {
-  --tw-bg-opacity: 1;
-  background-color: var(--color-campaign);
-}
-.campaign-text {
-  color: var(--color-campaign-text);
-}
-.sidequest {
-  --tw-bg-opacity: 1;
-  background-color: var(--color-sidequest);
-}
-.sidequest-text {
-  color: var(--color-sidequest-text);
-}
-.training {
-  --tw-bg-opacity: 1;
-  background-color: var(--color-training);
-}
-.training-text {
-  color: var(--color-training-text);
-}
-
-/* Surface classes */
-.page-bg {
-  --tw-bg-opacity: 1;
-  background-color: var(--color-page-bg);
-}
-.card-bg {
-  --tw-bg-opacity: 1;
-  background-color: var(--color-card-bg);
-}
-.border {
-  border-color: var(--color-border);
-}
-.text {
-  color: var(--color-text);
-}
-.muted-text {
-  color: var(--color-muted-text);
-}
-.onfill-text {
-  color: var(--color-onfill-text);
-}
 
 body {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 500;
 }

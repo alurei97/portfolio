@@ -4,18 +4,37 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
+type Theme = 'light' | 'dark'
+
 function App() {
   const [count, setCount] = useState(0)
 
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+  )
+
+  function toggleTheme() {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+
+    document.documentElement.dataset.theme = nextTheme
+    setTheme(nextTheme)
+
+    try {
+      localStorage.setItem('theme', nextTheme)
+    } catch {
+      return
+    }
+  }
+
   return (
     <>
-      <section id="center" className="page-bg">
+      <section id="center" className="bg-page-bg">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div className='campaign'>
+        <div className='bg-campaign text-onfill-text'>
           <h1>Get started</h1>
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
@@ -28,11 +47,9 @@ function App() {
         >
           Count is {count}
         </button>
-        <button 
-          onClick={() => document.documentElement.classList.toggle('dark')}
-          className="p-2 rounded"
-        >
-          {document.documentElement.classList.contains('dark') ? 'Light' : 'Dark'}
+
+        <button type="button" onClick={toggleTheme} className="p-2 rounded text-text">
+          Switch to {theme === 'dark' ? 'light' : 'dark'} mode
         </button>
       </section>
 
