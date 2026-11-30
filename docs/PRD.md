@@ -18,7 +18,7 @@ Work in milestones and commit after each. Tick items as they are done.
 **M1 — Theme and shell**
 
 - [x] Dark/light tokens, `data-theme`, system default, saved choice, no flash on load
-- [ ] EN/ES context and switch, `<html lang>` updates
+- [x] EN/ES context and switch, `<html lang>` updates
 - [ ] Desktop shell: About column + main area; responsive switch to the mobile layout
 
 **M2 — Data and timeline**

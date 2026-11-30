@@ -3,10 +3,15 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { LanguageSwitcher } from './components/LanguageSwitcher'
+import { useLanguage } from './context/LanguageContext'
 
 type Theme = 'light' | 'dark'
 
 function App() {
+  // const { t } = useLanguage()
+  const { locale, setLocale, t } = useLanguage()
+
   const [count, setCount] = useState(0)
 
   const [theme, setTheme] = useState<Theme>(() =>
@@ -34,7 +39,7 @@ function App() {
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div className='bg-campaign text-onfill-text'>
+        <div className="bg-campaign text-onfill-text">
           <h1>Get started</h1>
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
@@ -43,13 +48,24 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => { setCount((count) => count + 1) }}
+          onClick={() => {
+            setCount((count) => count + 1)
+          }}
         >
           Count is {count}
         </button>
 
-        <button type="button" onClick={toggleTheme} className="p-2 rounded text-text">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="p-2 rounded text-text"
+        >
           Switch to {theme === 'dark' ? 'light' : 'dark'} mode
+        </button>
+        <LanguageSwitcher />
+        <button onClick={() => setLocale(locale === 'en' ? 'es' : 'en')}>
+          {t('nav.about')} ·{' '}
+          {t('theme.toggle', { theme: locale === 'en' ? 'dark' : 'light' })}
         </button>
       </section>
 

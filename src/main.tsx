@@ -5,6 +5,7 @@ import App from './App.tsx'
 
 import '@fontsource/space-grotesk/500.css'
 import '@fontsource/inter/400.css'
+import { LanguageProvider } from './context/LanguageContext'
 
 const rootElement = document.getElementById('root')
 
@@ -14,6 +15,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )
