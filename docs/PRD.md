@@ -10,53 +10,128 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M0 — Setup**
 
-- [x] Vite + React + TypeScript project, ESLint, Prettier, Vitest
-- [x] Tailwind with the color tokens as CSS variables
-- [x] Self-hosted fonts
-- [x] GitHub repo and a CI workflow that runs lint, typecheck, tests and build
+- [x] Create the React application
+  - [x] Create the Vite + React + TypeScript project
+  - [x] Configure ESLint and Prettier
+  - [x] Configure Vitest
+- [x] Configure Tailwind and assets
+  - [x] Add Tailwind and map the color tokens to CSS variables
+  - [x] Self-host the Inter and Space Grotesk fonts
+- [x] Configure repository automation
+  - [x] Add GitHub repository configuration
+  - [x] Add the CI workflow for lint, typecheck, tests and build
 
 **M1 — Theme and shell**
 
-- [x] Dark/light tokens, `data-theme`, system default, saved choice, no flash on load
-- [x] EN/ES context and switch, `<html lang>` updates
-- [ ] Desktop shell: About column + main area; responsive switch to the mobile layout
+- [x] Dark/light theme foundations
+  - [x] Define the color tokens and `data-theme`
+  - [x] Detect the system theme and save an explicit override
+  - [x] Set the initial theme in `<head>` to prevent a flash
+- [x] EN/ES foundations
+  - [x] Add the typed language context
+  - [x] Add the language switcher
+  - [x] Save the choice and update `<html lang>`
+- [ ] Desktop shell: About column + main area
+  - [x] App-level `main` shell with `AboutDesktop` and `MainArea`
+  - [x] Desktop two-column CSS Grid: 280px About column + remaining main area
+  - [ ] Apply the About column and main area tokens/components to the desktop layout
+  - [ ] Add the basic mobile layout switch below 768px
+  - [ ] Verify that desktop and mobile shell layouts render without overlap
+  - [ ] Quality gate passed
 
 **M2 — Data and timeline**
 
-- [ ] `Entry` type and `entries.ts` with real content (replace every placeholder)
-- [ ] `lib/timeline.ts`: scale, min height, sub-lane layout, with unit tests for overlap, 1-week item, same-month items, ongoing and planned
-- [ ] Timeline view with three lanes, year axis, solid cards, dashed planned card
+- [ ] Data model and content
+  - [ ] Define the typed `Entry` model
+  - [ ] Create `entries.ts` and replace placeholders with real content
+  - [ ] Add the localized nerd line and serious line fields
+- [ ] Timeline layout pure logic
+  - [ ] Implement month scaling and duration calculation
+  - [ ] Implement minimum-height and sub-lane overlap layout
+  - [ ] Unit test overlap, 1-week item, same-month items, ongoing and planned items
+- [ ] Timeline view
+  - [ ] Add the year axis and three lanes
+  - [ ] Render solid campaign/side-quest/training cards
+  - [ ] Render planned cards with a dashed outline
+  - [ ] Add proportional heights and tall-card content
+  - [ ] Quality gate passed
 
 **M3 — Details**
 
-- [ ] Selection state synced with `#id` in the URL
-- [ ] Drawer (Timeline view) and permanent panel (List view)
-- [ ] Legendary/Common loot, screenshots, store and GitHub buttons
-- [ ] List view with colored left border and type labels; Timeline/List choice remembered
+- [ ] Selection and navigation
+  - [ ] Sync the selected entry with `#id`
+  - [ ] Add stable newest-first entry ordering
+  - [ ] Add previous/next and jump-list navigation
+- [ ] Desktop details
+  - [ ] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
+  - [ ] Add the permanent list detail panel
+  - [ ] Add overlaps/At-the-same-time pills
+- [ ] Entry detail content
+  - [ ] Render nerd line, serious line, highlights and loot
+  - [ ] Render screenshots and store/GitHub links
+- [ ] List view
+  - [ ] Add chronological year headers
+  - [ ] Add neutral rows with colored left borders and type labels
+  - [ ] Remember the Timeline/List choice
+  - [ ] Quality gate passed
 
 **M4 — Mobile**
 
-- [ ] Collapsed About accordion, button row with icons, 44px tap targets
-- [ ] Grouped list and bottom sheet
+- [ ] Mobile shell
+  - [ ] Add the top language/theme bar
+  - [ ] Add the collapsed About accordion
+  - [ ] Add the Email, copy, CV, GitHub and LinkedIn button row
+  - [ ] Keep every tap target at 44px or larger
+- [ ] Mobile content
+  - [ ] Add the grouped chronological list
+  - [ ] Add the bottom sheet
+  - [ ] Add swipe handle and close/focus behavior
+  - [ ] Quality gate passed
 
 **M5 — Contact**
 
-- [ ] Email button, copy icon with confirmation, visible address, runtime-built address
-- [ ] CV download per language, GitHub and LinkedIn links
+- [ ] Email and copy
+  - [ ] Add the runtime-built email address
+  - [ ] Add the mailto button
+  - [ ] Add copy fallback and a Copied announcement
+  - [ ] Show the visible address
+- [ ] Downloads and profiles
+  - [ ] Add the language-specific CV download
+  - [ ] Add GitHub and LinkedIn links
+  - [ ] Quality gate passed
 
 **M6 — Quality**
 
-- [ ] Keyboard and screen-reader pass, focus handling in drawer/sheet
-- [ ] Contrast check for every color pair in both themes
-- [ ] Lighthouse 90+ across the board; images compressed
-- [ ] Meta tags, Open Graph image, favicon, `robots.txt`
-- [ ] Edge cases: 320px width, long Spanish strings, entry without screenshots, very long title
+- [ ] Accessibility
+  - [ ] Keyboard and screen-reader pass
+  - [ ] Add drawer/sheet focus handling
+  - [ ] Check contrast for every color pair in both themes
+- [ ] Performance and SEO
+  - [ ] Optimize/compress images
+  - [ ] Reach Lighthouse 90+ across all categories
+  - [ ] Add meta tags and Open Graph/Twitter assets
+  - [ ] Add the favicon and `robots.txt`
+- [ ] Edge cases
+  - [ ] Verify 320px width
+  - [ ] Verify long Spanish strings
+  - [ ] Verify entries without screenshots
+  - [ ] Verify very long titles
+  - [ ] Quality gate passed
 
 **M7 — Deploy**
 
-- [ ] Deploy workflow green on `main`
-- [ ] Live URL works, HTTPS on, both languages and both themes verified on a real phone
-- [ ] URL added to LinkedIn, CV and GitHub profile README
+- [x] Deployment pipeline
+  - [x] Configure GitHub Pages or the selected hosting provider
+  - [x] Make the deploy workflow green on `main`
+- [ ] Live verification
+  - [x] Verify the live URL and HTTPS
+  - [ ] Verify EN/ES on the deployed site
+  - [ ] Verify light/dark on a real phone
+- [ ] Profile links
+  - [ ] Add the URL to LinkedIn
+  - [ ] Add the URL to the CV
+  - [ ] Add the URL to the GitHub profile README
+  - [ ] Quality gate passed
 
 ## 1. Goal and context
 
