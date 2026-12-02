@@ -41,10 +41,10 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M2 — Data and timeline**
 
-- [ ] Data model and content
-  - [ ] Define the typed `Entry` model
-  - [ ] Create `entries.ts` and replace placeholders with real content
-  - [ ] Add the localized nerd line and serious line fields
+- [x] Data model and content
+  - [x] Define the typed `Entry` model
+  - [x] Create `entries.ts` and replace placeholders with real content
+  - [x] Add the localized nerd line and serious line fields
 - [ ] Timeline layout pure logic
   - [ ] Implement month scaling and duration calculation
   - [ ] Implement minimum-height and sub-lane overlap layout

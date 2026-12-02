@@ -31,7 +31,7 @@ export function ThemeSwitcher() {
         theme: theme === 'dark' ? 'light' : 'dark',
       })}
     >
-      {theme === 'dark' ? '🌙' : '☀️'}
+      {theme === 'dark' ? '☀️' : '🌙'}
     </button>
   )
 }
