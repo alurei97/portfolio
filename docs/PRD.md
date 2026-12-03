@@ -34,7 +34,7 @@ Work in milestones and commit after each. Tick items as they are done.
 - [ ] Desktop shell: About column + main area
   - [x] App-level `main` shell with `AboutDesktop` and `MainArea`
   - [x] Desktop two-column CSS Grid: 280px About column + remaining main area
-  - [ ] Apply the About column and main area tokens/components to the desktop layout
+  - [x] Apply the About column and main area tokens/components to the desktop layout
   - [ ] Add the basic mobile layout switch below 768px
   - [ ] Verify that desktop and mobile shell layouts render without overlap
   - [ ] Quality gate passed

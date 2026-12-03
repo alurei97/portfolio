@@ -6,17 +6,26 @@ const same = (text: string): L10n => ({ en: text, es: text })
 export const about: About = {
   role: t('Senior Mobile Engineer', 'Ingeniero móvil sénior'),
   bioShort: t(
-    'Mobile engineer with 5+ years of Flutter/Dart who ships real apps to real players: streaming, subscriptions, offline games. Currently multiclassing into React Native, Kotlin and Spring.',
-    'Ingeniero móvil con más de 5 años de Flutter/Dart que publica apps reales para jugadores reales: streaming, suscripciones, juegos offline. Ahora mismo, en multiclase hacia React Native, Kotlin y Spring.',
+    'Mobile engineer with 5+ years of Flutter who ships real apps to real players: streaming, subscriptions, offline games. Currently multiclassing into React Native, Kotlin and Spring.',
+    'Ingeniero móvil con más de 5 años de Flutter que publica apps reales para jugadores reales: streaming, suscripciones, juegos offline. Ahora mismo, en multiclase hacia React Native, Kotlin y Spring.',
   ),
   bioLong: t(
-    "I build mobile apps that survive the real world: HLS streaming on Android TV, subscriptions with RevenueCat, offline-first data, and a few games for fun. Five years of Flutter and Dart, with side quests in NestJS, React and data work. Right now I'm multiclassing: React Native on the front, Kotlin and Spring next.",
-    'Construyo apps móviles que sobreviven al mundo real: streaming HLS en Android TV, suscripciones con RevenueCat, datos offline-first y algún juego por diversión. Cinco años de Flutter y Dart, con misiones secundarias en NestJS, React y datos. Ahora estoy haciendo multiclase: React Native en primera línea, y después Kotlin y Spring.',
+    "I build mobile apps that survive the real world: HLS streaming on Android TV, subscriptions with RevenueCat, offline-first data, and a few games for fun. Five years of Flutter and Dart, with side quests in React and data work. Right now I'm multiclassing: React and React Native on the front, Kotlin and Spring next.",
+    'Construyo apps móviles que sobreviven al mundo real: streaming HLS en Android TV, suscripciones con RevenueCat, datos offline-first y algún juego por diversión. Cinco años de Flutter y Dart, con misiones secundarias en React y datos. Ahora estoy haciendo multiclase: React y React Native en primera línea, y después Kotlin y Spring.',
   ),
   stack: {
-    main: ['Flutter / Dart', 'React Native + TypeScript'],
+    main: ['Flutter · Dart', 'React Native · TypeScript'],
     also: ['NestJS', 'GraphQL', 'React', 'Python'],
     learning: ['Kotlin', 'Spring'],
+  },
+  contact: {
+    email: { user: 'alurei97', domain: 'gmail.com' },
+    cv: {
+      en: 'Alejandro_Luque_Reigal_CV_EN.pdf',
+      es: 'Alejandro_Luque_Reigal_CV_ES.pdf',
+    },
+    github: 'https://github.com/alurei97',
+    linkedin: 'https://www.linkedin.com/in/alejandro-luque-reigal/',
   },
 }
 
@@ -305,7 +314,7 @@ export const entries = [
       legendary: ['Flutter', 'Drift / SQLite'],
       common: ['Dart', 'Public F1 data', 'Natural-language assistant'],
     },
-     links: {
+    links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.alurei97.pitboxwall',
       github: 'https://github.com/alurei97/pitbox_wall',
     },
@@ -342,7 +351,7 @@ export const entries = [
       legendary: ['Flutter', 'Cubit'],
       common: ['Dart', 'Clean Architecture', 'Localization'],
     },
-     links: {
+    links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.flioufliou.fliou_fliou',
       github: 'https://github.com/alurei97/fliou_fliou',
     },
@@ -426,7 +435,7 @@ export const entries = [
       ],
     },
     tech: { legendary: ['Flutter', 'Flame'], common: ['Dart'] },
-     links: {
+    links: {
       github: 'https://github.com/alurei97/ballz_grabber',
     },
   },
