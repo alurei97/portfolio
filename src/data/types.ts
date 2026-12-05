@@ -33,6 +33,7 @@ export interface Entry {
 }
 
 export interface About {
+  name: L10n
   role: L10n
   bioShort: L10n
   bioLong: L10n

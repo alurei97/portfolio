@@ -4,6 +4,7 @@ const t = (en: string, es: string): L10n => ({ en, es })
 const same = (text: string): L10n => ({ en: text, es: text })
 
 export const about: About = {
+  name: same('Alejandro Luque Reigal'),
   role: t('Senior Mobile Engineer', 'Ingeniero móvil sénior'),
   bioShort: t(
     'Mobile engineer with 5+ years of Flutter who ships real apps to real players: streaming, subscriptions, offline games. Currently multiclassing into React Native, Kotlin and Spring.',
