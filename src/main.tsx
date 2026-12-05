@@ -5,7 +5,7 @@ import App from './App.tsx'
 
 import '@fontsource/space-grotesk/500.css'
 import '@fontsource/inter/400.css'
-import { LanguageProvider } from './context/LanguageContext'
+import { LanguageProvider } from './context/LanguageProvider'
 
 const rootElement = document.getElementById('root')
 

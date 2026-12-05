@@ -31,13 +31,13 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add the typed language context
   - [x] Add the language switcher
   - [x] Save the choice and update `<html lang>`
-- [ ] Desktop shell: About column + main area
-  - [x] App-level `main` shell with `AboutDesktop` and `MainArea`
+- [x] Desktop shell: About column + main area
+  - [x] App-level `main` shell with `About` and `MainArea`
   - [x] Desktop two-column CSS Grid: 280px About column + remaining main area
   - [x] Apply the About column and main area tokens/components to the desktop layout
-  - [ ] Add the basic mobile layout switch below 768px
-  - [ ] Verify that desktop and mobile shell layouts render without overlap
-  - [ ] Quality gate passed
+  - [x] Add the basic mobile layout switch below 768px
+  - [x] Verify that desktop and mobile shell layouts render without overlap
+  - [x] Quality gate passed
 
 **M2 — Data and timeline**
 

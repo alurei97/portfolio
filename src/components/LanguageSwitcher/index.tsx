@@ -6,6 +6,12 @@ const languages: { locale: Locale; labelKey: string; nameKey: string }[] = [
   { locale: 'es', labelKey: 'language.code.es', nameKey: 'language.spanish' },
 ]
 
+const buttonBaseClassName =
+  'min-h-12 min-w-12 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text'
+const activeButtonClassName = 'bg-campaign text-onfill-text hover:opacity-90'
+const inactiveButtonClassName =
+  'text-muted-text hover:text-text hover:bg-card-bg'
+
 export function LanguageSwitcher() {
   const { locale, setLocale, t } = useLanguage()
 
@@ -24,11 +30,11 @@ export function LanguageSwitcher() {
           onClick={() => {
             setLocale(language.locale)
           }}
-          className={
+          className={`${buttonBaseClassName} ${
             locale === language.locale
-              ? 'min-h-12 min-w-12 bg-campaign text-sm font-medium text-onfill-text focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text'
-              : 'min-h-12 min-w-12 text-sm font-medium text-muted-text hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text'
-          }
+              ? activeButtonClassName
+              : inactiveButtonClassName
+          }`}
         >
           {t(language.labelKey)}
         </button>

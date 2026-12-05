@@ -4,6 +4,7 @@ export const strings: Record<Locale, Record<string, string>> = {
   en: {
     'about.bio.readMore': 'Read more ↓',
     'about.bio.readLess': 'Read less ↑',
+    'about.mobile.label': 'About me',
     'about.stack.main': 'Main',
     'about.stack.also': 'Also worked with',
     'about.stack.learning': 'Learning',
@@ -15,6 +16,9 @@ export const strings: Record<Locale, Record<string, string>> = {
     'about.email.copyFailed': 'Could not copy email',
     'about.email.subject': 'Hello from your portfolio',
     'about.cv.download': 'Download CV (PDF)',
+    'about.cv.short': 'CV',
+    'about.profile.github': 'GitHub',
+    'about.profile.linkedin': 'LinkedIn',
 
     'language.select': 'Choose language',
     'language.code.en': 'EN',
@@ -30,6 +34,7 @@ export const strings: Record<Locale, Record<string, string>> = {
   es: {
     'about.bio.readMore': 'Leer más ↓',
     'about.bio.readLess': 'Leer menos ↑',
+    'about.mobile.label': 'Sobre mí',
     'about.stack.main': 'Principal',
     'about.stack.also': 'También he trabajado con',
     'about.stack.learning': 'Aprendiendo',
@@ -41,6 +46,9 @@ export const strings: Record<Locale, Record<string, string>> = {
     'about.email.copyFailed': 'No se pudo copiar el email',
     'about.email.subject': 'Hola, te contacto desde tu portfolio',
     'about.cv.download': 'Descargar CV (PDF)',
+    'about.cv.short': 'CV',
+    'about.profile.github': 'GitHub',
+    'about.profile.linkedin': 'LinkedIn',
 
     'language.select': 'Seleccionar idioma',
     'language.code.en': 'EN',

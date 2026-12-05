@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { AboutIdentity } from '../AboutIdentity'
+import { AboutStackGroups } from '../AboutStackGroups'
 import { LanguageSwitcher } from '../LanguageSwitcher'
 import { ThemeSwitcher } from '../ThemeSwitcher'
 import { ContactLinks } from '../ContactLinks'
 import { useLanguage } from '../../context/LanguageContext'
 import { about } from '../../data/entries'
-import avatar from '../../assets/avatar.jpeg'
 
-export function AboutDesktop() {
+export function About() {
   const { locale, t } = useLanguage()
   const [isBioExpanded, setIsBioExpanded] = useState(false)
   const bioText = isBioExpanded ? about.bioLong[locale] : about.bioShort[locale]
@@ -14,33 +15,13 @@ export function AboutDesktop() {
     isBioExpanded ? 'about.bio.readLess' : 'about.bio.readMore',
   )
 
-  const stackGroups = [
-    { id: 'main', label: t('about.stack.main'), items: about.stack.main },
-    { id: 'also', label: t('about.stack.also'), items: about.stack.also },
-    {
-      id: 'learning',
-      label: t('about.stack.learning'),
-      items: about.stack.learning,
-    },
-  ]
-
   function toggleBio() {
     setIsBioExpanded((expanded) => !expanded)
   }
 
   return (
-    <aside className="flex flex-col md:sticky md:top-8 md:h-[calc(100dvh-4rem)] md:self-start md:overflow-y-auto">
-      <header className="shrink-0 pb-3.5">
-        <img
-          src={avatar}
-          alt=""
-          className="h-12 w-12 rounded-full object-cover"
-        />
-        <h2 id="about-name" className="pt-2 text-2xl">
-          Alejandro Luque Reigal
-        </h2>
-        <p className="text-sm text-muted-text">{about.role[locale]}</p>
-      </header>
+    <aside className="hidden flex-col md:flex md:h-[calc(100dvh-4rem)] md:self-start md:overflow-hidden">
+      <AboutIdentity headingId="about-name" />
 
       <div
         role="region"
@@ -66,26 +47,7 @@ export function AboutDesktop() {
           </button>
         </section>
 
-        {stackGroups.map((group) => (
-          <section key={group.id} aria-labelledby={`stack-${group.id}`}>
-            <h3
-              id={`stack-${group.id}`}
-              className="mb-2 text-sm text-muted-text"
-            >
-              {group.label}
-            </h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-border bg-card-bg px-2 py-1 text-sm"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <AboutStackGroups idPrefix="desktop" />
       </div>
 
       <footer className="mt-auto shrink-0 bg-page-bg pt-3">
