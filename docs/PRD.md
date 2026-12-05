@@ -45,10 +45,10 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Define the typed `Entry` model
   - [x] Create `entries.ts` and replace placeholders with real content
   - [x] Add the localized nerd line and serious line fields
-- [ ] Timeline layout pure logic
-  - [ ] Implement month scaling and duration calculation
-  - [ ] Implement minimum-height and sub-lane overlap layout
-  - [ ] Unit test overlap, 1-week item, same-month items, ongoing and planned items
+- [x] Timeline layout pure logic
+  - [x] Implement month scaling and duration calculation
+  - [x] Implement minimum-height and sub-lane overlap layout
+  - [x] Unit test overlap, 1-week item, same-month items, ongoing and planned items
 - [ ] Timeline view
   - [ ] Add the year axis and three lanes
   - [ ] Render solid campaign/side-quest/training cards
