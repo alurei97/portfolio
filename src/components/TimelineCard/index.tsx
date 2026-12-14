@@ -30,9 +30,15 @@ const ongoingClassNames: Record<EntryType, string> = {
 
 interface TimelineCardProps {
   item: TimelineLayoutItem
+  isSelected: boolean
+  onSelect: (id: string) => void
 }
 
-export function TimelineCard({ item }: TimelineCardProps) {
+export function TimelineCard({
+  item,
+  isSelected,
+  onSelect,
+}: TimelineCardProps) {
   const { locale } = useLanguage()
   const { entry } = item
   const isPlanned = entry.status === 'planned'
@@ -59,13 +65,22 @@ export function TimelineCard({ item }: TimelineCardProps) {
   const titleClassName = isTall
     ? 'sticky top-0 block'
     : 'flex h-full items-center'
+  const selectionClassName = isSelected
+    ? 'z-20 ring-2 ring-text ring-offset-2 ring-offset-page-bg'
+    : 'ring-1 ring-inset ring-page-bg'
 
   return (
     <button
       type="button"
-      aria-pressed={false}
+      data-timeline-card
+      aria-pressed={isSelected}
+      onClick={() => {
+        onSelect(entry.id)
+      }}
       title={item.subLaneCount > 1 ? entry.title[locale] : undefined}
-      className={`absolute block overflow-hidden rounded-lg px-2.5 py-2 text-left ring-1 ring-inset ring-page-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ${colorClassName}`}
+      className={`absolute block overflow-hidden rounded-lg px-2.5 py-2 text-left
+        focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-training-foreground
+        ${selectionClassName} ${colorClassName}`}
       style={position}
     >
       <span

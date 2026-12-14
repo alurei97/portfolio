@@ -7,6 +7,8 @@ interface TimelineLaneProps {
   height: number
   label: string
   maxDate: string
+  selectedEntryId: string | null
+  onSelectEntry: (id: string) => void
   today: string
 }
 
@@ -15,6 +17,8 @@ export function TimelineLane({
   height,
   label,
   maxDate,
+  selectedEntryId,
+  onSelectEntry,
   today,
 }: TimelineLaneProps) {
   const items = layoutLane(entries, { maxDate, today })
@@ -26,7 +30,12 @@ export function TimelineLane({
       </h2>
       <div className="relative" style={{ height }}>
         {items.map((item) => (
-          <TimelineCard key={item.entry.id} item={item} />
+          <TimelineCard
+            key={item.entry.id}
+            item={item}
+            isSelected={item.entry.id === selectedEntryId}
+            onSelect={onSelectEntry}
+          />
         ))}
       </div>
     </section>

@@ -9,12 +9,17 @@ import { TimelineLane } from '../TimelineLane'
 
 const laneTypes: EntryType[] = ['campaign', 'sidequest', 'training']
 
+interface TimelineProps {
+  selectedEntryId: string | null
+  onSelectEntry: (id: string) => void
+}
+
 function getTodayMonth(): string {
   const now = new Date()
   return `${String(now.getFullYear())}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
-export function Timeline() {
+export function Timeline({ selectedEntryId, onSelectEntry }: TimelineProps) {
   const { t } = useLanguage()
   const today = getTodayMonth()
   const range = getTimelineRange(entries, today)
@@ -53,6 +58,8 @@ export function Timeline() {
           height={range.height}
           label={t(`timeline.lanes.${type}`)}
           maxDate={range.maxDate}
+          selectedEntryId={selectedEntryId}
+          onSelectEntry={onSelectEntry}
           today={today}
         />
       ))}
