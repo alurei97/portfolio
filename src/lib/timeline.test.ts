@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../data/types'
-import { layoutLane, monthsBetween } from './timeline'
+import { layoutLane, monthsBetween, parseCardTitle } from './timeline'
 
 const entry = (
   id: string,
-  start: string,
+  start?: string,
   end?: string,
   status: Entry['status'] = 'done',
   type: Entry['type'] = 'campaign',
@@ -32,14 +32,29 @@ describe('monthsBetween', () => {
   })
 })
 
-describe('layoutLane', () => {
-  it('uses 4px per month and 36px minimum height', () => {
-    const items = layoutLane(
-      [entry('one-week', '2024-03', '2024-03')],
-      { maxDate: '2024-03', today: '2024-03-01' },
+describe('parseCardTitle', () => {
+  it('converts escaped newlines into rendered line breaks', () => {
+    expect(parseCardTitle('Senior Flutter\\nDeveloper')).toBe(
+      'Senior Flutter\nDeveloper',
     )
+  })
+})
 
-    expect(items[0]).toMatchObject({ top: 0, height: 36, subLane: 0, subLaneCount: 1 })
+describe('layoutLane', () => {
+  it('keeps a one-month card at exactly one month height', () => {
+    const items = layoutLane([entry('one-week', '2024-03', '2024-03')], {
+      maxDate: '2024-03',
+      today: '2024-03-01',
+      scale: 22,
+      minimumHeight: 22,
+    })
+
+    expect(items[0]).toMatchObject({
+      top: 0,
+      height: 22,
+      subLane: 0,
+      subLaneCount: 1,
+    })
   })
 
   it('places overlapping items in side-by-side sub-lanes', () => {
@@ -73,7 +88,7 @@ describe('layoutLane', () => {
       { maxDate: '2025-01', today: '2025-01' },
     )
 
-    expect(items[0]).toMatchObject({ top: 0, height: 36 })
+    expect(items[0]).toMatchObject({ top: 0, height: 88 })
   })
 
   it('renders planned items as a 36px minimum-height item', () => {
@@ -82,6 +97,20 @@ describe('layoutLane', () => {
       { maxDate: '2025-04', today: '2025-01' },
     )
 
-    expect(items[0]).toMatchObject({ top: 4, height: 36, subLane: 0, subLaneCount: 1 })
+    expect(items[0]).toMatchObject({
+      top: 22,
+      height: 22,
+      subLane: 0,
+      subLaneCount: 1,
+    })
+  })
+
+  it('places undated planned items at today', () => {
+    const items = layoutLane(
+      [entry('planned', undefined, undefined, 'planned')],
+      { maxDate: '2025-01', today: '2025-01' },
+    )
+
+    expect(items[0]).toMatchObject({ top: 0, height: 22 })
   })
 })

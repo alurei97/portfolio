@@ -1,7 +1,12 @@
 import type { Entry } from '../data/types'
 
-export const TIMELINE_MONTH_SCALE = 4
-export const TIMELINE_MINIMUM_HEIGHT = 36
+export const TIMELINE_MONTH_SCALE = 22
+export const TIMELINE_MINIMUM_HEIGHT = 22
+export const TIMELINE_CARD_GAP = 2
+
+export function parseCardTitle(value: string): string {
+  return value.replaceAll('\\n', '\n')
+}
 
 export interface LayoutLaneOptions {
   maxDate?: string
@@ -16,6 +21,18 @@ export interface TimelineLayoutItem {
   height: number
   subLane: number
   subLaneCount: number
+}
+
+export interface TimelineYear {
+  year: number
+  top: number
+}
+
+export interface TimelineRange {
+  maxDate: string
+  minDate: string
+  height: number
+  years: TimelineYear[]
 }
 
 interface LayoutInterval {
@@ -57,7 +74,9 @@ export function monthsBetween(start: string, end: string): number {
   const duration = endMonth - startMonth + 1
 
   if (duration < 1) {
-    throw new Error(`End month "${end}" cannot be before start month "${start}".`)
+    throw new Error(
+      `End month "${end}" cannot be before start month "${start}".`,
+    )
   }
 
   return duration
@@ -79,8 +98,12 @@ function getEntryEnd(entry: Entry, today: string): number {
   return parseMonth(entry.end)
 }
 
-function getEntryStart(entry: Entry): number {
+function getEntryStart(entry: Entry, today: string): number {
   if (!entry.start) {
+    if (entry.status === 'planned') {
+      return parseMonth(today)
+    }
+
     throw new Error(`Entry "${entry.id}" must have a start month.`)
   }
 
@@ -91,12 +114,54 @@ function getLatestDate(entries: Entry[], today: string): number {
   let latest = parseMonth(today)
 
   for (const entry of entries) {
-    const start = getEntryStart(entry)
+    const start = getEntryStart(entry, today)
     const end = getEntryEnd(entry, today)
     latest = Math.max(latest, start, end)
   }
 
   return latest
+}
+
+function formatMonth(month: number): string {
+  const year = Math.floor(month / 12)
+  const monthOfYear = (month % 12) + 1
+  return `${String(year)}-${String(monthOfYear).padStart(2, '0')}`
+}
+
+export function getTimelineRange(
+  entries: Entry[],
+  today = toMonthValue(new Date()),
+): TimelineRange {
+  const starts = entries.map((entry) => getEntryStart(entry, today))
+  const ends = entries.map((entry) => getEntryEnd(entry, today))
+  const todayMonth = parseMonth(today)
+  const minimum = Math.min(todayMonth, ...starts)
+  const maximum = Math.max(todayMonth, ...ends)
+  const yearValues: TimelineYear[] = []
+
+  for (
+    let year = Math.floor(maximum / 12);
+    year >= Math.floor(minimum / 12);
+    year -= 1
+  ) {
+    const yearEnd = Math.min(maximum, year * 12 + 11)
+    yearValues.push({
+      year,
+      top: (maximum - yearEnd) * TIMELINE_MONTH_SCALE,
+    })
+  }
+
+  const height = Math.max(
+    (maximum - minimum + 1) * TIMELINE_MONTH_SCALE,
+    TIMELINE_MINIMUM_HEIGHT,
+  )
+
+  return {
+    maxDate: formatMonth(maximum),
+    minDate: formatMonth(minimum),
+    height,
+    years: yearValues,
+  }
 }
 
 export function layoutLane(
@@ -111,16 +176,29 @@ export function layoutLane(
     : getLatestDate(entries, today)
 
   const intervals: LayoutInterval[] = entries.map((entry) => {
-    const start = getEntryStart(entry)
+    const start = getEntryStart(entry, today)
     const end = getEntryEnd(entry, today)
     const duration = Math.max(1, end - start + 1)
     const top = (latest - end) * scale
     const height = Math.max(duration * scale, minimumHeight)
 
-    return { entry, start, end, top, height, subLane: 0, subLaneCount: 1 }
+    return {
+      entry,
+      start,
+      end,
+      top,
+      height,
+      subLane: 0,
+      subLaneCount: 1,
+    }
   })
 
-  intervals.sort((a, b) => a.start - b.start || b.end - a.end || a.entry.id.localeCompare(b.entry.id))
+  intervals.sort(
+    (a, b) =>
+      a.start - b.start ||
+      b.end - a.end ||
+      a.entry.id.localeCompare(b.entry.id),
+  )
 
   let componentStart = 0
 
@@ -142,7 +220,9 @@ export function layoutLane(
     const laneEndMonths: number[] = []
 
     for (const interval of component) {
-      let subLane = laneEndMonths.findIndex((laneEnd) => laneEnd < interval.start)
+      let subLane = laneEndMonths.findIndex(
+        (laneEnd) => laneEnd < interval.start,
+      )
       if (subLane === -1) {
         subLane = laneEndMonths.length
       }

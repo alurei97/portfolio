@@ -20,7 +20,7 @@ export function About() {
   }
 
   return (
-    <aside className="hidden flex-col md:flex md:h-[calc(100dvh-4rem)] md:self-start md:overflow-hidden">
+    <aside className="hidden flex-col md:flex md:h-dvh md:self-start md:overflow-hidden md:py-8">
       <AboutIdentity headingId="about-name" />
 
       <div

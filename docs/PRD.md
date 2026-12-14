@@ -49,12 +49,12 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Implement month scaling and duration calculation
   - [x] Implement minimum-height and sub-lane overlap layout
   - [x] Unit test overlap, 1-week item, same-month items, ongoing and planned items
-- [ ] Timeline view
-  - [ ] Add the year axis and three lanes
-  - [ ] Render solid campaign/side-quest/training cards
-  - [ ] Render planned cards with a dashed outline
-  - [ ] Add proportional heights and tall-card content
-  - [ ] Quality gate passed
+- [x] Timeline view
+  - [x] Add the year axis and three lanes
+  - [x] Render solid campaign/side-quest/training cards
+  - [x] Render planned cards with a dashed outline
+  - [x] Add proportional heights and tall-card content
+  - [x] Quality gate passed
 
 **M3 — Details**
 

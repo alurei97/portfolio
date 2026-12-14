@@ -12,6 +12,8 @@ export interface Entry {
   type: EntryType
   status: Status
   title: L10n
+  /** Short card title. Use "\n" for an intentional line break. */
+  cardTitle?: L10n
   org?: L10n
   /** 'YYYY-MM'. Omit for planned entries. */
   start?: string
@@ -21,6 +23,8 @@ export interface Entry {
   tagline: L10n
   /** Serious line: plain one-liner, shown in the detail view (italic, soft blue). */
   summary: L10n
+  /** Short description shown on tall timeline cards and list rows. */
+  cardSummary?: L10n
   highlights: L10nList
   tech: { legendary: string[]; common: string[] }
   links?: {

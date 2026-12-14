@@ -11,8 +11,8 @@ export const about: About = {
     'Ingeniero móvil con más de 5 años de Flutter que publica apps reales para jugadores reales: streaming, suscripciones, juegos offline. Ahora mismo, en multiclase hacia React Native, Kotlin y Spring.',
   ),
   bioLong: t(
-    "I build mobile apps that survive the real world: HLS streaming on Android TV, subscriptions with RevenueCat, offline-first data, and a few games for fun. Five years of Flutter and Dart, with side quests in React and data work. Right now I'm multiclassing: React and React Native on the front, Kotlin and Spring next.",
-    'Construyo apps móviles que sobreviven al mundo real: streaming HLS en Android TV, suscripciones con RevenueCat, datos offline-first y algún juego por diversión. Cinco años de Flutter y Dart, con misiones secundarias en React y datos. Ahora estoy haciendo multiclase: React y React Native en primera línea, y después Kotlin y Spring.',
+    "I build mobile apps that survive the real world: HLS streaming on Android TV, subscriptions with RevenueCat, offline-first data, and a few games for fun. Flutter and Dart since 2019, five of those years professionally, with side quests in React and data work. Right now I'm multiclassing: React and React Native on the front, Kotlin and Spring next.",
+    'Construyo apps móviles que sobreviven al mundo real: streaming HLS en Android TV, suscripciones con RevenueCat, datos offline-first y algún juego por diversión. Flutter y Dart desde 2019, cinco de esos años de forma profesional, con misiones secundarias en React y datos. Ahora estoy haciendo multiclase: React y React Native en primera línea, y después Kotlin y Spring.',
   ),
   stack: {
     main: ['Flutter · Dart', 'React Native · TypeScript'],
@@ -38,15 +38,15 @@ export const entries = [
     status: 'done',
     title: t('Senior Flutter Developer', 'Desarrollador Flutter Senior'),
     org: same('Dots. Memories'),
-    start: '2025-01',
+    start: '2025-02',
     end: '2026-09',
     tagline: t(
-      'Main quest: modernizing a legacy app used by 5M+ people.',
-      'Misión principal: modernizar una app heredada que usan más de 5 M de personas.',
+      'Last main quest: modernizing and creating featured in an app used by 5M+ people.',
+      'Última misión principal: modernizar y crear nuevas funcionalidad en una app que usan más de 5 M de personas.',
     ),
     summary: t(
-      'Worked on a Flutter app with millions of users: modernized its architecture, added subscriptions and built a video recap feature.',
-      'Trabajé en una app Flutter con millones de usuarios: modernicé su arquitectura, añadí suscripciones y construí una función de resúmenes en vídeo.',
+      'Worked on a Flutter app with millions of users: modernized its architecture, added subscriptions and built features.',
+      'Trabajé en una app Flutter con millones de usuarios: modernicé su arquitectura, añadí suscripciones y construí nuevas funcionalidades.',
     ),
     highlights: {
       en: [
@@ -88,8 +88,8 @@ export const entries = [
     type: 'campaign',
     status: 'done',
     title: t(
-      'Research Assistant, Doctoral Project',
-      'Asistente de investigación, proyecto doctoral',
+      'Research Assistant',
+      'Asistente de investigación',
     ),
     org: t('University of Córdoba', 'Universidad de Córdoba'),
     start: '2025-05',
@@ -104,10 +104,10 @@ export const entries = [
     ),
     highlights: {
       en: [
-        'Preprocessed 7,000+ clinical records with Python, pandas, NumPy and scikit-learn so a doctoral research project could train its models.',
+        'Preprocessed 7,000+ clinical records with Python, pandas, NumPy and scikit-learn',
       ],
       es: [
-        'Preprocesé más de 7.000 registros clínicos con Python, pandas, NumPy y scikit-learn para que un proyecto de investigación doctoral entrenara sus modelos.',
+        'Preprocesé más de 7.000 registros clínicos con Python, pandas, NumPy y scikit-learn',
       ],
     },
     tech: {
@@ -133,14 +133,14 @@ export const entries = [
     ),
     highlights: {
       en: [
-        'Built Flutter apps for regional TV broadcasters and sports/media brands: CanalSur Más, A Galega, Xabarín, Barça One, Vivo Azzurro TV, PSOE Play.',
+        'Built Flutter apps for regional TV broadcasters and sports/media brands: CanalSur Más, A Galega, Xabarín, Barça One, Vivo Azzurro TV, PSOE Play...',
         'Implemented HLS playback with audio and subtitle parsing, plus offline downloads with FFmpeg, tested on real Android TV devices.',
-        'Integrated analytics and push notifications (Countly, GA4, Adobe Analytics), RevenueCat, Stripe and consent platforms (Sibbo, Didomi) through native Method Channels.',
+        'Integrated analytics (Countly, GA4, Adobe Analytics), push notifications, RevenueCat, Stripe and consent platforms (Sibbo, Didomi) through native Method Channels.',
       ],
       es: [
-        'Desarrollé apps Flutter para televisiones autonómicas y marcas de deporte y medios: CanalSur Más, A Galega, Xabarín, Barça One, Vivo Azzurro TV, PSOE Play.',
+        'Desarrollé apps Flutter para televisiones autonómicas y marcas de deporte y medios: CanalSur Más, A Galega, Xabarín, Barça One, Vivo Azzurro TV, PSOE Play...',
         'Implementé reproducción HLS con análisis de pistas de audio y subtítulos, además de descargas offline con FFmpeg, probadas en dispositivos Android TV reales.',
-        'Integré analítica y notificaciones push (Countly, GA4, Adobe Analytics), RevenueCat, Stripe y plataformas de consentimiento (Sibbo, Didomi) mediante Method Channels nativos.',
+        'Integré analíticas (Countly, GA4, Adobe Analytics), notificaciones push , RevenueCat, Stripe y plataformas de consentimiento (Sibbo, Didomi) mediante Method Channels nativos.',
       ],
     },
     tech: {
@@ -184,13 +184,13 @@ export const entries = [
       en: [
         'Extended a telemedicine platform used in small hospital projects: NestJS and GraphQL backend features, Flutter patient-app features with Firebase, and Elm web features.',
         'Built an internal anti-spam email client in Flutter from scratch.',
-        "Built the backend and the Flutter mobile/web clients for an ML/AI job-board platform (it didn't reach a full release before I left).",
+        "Built the backend and the Flutter mobile/web clients for an ML/AI job-board platform.",
         'Worked remotely on a GCP development machine through VS Code SSH, with Docker containers.',
       ],
       es: [
         'Amplié una plataforma de telemedicina usada en pequeños proyectos hospitalarios: funciones de backend con NestJS y GraphQL, funciones de la app de pacientes en Flutter con Firebase y funciones web en Elm.',
         'Construí desde cero un cliente interno de correo antispam en Flutter.',
-        'Construí el backend y los clientes Flutter móvil y web de una plataforma de empleo con ML/IA (no llegó a lanzarse del todo antes de mi salida).',
+        'Construí el backend y los clientes Flutter móvil y web de una plataforma de empleo con ML/IA.',
         'Trabajé en remoto sobre una máquina de desarrollo en GCP con VS Code SSH y contenedores Docker.',
       ],
     },
@@ -200,39 +200,13 @@ export const entries = [
     },
   },
   {
-    id: '3d-online-films',
-    type: 'campaign',
-    status: 'done',
-    title: t('Freelance Mobile Developer', 'Desarrollador móvil freelance'),
-    org: same('3D Online Films'),
-    start: '2019-10',
-    end: '2022-09',
-    tagline: t(
-      'First solo quest: an Android app for a VR 3D film site.',
-      'Primera misión en solitario: una app Android para una web de cine 3D en realidad virtual.',
-    ),
-    summary: t(
-      'Made and published an Android app for a 3D movie website, handling the store release myself.',
-      'Hice y publiqué una app Android para una web de películas en 3D, encargándome yo mismo del lanzamiento en la tienda.',
-    ),
-    highlights: {
-      en: [
-        'Built the Android app in Flutter/Dart and handled the Google Play release myself.',
-      ],
-      es: [
-        'Desarrollé la app Android con Flutter/Dart y gestioné yo mismo la publicación en Google Play.',
-      ],
-    },
-    tech: { legendary: ['Flutter'], common: ['Dart', 'Google Play Console'] },
-  },
-  {
     id: 'magtel',
     type: 'campaign',
     status: 'done',
     title: t('Cybersecurity Intern', 'Becario de ciberseguridad'),
     org: same('Magtel'),
     start: '2020-12',
-    end: '2021-05',
+    end: '2021-04',
     tagline: t(
       "Cybersecurity practice: testing the company's own website.",
       'Práctica de ciberseguridad: poniendo a prueba la web de la propia empresa.',
@@ -252,6 +226,34 @@ export const entries = [
       ],
     },
     tech: { legendary: ['Security assessment'], common: ['IT support'] },
+  },
+  {
+    id: '3d-online-films',
+    type: 'campaign',
+    status: 'done',
+    title: t('Freelance Mobile Developer', 'Desarrollador móvil freelance'),
+    org: same('3D Online Films'),
+    start: '2019-11',
+    end: '2022-09',
+    tagline: t(
+      'First solo quest: an Android app for a VR 3D film site.',
+      'Primera misión en solitario: una app Android para una web de cine 3D en realidad virtual.',
+    ),
+    summary: t(
+      'Made and published an Android app for a 3D movie website, handling the store release myself.',
+      'Hice y publiqué una app Android para una web de películas en 3D, encargándome yo mismo del lanzamiento en la tienda.',
+    ),
+    highlights: {
+      en: [
+        'Built the Android app in Flutter/Dart and handled the Google Play release myself.',
+        'Before settling on Flutter, I prototyped with PhoneGap and Jasonelle, so I chose it on purpose, not by default.',
+      ],
+      es: [
+        'Desarrollé la app Android con Flutter/Dart y gestioné yo mismo la publicación en Google Play.',
+        'Antes de quedarme con Flutter, hice prototipos con PhoneGap y Jasonelle, así que lo elegí a propósito, no por defecto.',
+      ],
+    },
+    tech: { legendary: ['Flutter'], common: ['Dart', 'Google Play Console', 'Jasonelle', 'Phonegap'] },
   },
   {
     id: 'neon-project',
@@ -282,79 +284,73 @@ export const entries = [
     tech: { legendary: ['Django', 'React'], common: ['HTML', 'CSS', 'Redux'] },
   },
 
+
   // ───────────────────────── Side quests (projects) ─────────────────────────
+  // {
+  //   id: "test-id",
+  //   type: "sidequest",
+  //   status: "planned",
+  //   title: same("test title"),
+  //   org: same("---"),
+  //   start: "2027-05",
+  //   // end: "2026-12",
+  //   tagline: same(
+  //     "dtttt"
+  //   ),
+  //   summary: same(
+  //     "rtyrty"
+  //   ),
+  //   cardSummary: same(
+  //     "sdfgsd"
+  //   ),
+  //   highlights: {
+  //     en: [],
+  //     es: [],
+  //   },
+  //   tech: {
+  //     legendary: [],
+  //     common: [],
+  //   },
+  // },
   {
-    id: 'pitbox-wall',
-    type: 'sidequest',
-    status: 'done',
-    title: same('Pitbox Wall'),
-    org: same('Flutter · Android/iOS'),
-    start: '2026-09',
-    end: '2026-09',
+    id: "quest-log",
+    type: "sidequest",
+    status: "ongoing",
+    // status: "completed",
+    title: t("Quest Log — this portfolio", "Quest Log — este portfolio"),
+    cardTitle: t("Quest Log", "Quest Log"),
+    org: same("React / TypeScript"),
+    start: "2026-12",
+    // end: "2026-12",
     tagline: t(
-      'Your pit-wall companion for F1 race weekends.',
-      'Tu compañero de muro de boxes para los fines de semana de F1.',
+      "A portfolio entry about the portfolio. To understand it, see: this entry.",
+      "Una entrada del portfolio sobre el portfolio. Para entenderla, consulta: esta entrada.",
     ),
     summary: t(
-      'An F1 companion app with race calendars, results and standings, plus an assistant that answers stats questions. Published on Google Play.',
-      'Una app de F1 con calendarios de carrera, resultados y clasificaciones, además de un asistente que responde preguntas de estadísticas. Publicada en Google Play.',
+      "My portfolio website: an interactive timeline of my work, projects and training, in English and Spanish, with light and dark themes.",
+      "Mi web de portfolio: una cronología interactiva de mi trabajo, proyectos y formación, en inglés y español, con tema claro y oscuro.",
+    ),
+    cardSummary: t(
+      "A portfolio entry about the portfolio.",
+      "Una entrada del portfolio sobre el portfolio.",
     ),
     highlights: {
       en: [
-        'Race schedules, qualifying and race results, driver profiles and standings, all from public F1 data.',
-        'An interactive standings-progression chart, backed by an offline-first Drift/SQLite cache with freshness rules for each kind of data.',
-        'A streaming natural-language assistant that answers F1 stats questions from the cached season context.',
+        "Built with React, TypeScript, Vite and Tailwind, phase by phase from a written PRD.",
+        "A timeline where each card's height is proportional to the time spent, with overlapping entries side by side.",
+        "English and Spanish, light and dark themes, and a layout designed for desktop and mobile from the start.",
+        "All content lives in one typed data file, and the timeline layout logic is kept in pure, tested functions.",
       ],
       es: [
-        'Calendarios de carrera, resultados de clasificación y carrera, perfiles de pilotos y clasificaciones, todo a partir de datos públicos de F1.',
-        'Un gráfico interactivo de evolución del campeonato, apoyado en una caché offline-first con Drift/SQLite y reglas de frescura según el tipo de dato.',
-        'Un asistente en lenguaje natural con respuestas en streaming que contesta preguntas de estadísticas de F1 a partir del contexto de temporada en caché.',
+        "Construida con React, TypeScript, Vite y Tailwind, fase a fase a partir de un PRD escrito.",
+        "Una cronología donde la altura de cada tarjeta es proporcional al tiempo dedicado, con las entradas que coinciden en el tiempo una al lado de otra.",
+        "Inglés y español, temas claro y oscuro, y un diseño pensado desde el principio para escritorio y móvil.",
+        "Todo el contenido vive en un único archivo de datos tipado, y la lógica de la cronología está en funciones puras con tests.",
       ],
     },
     tech: {
-      legendary: ['Flutter', 'Drift / SQLite'],
-      common: ['Dart', 'Public F1 data', 'Natural-language assistant'],
-    },
-    links: {
-      playStore: 'https://play.google.com/store/apps/details?id=com.alurei97.pitboxwall',
-      github: 'https://github.com/alurei97/pitbox_wall',
-    },
-  },
-  {
-    id: 'fliou-fliou',
-    type: 'sidequest',
-    status: 'done',
-    title: same('Fliou Fliou'),
-    org: same('Flutter'),
-    start: '2026-06',
-    end: '2026-07',
-    tagline: t(
-      'An offline card game where 2–5 players face AI opponents.',
-      'Un juego de cartas offline donde 2–5 jugadores se enfrentan a oponentes con IA.',
-    ),
-    summary: t(
-      'A card game for 2–5 players against computer opponents, playable offline, with a tutorial and English/Spanish support. Published on Google Play.',
-      'Un juego de cartas para 2–5 jugadores contra oponentes controlados por el ordenador, jugable sin conexión y con tutorial y soporte en inglés y español. Publicado en Google Play.',
-    ),
-    highlights: {
-      en: [
-        'Implemented the turn actions, card rules and win conditions for a digital card game.',
-        'Kept the rulebook apart from the interface: a pure Dart domain layer with Clean Architecture, and a Cubit running the game loop.',
-        'Added a tutorial, animated card interactions and English/Spanish localization.',
-      ],
-      es: [
-        'Implementé las acciones por turno, las reglas de las cartas y las condiciones de victoria de un juego de cartas digital.',
-        'Separé el reglamento de la interfaz: una capa de dominio en Dart puro con Clean Architecture y un Cubit que lleva el bucle de juego.',
-        'Añadí un tutorial, interacciones animadas de las cartas y localización en inglés y español.',
-      ],
-    },
-    tech: {
-      legendary: ['Flutter', 'Cubit'],
-      common: ['Dart', 'Clean Architecture', 'Localization'],
-    },
-    links: {
-      playStore: 'https://play.google.com/store/apps/details?id=com.flioufliou.fliou_fliou',
-      github: 'https://github.com/alurei97/fliou_fliou',
+      legendary: ["React", "TypeScript"],
+      common: ["Vite", "Tailwind CSS", "Vitest", "GitHub Actions", "i18n (EN/ES)", "CSS variables theming"],
     },
   },
   {
@@ -365,8 +361,9 @@ export const entries = [
       'Nani? — Anime Randomizer & Tracker',
       'Nani? — Aleatorizador y seguimiento de anime',
     ),
+    cardTitle: t('Nani?', 'Nani?'),
     org: same('React Native / Expo'),
-    start: '2026-11',
+    start: '2026-10',
     end: '2026-11',
     tagline: t(
       'An anime randomizer and tracker, built to learn React Native.',
@@ -410,10 +407,84 @@ export const entries = [
     },
   },
   {
+    id: 'pitbox-wall',
+    type: 'sidequest',
+    status: 'done',
+    title: same('Pitbox Wall'),
+    org: same('Flutter · Android/iOS'),
+    start: '2026-09',
+    end: '2026-09',
+    tagline: t(
+      'Your pit-wall companion for F1 race weekends.',
+      'Tu compañero de muro de boxes para los fines de semana de F1.',
+    ),
+    summary: t(
+      'An F1 companion app with race calendars, results and standings, plus an assistant that answers stats questions. Published on Google Play.',
+      'Una app de F1 con calendarios de carrera, resultados y clasificaciones, además de un asistente que responde preguntas de estadísticas. Publicada en Google Play.',
+    ),
+    highlights: {
+      en: [
+        'Race schedules, qualifying and race results, driver profiles and standings, all from public F1 data.',
+        'An interactive standings-progression chart, backed by an offline-first Drift/SQLite cache with freshness rules for each kind of data.',
+        'A streaming natural-language assistant that answers F1 stats questions from the cached season context.',
+      ],
+      es: [
+        'Calendarios de carrera, resultados de clasificación y carrera, perfiles de pilotos y clasificaciones, todo a partir de datos públicos de F1.',
+        'Un gráfico interactivo de evolución del campeonato, apoyado en una caché offline-first con Drift/SQLite y reglas de frescura según el tipo de dato.',
+        'Un asistente en lenguaje natural con respuestas en streaming que contesta preguntas de estadísticas de F1 a partir del contexto de temporada en caché.',
+      ],
+    },
+    tech: {
+      legendary: ['Flutter', 'Drift / SQLite'],
+      common: ['Dart', 'Public F1 data', 'Natural-language assistant'],
+    },
+    links: {
+      playStore: 'https://play.google.com/store/apps/details?id=com.alurei97.pitboxwall',
+      github: 'https://github.com/alurei97/pitbox_wall',
+    },
+  },
+  {
+    id: 'fliou-fliou',
+    type: 'sidequest',
+    status: 'done',
+    title: same('Fliou Fliou'),
+    org: same('Flutter'),
+    start: '2026-07',
+    end: '2026-08',
+    tagline: t(
+      'An offline card game where 2–5 players face AI opponents.',
+      'Un juego de cartas offline donde 2–5 jugadores se enfrentan a oponentes con IA.',
+    ),
+    summary: t(
+      'A card game for 2–5 players against computer opponents, playable offline, with a tutorial and English/Spanish support. Published on Google Play.',
+      'Un juego de cartas para 2–5 jugadores contra oponentes controlados por el ordenador, jugable sin conexión y con tutorial y soporte en inglés y español. Publicado en Google Play.',
+    ),
+    highlights: {
+      en: [
+        'Implemented the turn actions, card rules and win conditions for a digital card game.',
+        'Kept the rulebook apart from the interface: a pure Dart domain layer with Clean Architecture, and a Cubit running the game loop.',
+        'Added a tutorial, animated card interactions and English/Spanish localization.',
+      ],
+      es: [
+        'Implementé las acciones por turno, las reglas de las cartas y las condiciones de victoria de un juego de cartas digital.',
+        'Separé el reglamento de la interfaz: una capa de dominio en Dart puro con Clean Architecture y un Cubit que lleva el bucle de juego.',
+        'Añadí un tutorial, interacciones animadas de las cartas y localización en inglés y español.',
+      ],
+    },
+    tech: {
+      legendary: ['Flutter', 'Cubit'],
+      common: ['Dart', 'Clean Architecture', 'Localization'],
+    },
+    links: {
+      playStore: 'https://play.google.com/store/apps/details?id=com.flioufliou.fliou_fliou',
+      github: 'https://github.com/alurei97/fliou_fliou',
+    },
+  },
+  {
     id: 'flame-arcade',
     type: 'sidequest',
     status: 'done',
-    title: t('Ballz Grabber (Aracde game Flutter + Flame)', 'Ballz Grabber (Juego arcade Flutter + Flame)'),
+    title: same('Ballz Grabber'),
     org: same('Flutter · Flame'),
     start: '2025-01',
     end: '2025-01',
@@ -446,7 +517,7 @@ export const entries = [
     status: 'done',
     title: t('Alertivity', 'Alertivity'),
     org: t("Bachelor's thesis", 'Trabajo de Fin de Grado'),
-    start: '2019-10',
+    start: '2019-02',
     end: '2019-10',
     tagline: t(
       'Thesis quest: an outdoor safety app with location-based alerts.',
@@ -462,7 +533,7 @@ export const entries = [
         "Follows your route on Google Maps (routes stored as KML files) and sends the alert by itself if you stay still for too long, exceed the route's estimated time or drift away from the route.",
         'Alerts are up to 1 call and 2 SMS, also available on demand with an emergency button.',
         'Users and data with Firebase Authentication and Realtime Database; start, pause and finish routes with an estimated duration; Android permissions and notifications.',
-        'Graduated with Matrícula de Honor (Highest Honours), delivered with a technical manual, code manual, user manual, presentation and demo video.',
+        'Graduated with Highest Honours, delivered with a technical manual, code manual, user manual, presentation and demo video.',
       ],
       es: [
         'Una app Android nativa (Java, Android 9) que avisa automáticamente a los teléfonos elegidos cuando algo va mal durante una actividad al aire libre.',
@@ -487,37 +558,6 @@ export const entries = [
       demo: 'https://youtu.be/4ikQq9jpu2w',
     },
   },
-  // {
-  //   id: 'game-time-planner',
-  //   type: 'sidequest',
-  //   status: 'planned',
-  //   title: t(
-  //     'Game time planner (working title)',
-  //     'Planificador de tiempo de juegos (título provisional)',
-  //   ),
-  //   tagline: t(
-  //     'Can I finish this game before the next release? The planner decides.',
-  //     '¿Puedo terminar este juego antes del próximo lanzamiento? El planificador decide.',
-  //   ),
-  //   summary: t(
-  //     'A planned app to manage a game backlog and release dates, built to learn Kotlin, Jetpack Compose and Spring Boot.',
-  //     'Una app planificada para gestionar tu backlog de juegos y las fechas de lanzamiento, creada para aprender Kotlin, Jetpack Compose y Spring Boot.',
-  //   ),
-  //   highlights: {
-  //     en: [
-  //       'Track your backlog and upcoming releases, and see what you can realistically finish.',
-  //       'Built to learn Kotlin, Jetpack Compose and Spring Boot.',
-  //     ],
-  //     es: [
-  //       'Sigue tu backlog y los próximos lanzamientos, y te dice qué puedes terminar de forma realista.',
-  //       'Creada para aprender Kotlin, Jetpack Compose y Spring Boot.',
-  //     ],
-  //   },
-  //   tech: {
-  //     legendary: ['Kotlin', 'Jetpack Compose', 'Spring Boot'],
-  //     common: [],
-  //   },
-  // },
 
   // ───────────────────────── Training ─────────────────────────
   {
@@ -528,12 +568,16 @@ export const entries = [
       'Computer Engineering, Specialisation in Computing',
       'Ingeniería Informática, Mención en Computación',
     ),
+    cardTitle: t(
+      'Computer Engineering',
+      'Ingeniería Informática',
+    ),
     org: t('University of Córdoba', 'Universidad de Córdoba'),
     start: '2015-09',
     end: '2019-10',
     tagline: t(
-      'Starting class: Computer Engineering, specialising in Computing.',
-      'Clase inicial: Ingeniería Informática, especialización en Computación.',
+      'Starting class: Specialising in Computing.',
+      'Clase inicial: Especialización en Computación.',
     ),
     summary: t(
       'A four-year engineering degree specialised in computing; my thesis earned the highest honours.',
@@ -554,6 +598,10 @@ export const entries = [
     title: t(
       'Cisco Networking Academy: CCNA 1 and 2',
       'Cisco Networking Academy: CCNA 1 y 2',
+    ),
+    cardTitle: t(
+      'CCNA 1 and 2',
+      'CCNA 1 y 2',
     ),
     org: same('Cisco Networking Academy'),
     start: '2018-06',
@@ -580,10 +628,10 @@ export const entries = [
     status: 'done',
     title: t(
       'Advanced Cybersecurity Programme',
-      'Programa avanzado de ciberseguridad',
+      'Programa avanzado de Ciberseguridad',
     ),
     org: same('Mainfor'),
-    start: '2020-06',
+    start: '2020-04',
     end: '2020-06',
     tagline: t(
       'Side training in cybersecurity.',
@@ -615,7 +663,7 @@ export const entries = [
   {
     id: 'iot-smart-city-5g',
     type: 'training',
-    status: 'ongoing',
+    status: 'done',
     title: t(
       'IoT and Smart City Solutions for 5G',
       'IoT y Smart City aplicables a entornos 5G',

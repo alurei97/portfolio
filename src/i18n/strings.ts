@@ -30,6 +30,10 @@ export const strings: Record<Locale, Record<string, string>> = {
     'theme.dark': 'dark',
 
     'timeline.title': 'Quest log',
+    'timeline.label': 'Career and project timeline',
+    'timeline.lanes.campaign': '● Campaigns',
+    'timeline.lanes.sidequest': '◆ Side quests',
+    'timeline.lanes.training': '▲ Training',
   },
   es: {
     'about.bio.readMore': 'Leer más ↓',
@@ -60,5 +64,9 @@ export const strings: Record<Locale, Record<string, string>> = {
     'theme.dark': 'oscuro',
 
     'timeline.title': 'Registro de misiones',
+    'timeline.label': 'Cronología profesional y de proyectos',
+    'timeline.lanes.campaign': '● Campañas',
+    'timeline.lanes.sidequest': '◆ Misiones secundarias',
+    'timeline.lanes.training': '▲ Formación',
   },
 }

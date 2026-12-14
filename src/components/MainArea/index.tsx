@@ -1,11 +1,14 @@
 import { useLanguage } from '../../context/LanguageContext'
+import { Timeline } from '../Timeline'
 
 export function MainArea() {
   const { t } = useLanguage()
 
   return (
-    <section className="min-w-0 text-3xl md:h-[calc(100dvh-4rem)] md:overflow-y-auto md:overscroll-contain md:pl-6">
-      <h1>{t('timeline.title')}</h1>
+    <section className="themed-scrollbar min-w-0 md:h-dvh md:overflow-auto md:overscroll-contain md:pl-6 md:pr-1">
+      <div className="h-8" aria-hidden="true" />
+      <h1 className="text-3xl">{t('timeline.title')}</h1>
+      <Timeline />
     </section>
   )
 }
