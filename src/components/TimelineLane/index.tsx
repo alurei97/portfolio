@@ -25,7 +25,7 @@ export function TimelineLane({
 
   return (
     <section className="relative z-10 min-w-40" aria-label={label}>
-      <h2 className="sticky top-0 z-10 h-10 bg-page-bg pt-2 pb-0.5 text-sm font-semibold">
+      <h2 className="sticky top-0 z-30 -mx-1.5 h-10 bg-page-bg px-1.5 pt-2 pb-0.5 text-sm font-semibold">
         {label}
       </h2>
       <div className="relative" style={{ height }}>
@@ -34,6 +34,7 @@ export function TimelineLane({
             key={item.entry.id}
             item={item}
             isSelected={item.entry.id === selectedEntryId}
+            isDimmed={selectedEntryId !== null && item.entry.id !== selectedEntryId}
             onSelect={onSelectEntry}
           />
         ))}

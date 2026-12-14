@@ -37,6 +37,7 @@ export function TimelineDetail({
   return (
     <aside
       aria-labelledby="timeline-detail-title"
+      data-timeline-detail
       data-selection-controls
       onKeyDown={handleKeyDown}
       className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card-bg p-5 shadow-lg md:block xl:sticky xl:top-4 xl:z-20 xl:w-80 xl:shrink-0"

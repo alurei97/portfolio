@@ -31,12 +31,14 @@ const ongoingClassNames: Record<EntryType, string> = {
 interface TimelineCardProps {
   item: TimelineLayoutItem
   isSelected: boolean
+  isDimmed: boolean
   onSelect: (id: string) => void
 }
 
 export function TimelineCard({
   item,
   isSelected,
+  isDimmed,
   onSelect,
 }: TimelineCardProps) {
   const { locale } = useLanguage()
@@ -80,7 +82,7 @@ export function TimelineCard({
       title={item.subLaneCount > 1 ? entry.title[locale] : undefined}
       className={`absolute block overflow-hidden rounded-lg px-2.5 py-2 text-left
         focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-training-foreground
-        ${selectionClassName} ${colorClassName}`}
+        ${selectionClassName} ${isDimmed ? 'opacity-70' : ''} ${colorClassName}`}
       style={position}
     >
       <span

@@ -63,7 +63,8 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add stable newest-first entry ordering
   - [x] Add previous/next and jump-list navigation to the detail panel
 - [ ] Desktop details
-  - [ ] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
+  - [x] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
+  - [x] Dim non-selected cards and auto-pan horizontally to reveal the selected card
   - [ ] Add the permanent list detail panel
   - [ ] Add overlaps/At-the-same-time pills
 - [ ] Entry detail content
