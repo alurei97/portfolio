@@ -58,10 +58,10 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M3 — Details**
 
-- [ ] Selection and navigation
+- [x] Selection and navigation
   - [x] Sync the selected entry with `#id`
   - [x] Add stable newest-first entry ordering
-  - [ ] Add previous/next and jump-list navigation
+  - [x] Add previous/next and jump-list navigation to the detail panel
 - [ ] Desktop details
   - [ ] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
   - [ ] Add the permanent list detail panel

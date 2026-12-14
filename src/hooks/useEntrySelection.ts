@@ -42,7 +42,7 @@ export function useEntrySelection() {
       if (
         selectedEntryId !== null &&
         event.target instanceof Element &&
-        !event.target.closest('[data-timeline-card]')
+        !event.target.closest('[data-timeline-card], [data-selection-controls]')
       ) {
         selectEntry(null)
       }
@@ -51,6 +51,19 @@ export function useEntrySelection() {
     document.addEventListener('click', handleClick)
     return () => {
       document.removeEventListener('click', handleClick)
+    }
+  }, [selectedEntryId, selectEntry])
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && selectedEntryId !== null) {
+        selectEntry(null)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [selectedEntryId, selectEntry])
 

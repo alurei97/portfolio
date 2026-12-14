@@ -34,6 +34,11 @@ export const strings: Record<Locale, Record<string, string>> = {
     'timeline.lanes.campaign': '● Campaigns',
     'timeline.lanes.sidequest': '◆ Side quests',
     'timeline.lanes.training': '▲ Training',
+    'selection.navigation.label': 'Entry navigation',
+    'selection.navigation.previous': 'Previous entry',
+    'selection.navigation.next': 'Next entry',
+    'selection.navigation.jump': 'Choose entry {current} of {total}',
+    'selection.close': 'Close entry details',
   },
   es: {
     'about.bio.readMore': 'Leer más ↓',
@@ -68,5 +73,10 @@ export const strings: Record<Locale, Record<string, string>> = {
     'timeline.lanes.campaign': '● Campañas',
     'timeline.lanes.sidequest': '◆ Misiones secundarias',
     'timeline.lanes.training': '▲ Formación',
+    'selection.navigation.label': 'Navegación de entradas',
+    'selection.navigation.previous': 'Entrada anterior',
+    'selection.navigation.next': 'Entrada siguiente',
+    'selection.navigation.jump': 'Elegir entrada {current} de {total}',
+    'selection.close': 'Cerrar detalles',
   },
 }
