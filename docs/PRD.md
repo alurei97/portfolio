@@ -59,8 +59,8 @@ Work in milestones and commit after each. Tick items as they are done.
 **M3 — Details**
 
 - [ ] Selection and navigation
-  - [ ] Sync the selected entry with `#id`
-  - [ ] Add stable newest-first entry ordering
+  - [x] Sync the selected entry with `#id`
+  - [x] Add stable newest-first entry ordering
   - [ ] Add previous/next and jump-list navigation
 - [ ] Desktop details
   - [ ] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
@@ -438,6 +438,7 @@ The open decision in section 16 (overlay vs push) is settled: there is no overla
 Top to bottom: navigation row, “At the same time” pill, type label, title, org and dates, nerd line (quote style), serious line (italic, soft blue), highlights, Legendary loot (core stack), Common loot (also used), then screenshots and store/GitHub buttons when they exist.
 
 - **Navigation row:** `‹  n / N ▾  ›` and a close button. The arrows step through all entries in one fixed order: newest start date first, then newest end date, then type (Campaign, Side quest, Training), then title. Planned items come first. The counter is a button that opens a plain list of all entries to jump to any one. There is no dot strip and no scrolling strip.
+- **Ordering details:** undated planned items follow dated planned items; ongoing entries sort ahead of finished entries with the same start. Ties use the English title and then ID, so changing language does not reorder navigation.
 - **At the same time pill:** shown only when the entry overlaps in time with others (their date ranges intersect). It sits directly above the type label, in a subtle blue tint (`#8DB8D8` on `rgba(141,184,216,.14)` in dark mode, `#3A6F96` on `rgba(58,111,150,.12)` in light). Clicking it selects that entry. If there are several, show one pill each, wrapping onto lines.
 - **Esc** closes the panel, and arrow keys move to the previous or next entry when focus is inside the panel.
 
