@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { EntryType } from '../../data/types'
 import {
+  formatEntryDateRange,
   TIMELINE_CARD_GAP,
   parseCardTitle,
   type TimelineLayoutItem,
@@ -41,14 +42,20 @@ export function TimelineCard({
   isDimmed,
   onSelect,
 }: TimelineCardProps) {
-  const { locale } = useLanguage()
+  const { locale, t } = useLanguage()
   const { entry } = item
   const isPlanned = entry.status === 'planned'
   const isOngoing = entry.status === 'ongoing'
   const isTall = item.height > 120
+  const hasCompactMeta = item.durationMonths >= 2 && item.height >= 66
   const cardTitle = entry.cardTitle?.[locale] ?? entry.title[locale]
   const cardSummary = entry.cardSummary?.[locale] ?? entry.tagline[locale]
   const parsedCardTitle = parseCardTitle(cardTitle)
+  const dateRange = formatEntryDateRange(
+    entry,
+    locale,
+    t('entry.status.ongoing'),
+  )
   const subLaneWidth = 100 / item.subLaneCount
   const leftInset = item.subLane > 0 ? TIMELINE_CARD_GAP / 2 : 0
   const rightInset =
@@ -64,12 +71,21 @@ export function TimelineCard({
     : isOngoing
       ? ongoingClassNames[entry.type]
       : `${solidClassNames[entry.type]} text-onfill-text`
-  const titleClassName = isTall
-    ? 'sticky top-0 block'
-    : 'flex h-full items-center'
+  const titleClassName =
+    isTall
+      ? 'block'
+      : hasCompactMeta
+        ? 'block'
+        : 'flex h-full items-center'
+  const contentClassName = isTall
+    ? 'flex h-full flex-col justify-center py-1'
+    : hasCompactMeta
+      ? 'flex h-full flex-col justify-center'
+      : 'flex h-full items-center'
   const selectionClassName = isSelected
-    ? 'z-20 ring-2 ring-text ring-offset-2 ring-offset-page-bg'
+    ? 'z-20 ring-2 ring-inset ring-text'
     : 'ring-1 ring-inset ring-page-bg'
+  const verticalPaddingClassName = item.height <= 36 ? 'py-0' : 'py-2'
 
   return (
     <button
@@ -80,21 +96,49 @@ export function TimelineCard({
         onSelect(entry.id)
       }}
       title={item.subLaneCount > 1 ? entry.title[locale] : undefined}
-      className={`absolute block overflow-hidden rounded-lg px-2.5 py-2 text-left
+      className={`absolute block overflow-hidden rounded-lg px-2.5 ${verticalPaddingClassName} text-left
         focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-training-foreground
         ${selectionClassName} ${isDimmed ? 'opacity-70' : ''} ${colorClassName}`}
       style={position}
     >
-      <span
-        className={`${titleClassName} whitespace-pre-line font-bold leading-tight`}
-      >
-        {parsedCardTitle}
-      </span>
-      {isTall && (
-        <span className="mt-1 block text-xs leading-relaxed">
-          {cardSummary}
+      <div className={contentClassName}>
+        <span
+          className={`${titleClassName} whitespace-pre-line font-bold leading-tight`}
+        >
+          {parsedCardTitle}
         </span>
-      )}
+        {hasCompactMeta && !isTall && (
+          <>
+            {item.height >= 66 && entry.org && (
+              <span className="mt-0.5 block truncate text-[11px] leading-tight opacity-90">
+                {entry.org[locale]}
+              </span>
+            )}
+            {dateRange && (
+              <span className="mt-0.5 block truncate text-[10px] leading-tight opacity-90">
+                {dateRange}
+              </span>
+            )}
+          </>
+        )}
+        {isTall && (
+          <>
+            {entry.org && (
+              <span className="mt-1 block text-[11px] leading-tight opacity-90">
+                {entry.org[locale]}
+              </span>
+            )}
+            {dateRange && (
+              <span className="mt-0.5 block text-[11px] leading-tight opacity-90">
+                {dateRange}
+              </span>
+            )}
+            <span className="mt-1 block text-xs leading-relaxed">
+              <span className="italic">{cardSummary}</span>
+            </span>
+          </>
+        )}
+      </div>
     </button>
   )
 }

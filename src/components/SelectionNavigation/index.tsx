@@ -31,7 +31,7 @@ function NavigationArrow({
           onSelectEntry(entryId)
         }
       }}
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-xl disabled:opacity-50"
+      className="flex h-11 w-11 items-center justify-center text-xl disabled:opacity-50"
     >
       <span aria-hidden="true">{symbol}</span>
     </button>
@@ -69,7 +69,7 @@ export function SelectionNavigation({
     <nav
       aria-label={t('selection.navigation.label')}
       data-selection-controls
-      className="relative my-4 flex items-center gap-2"
+      className="relative flex items-center gap-1"
     >
       <NavigationArrow
         entryId={previousEntryId}
@@ -83,7 +83,7 @@ export function SelectionNavigation({
             current: String(selectedIndex + 1),
             total: String(entries.length),
           })}
-          className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-4 [&::-webkit-details-marker]:hidden"
+          className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-sm [&::-webkit-details-marker]:hidden"
         >
           <span>
             {selectedIndex + 1} / {entries.length}

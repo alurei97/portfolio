@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../data/types'
-import { layoutLane, monthsBetween, parseCardTitle } from './timeline'
+import {
+  formatEntryDateRange,
+  layoutLane,
+  monthsBetween,
+  parseCardTitle,
+} from './timeline'
 
 const entry = (
   id: string,
@@ -37,6 +42,24 @@ describe('parseCardTitle', () => {
     expect(parseCardTitle('Senior Flutter\\nDeveloper')).toBe(
       'Senior Flutter\nDeveloper',
     )
+  })
+
+  describe('formatEntryDateRange', () => {
+    it('formats a full start and end date range', () => {
+      expect(
+        formatEntryDateRange(entry('job', '2023-07', '2025-01'), 'en', 'Present'),
+      ).toBe('Jul 2023 — Jan 2025')
+    })
+
+    it('uses Present for ongoing entries', () => {
+      expect(
+        formatEntryDateRange(
+          entry('ongoing', '2025-02', undefined, 'ongoing'),
+          'en',
+          'Present',
+        ),
+      ).toBe('Feb 2025 — Present')
+    })
   })
 })
 

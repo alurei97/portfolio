@@ -1,4 +1,5 @@
 import type { Entry } from '../data/types'
+import type { Locale } from '../i18n/strings'
 
 export const TIMELINE_MONTH_SCALE = 22
 export const TIMELINE_MINIMUM_HEIGHT = 22
@@ -6,6 +7,31 @@ export const TIMELINE_CARD_GAP = 2
 
 export function parseCardTitle(value: string): string {
   return value.replaceAll('\\n', '\n')
+}
+
+export function formatEntryDateRange(
+  entry: Entry,
+  locale: Locale,
+  present: string,
+): string | null {
+  function formatMonth(month: string): string {
+    const [year, monthNumber] = month.split('-').map(Number)
+    return new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(year, monthNumber - 1))
+  }
+
+  if (entry.status === 'planned') {
+    return entry.start ? `${formatMonth(entry.start)} — ...` : null
+  }
+  if (entry.status === 'ongoing') {
+    return entry.start ? `${formatMonth(entry.start)} — ${present}` : present
+  }
+  if (entry.start && entry.end) {
+    return `${formatMonth(entry.start)} — ${formatMonth(entry.end)}`
+  }
+  return null
 }
 
 export interface LayoutLaneOptions {
@@ -19,6 +45,7 @@ export interface TimelineLayoutItem {
   entry: Entry
   top: number
   height: number
+  durationMonths: number
   subLane: number
   subLaneCount: number
 }
@@ -244,6 +271,7 @@ export function layoutLane(
       entry: interval.entry,
       top: interval.top,
       height: interval.height,
+      durationMonths: Math.max(1, interval.end - interval.start + 1),
       subLane: interval.subLane,
       subLaneCount: interval.subLaneCount,
     }))

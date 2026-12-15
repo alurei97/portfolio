@@ -30,7 +30,7 @@ export const about: About = {
   },
 }
 
-export const entries = [
+export const entries: Entry[] = [
   // ───────────────────────── Campaigns (jobs) ─────────────────────────
   {
     id: 'dots-memories',
@@ -41,7 +41,7 @@ export const entries = [
     start: '2025-02',
     end: '2026-09',
     tagline: t(
-      'Last main quest: modernizing and creating featured in an app used by 5M+ people.',
+      'Last main quest: modernizing and creating features in an app used by 5M+ people.',
       'Última misión principal: modernizar y crear nuevas funcionalidad en una app que usan más de 5 M de personas.',
     ),
     summary: t(
