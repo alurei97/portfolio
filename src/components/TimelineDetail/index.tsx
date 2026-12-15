@@ -2,6 +2,8 @@ import type { KeyboardEvent } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 import { SelectionNavigation } from '../SelectionNavigation'
+import { TimelineDetailContent } from '../TimelineDetailContent'
+import { EntryLinkButtons } from '../EntryLinkButtons'
 
 interface TimelineDetailProps {
   entry: Entry
@@ -16,7 +18,7 @@ export function TimelineDetail({
   onSelectEntry,
   onClose,
 }: TimelineDetailProps) {
-  const { locale, t } = useLanguage()
+  const { t } = useLanguage()
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
@@ -40,9 +42,9 @@ export function TimelineDetail({
       data-timeline-detail
       data-selection-controls
       onKeyDown={handleKeyDown}
-      className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card-bg p-5 shadow-lg md:block xl:sticky xl:top-4 xl:z-20 xl:w-80 xl:shrink-0"
+      className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:z-40"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 px-5 pt-3">
         <SelectionNavigation
           entries={entries}
           selectedEntryId={entry.id}
@@ -52,14 +54,28 @@ export function TimelineDetail({
           type="button"
           aria-label={t('selection.close')}
           onClick={onClose}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-xl"
+          className="flex h-11 w-11 shrink-0 items-center justify-center text-xl"
         >
-          <span aria-hidden="true">×</span>
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-border"
+          >
+            ×
+          </span>
         </button>
       </div>
-      <h2 id="timeline-detail-title" className="text-xl font-semibold">
-        {entry.title[locale]}
-      </h2>
+      <div className="themed-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-4">
+        <TimelineDetailContent
+          entry={entry}
+          entries={entries}
+          onSelectEntry={onSelectEntry}
+        />
+      </div>
+      {entry.links && (
+        <div className="shrink-0 border-t border-border bg-card-bg px-5 py-3">
+          <EntryLinkButtons entry={entry} />
+        </div>
+      )}
     </aside>
   )
 }

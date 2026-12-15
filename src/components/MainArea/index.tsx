@@ -40,6 +40,9 @@ export function MainArea() {
             }}
           />
         )}
+        {selectedEntry && (
+          <div aria-hidden="true" className="hidden w-80 shrink-0 xl:block" />
+        )}
       </div>
     </section>
   )

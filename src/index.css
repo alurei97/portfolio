@@ -18,6 +18,8 @@
   --color-text: #1B1A22;
   --color-muted-text: #5E5B6B;
   --color-onfill-text: #1B1A22;
+  --color-detail-summary: #3A6F96;
+  --color-detail-pill: rgba(58, 111, 150, 0.12);
 }
 
 /* Dark mode - only when explicitly chosen */
@@ -28,6 +30,8 @@
   --color-text: #EDE6D6;
   --color-muted-text: #A39FB0;
   --color-onfill-text: #15131C;
+  --color-detail-summary: #8DB8D8;
+  --color-detail-pill: rgba(141, 184, 216, 0.14);
 }
 
 main {

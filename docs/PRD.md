@@ -66,10 +66,10 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
   - [x] Dim non-selected cards and auto-pan horizontally to reveal the selected card
   - [ ] Add the permanent list detail panel
-  - [ ] Add overlaps/At-the-same-time pills
-- [ ] Entry detail content
-  - [ ] Render nerd line, serious line, highlights and loot
-  - [ ] Render screenshots and store/GitHub links
+  - [x] Add overlaps/At-the-same-time pills
+- [x] Entry detail content
+  - [x] Render nerd line, serious line, highlights and loot
+  - [x] Render screenshots and store/GitHub links
 - [ ] List view
   - [ ] Add chronological year headers
   - [ ] Add neutral rows with colored left borders and type labels
