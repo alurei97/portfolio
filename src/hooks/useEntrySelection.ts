@@ -42,7 +42,9 @@ export function useEntrySelection() {
       if (
         selectedEntryId !== null &&
         event.target instanceof Element &&
-        !event.target.closest('[data-timeline-card], [data-selection-controls]')
+        !event.target.closest(
+          '[data-timeline-card], [data-timeline-detail], [data-selection-controls]',
+        )
       ) {
         selectEntry(null)
       }
@@ -56,7 +58,11 @@ export function useEntrySelection() {
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && selectedEntryId !== null) {
+      if (
+        event.key === 'Escape' &&
+        selectedEntryId !== null &&
+        document.querySelector('[role="dialog"][aria-modal="true"]') === null
+      ) {
         selectEntry(null)
       }
     }

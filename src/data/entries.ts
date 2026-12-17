@@ -81,7 +81,45 @@ export const entries: Entry[] = [
     links: {
       playStore: 'https://play.google.com/store/apps/details?id=social.onelife',
       appStore: 'https://apps.apple.com/us/app/dots-memories-your-story/id6449039420',
-    }
+    },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/dots-01.webp`,
+        alt: {
+          en: 'Dots. Memories active-event screen for a wedding',
+          es: 'Pantalla de evento activo de Dots. Memories para una boda',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/dots-02.webp`,
+        alt: {
+          en: 'Dots. Memories camera scanning a wedding QR card',
+          es: 'Cámara de Dots. Memories escaneando una tarjeta QR de boda',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/dots-03.webp`,
+        alt: {
+          en: 'Dots. Memories gallery organized by wedding categories',
+          es: 'Galería de Dots. Memories organizada por categorías de boda',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/dots-04.webp`,
+        alt: {
+          en: 'Dots. Memories recap video creation with wedding photos',
+          es: 'Creación de vídeo resumen de Dots. Memories con fotos de boda',
+        },
+        w: 810,
+        h: 1440,
+      },
+    ],
   },
   {
     id: 'research-assistant',
@@ -162,7 +200,45 @@ export const entries: Entry[] = [
     links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.interactvty.interactvtymobile.interactvty.canalsur',
       appStore: 'https://apps.apple.com/es/app/canalsur-m%C3%A1s/id1601232221',
-    }
+    },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/canalsur-01.webp`,
+        alt: {
+          en: 'CanalSur Más launch screen promoting live and on-demand programming',
+          es: 'Pantalla de inicio de CanalSur Más con directos y programación bajo demanda',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/canalsur-02.webp`,
+        alt: {
+          en: 'CanalSur Más programs screen with Tierra de Talento',
+          es: 'Pantalla de programas de CanalSur Más con Tierra de Talento',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/canalsur-03.webp`,
+        alt: {
+          en: 'CanalSur Más annual report screen for the 2021 reporters feature',
+          es: 'Pantalla de resumen anual de CanalSur Más con el especial de los reporteros',
+        },
+        w: 810,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/canalsur-04.webp`,
+        alt: {
+          en: 'CanalSur Más celebration of 30 years of Andalusian audiovisual heritage',
+          es: 'Celebración de CanalSur Más por 30 años de patrimonio audiovisual andaluz',
+        },
+        w: 810,
+        h: 1440,
+      },
+    ],
   },
   {
     id: 'cambrian-intelligence',
@@ -405,6 +481,53 @@ export const entries: Entry[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.alurei97.nani',
       github: 'https://github.com/alurei97/nani',
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/nani-01.webp`,
+        alt: {
+          en: 'Nani anime mood discovery filters with genre, format, score and release year',
+          es: 'Filtros de descubrimiento de anime de Nani por género, formato, puntuación y año',
+        },
+        w: 1440,
+        h: 3216,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/nani-02.webp`,
+        alt: {
+          en: 'Nani personal anime list with planned, watching and completed titles',
+          es: 'Lista personal de anime de Nani con títulos pendientes, vistos y completados',
+        },
+        w: 1440,
+        h: 3216,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/nani-03.webp`,
+        alt: {
+          en: 'Nani anime detail with synopsis, status, rating and trailer action',
+          es: 'Detalle de anime de Nani con sinopsis, estado, puntuación y acción de tráiler',
+        },
+        w: 1440,
+        h: 3216,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/nani-04.webp`,
+        alt: {
+          en: 'Nani discovery card for Lime-iro Ryuukitan X CROSS: Koi',
+          es: 'Tarjeta de descubrimiento de Nani para Lime-iro Ryuukitan X CROSS: Koi',
+        },
+        w: 1440,
+        h: 3216,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/nani-05.webp`,
+        alt: {
+          en: 'Nani discovered-anime detail with skip and save-to-list actions',
+          es: 'Detalle de anime descubierto en Nani con acciones para descartar y guardar',
+        },
+        w: 1440,
+        h: 3216,
+      },
+    ],
   },
   {
     id: 'pitbox-wall',
@@ -442,6 +565,62 @@ export const entries: Entry[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.alurei97.pitboxwall',
       github: 'https://github.com/alurei97/pitbox_wall',
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-01.webp`,
+        alt: {
+          en: 'Pitbox Wall race result and driver standings screen',
+          es: 'Pantalla de resultados de carrera y clasificación de pilotos de Pitbox Wall',
+        },
+        w: 420,
+        h: 904,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-02.webp`,
+        alt: {
+          en: 'Pitbox Wall 2026 Formula 1 race calendar',
+          es: 'Calendario de carreras de Fórmula 1 de 2026 en Pitbox Wall',
+        },
+        w: 421,
+        h: 899,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-03.webp`,
+        alt: {
+          en: 'Pitbox Wall Italian Grand Prix race details and results',
+          es: 'Detalles y resultados del Gran Premio de Italia en Pitbox Wall',
+        },
+        w: 421,
+        h: 901,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-05.webp`,
+        alt: {
+          en: 'Pitbox Wall driver championship standings chart',
+          es: 'Gráfico de clasificación del campeonato de pilotos de Pitbox Wall',
+        },
+        w: 421,
+        h: 900,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-06.webp`,
+        alt: {
+          en: 'Pitbox Wall AI race engineer welcome screen',
+          es: 'Pantalla de bienvenida del ingeniero de carrera con IA de Pitbox Wall',
+        },
+        w: 421,
+        h: 901,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/pitbox-07.webp`,
+        alt: {
+          en: 'Pitbox Wall AI answer comparing Formula 1 constructors',
+          es: 'Respuesta de la IA de Pitbox Wall comparando constructores de Fórmula 1',
+        },
+        w: 421,
+        h: 898,
+      },
+    ],
   },
   {
     id: 'fliou-fliou',
@@ -479,6 +658,44 @@ export const entries: Entry[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.flioufliou.fliou_fliou',
       github: 'https://github.com/alurei97/fliou_fliou',
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/fliou-01.webp`,
+        alt: {
+          en: 'Fliou Fliou main menu with Play versus AI',
+          es: 'Menú principal de Fliou Fliou con Jugar contra IA',
+        },
+        w: 1840,
+        h: 860,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/fliou-02.webp`,
+        alt: {
+          en: 'Fliou Fliou tutorial rules for laying eggs and defending cards',
+          es: 'Tutorial de Fliou Fliou con las reglas para poner huevos y defender cartas',
+        },
+        w: 1838,
+        h: 858,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/fliou-03.webp`,
+        alt: {
+          en: 'Fliou Fliou multiplayer turn with player cards and action log',
+          es: 'Turno multijugador de Fliou Fliou con cartas y registro de acciones',
+        },
+        w: 1839,
+        h: 860,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/fliou-04.webp`,
+        alt: {
+          en: 'Fliou Fliou end-game standings with the player in second place',
+          es: 'Clasificación final de Fliou Fliou con el jugador en segunda posición',
+        },
+        w: 1838,
+        h: 859,
+      },
+    ],
   },
   {
     id: 'flame-arcade',

@@ -34,6 +34,7 @@ describe('TimelineDetail', () => {
     expect(html).toContain(entry.highlights.en[0])
     expect(html).toContain(entry.tech.legendary[0])
     expect(html).toContain(entry.tech.common[0])
-    expect(html).toContain('href="#')
+    expect(html).toContain('data-selection-controls="true"')
+    expect(html).toContain('aria-label="↔ At the same time: Pitbox Wall"')
   })
 })

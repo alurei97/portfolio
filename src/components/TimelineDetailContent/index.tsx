@@ -1,6 +1,7 @@
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 import { findOverlappingEntries, getCurrentMonth } from '../../lib/entryOverlap'
+import { ScreenshotGallery } from '../ScreenshotGallery'
 
 interface TimelineDetailContentProps {
   entry: Entry
@@ -37,6 +38,7 @@ export function TimelineDetailContent({
   const { locale, t } = useLanguage()
   const dateRange = formatDateRange(entry, locale, t('entry.status.ongoing'))
   const overlappingEntries = findOverlappingEntries(entry, entries, getCurrentMonth())
+
   const typeDetails = {
     campaign: { icon: '●', className: 'text-campaign' },
     sidequest: { icon: '◆', className: 'text-sidequest' },
@@ -46,22 +48,24 @@ export function TimelineDetailContent({
   return (
     <>
       {overlappingEntries.length > 0 && (
-        <div className="mb-3" aria-label={t('entry.detail.sameTime')}>
+        <div className="mb-3" data-selection-controls aria-label={t('entry.detail.sameTime')}>
           <p className="mb-1.5 text-xs font-semibold text-detail-summary">
             {t('entry.detail.sameTime')}
           </p>
           <div className="flex flex-wrap gap-2">
             {overlappingEntries.map((overlap) => (
-              <a
+              <button
                 key={overlap.id}
-                href={`#${overlap.id}`}
-                onClick={() => {
+                type="button"
+                aria-label={`${t('entry.detail.sameTime')} ${overlap.title[locale]}`}
+                onClick={(event) => {
+                  event.stopPropagation()
                   onSelectEntry(overlap.id)
                 }}
-                className="inline-flex p-0.5 items-center rounded-full bg-detail-pill px-2.5 text-xs font-semibold text-detail-summary"
+                className="inline-flex min-h-7 items-center rounded-full bg-detail-pill px-2.5 text-xs font-semibold text-detail-summary"
               >
                 {overlap.cardTitle?.[locale] ?? overlap.title[locale]}
-              </a>
+              </button>
             ))}
           </div>
         </div>
@@ -117,18 +121,7 @@ export function TimelineDetailContent({
         </section>
       )}
       {entry.screenshots && entry.screenshots.length > 0 && (
-        <div className="mt-4 grid gap-2">
-          {entry.screenshots.map((screenshot) => (
-            <img
-              key={screenshot.src}
-              src={screenshot.src}
-              alt={screenshot.alt[locale]}
-              width={screenshot.w}
-              height={screenshot.h}
-              className="h-auto w-full rounded-lg"
-            />
-          ))}
-        </div>
+        <ScreenshotGallery screenshots={entry.screenshots} />
       )}
     </>
   )
