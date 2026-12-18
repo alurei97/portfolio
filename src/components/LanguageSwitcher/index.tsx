@@ -32,7 +32,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
           aria-label={t(language.nameKey)}
           aria-pressed={locale === language.locale}
           onClick={() => {
-            setLocale(language.locale)
+            setLocale(locale === 'en' ? 'es' : 'en')
           }}
           className={`${compact ? 'h-11 w-11' : 'min-h-12 min-w-12'} text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text ${
             locale === language.locale

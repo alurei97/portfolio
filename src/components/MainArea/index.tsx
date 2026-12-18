@@ -1,47 +1,105 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { entries } from '../../data/entries'
-import { useEntrySelection } from '../../hooks/useEntrySelection'
 import { useTimelineAutoPan } from '../../hooks/useTimelineAutoPan'
 import { orderEntries } from '../../lib/entryOrdering'
 import { Timeline } from '../Timeline'
 import { TimelineDetail } from '../TimelineDetail'
+import { ListView } from '../ListView'
+import { ViewSwitcher, type ViewMode } from '../ViewSwitcher'
 
-export function MainArea() {
+interface MainAreaProps {
+  selectedEntryId: string | null
+  onSelectEntry: (id: string | null) => void
+}
+
+function getInitialView(): ViewMode {
+  try {
+    return localStorage.getItem('view-mode') === 'list' ? 'list' : 'timeline'
+  } catch {
+    return 'timeline'
+  }
+}
+
+export function MainArea({
+  selectedEntryId,
+  onSelectEntry,
+}: MainAreaProps) {
   const { t } = useLanguage()
-  const { selectedEntryId, selectEntry } = useEntrySelection()
+  const [view, setView] = useState<ViewMode>(getInitialView)
   const timelineContainerRef = useRef<HTMLDivElement>(null)
   useTimelineAutoPan(selectedEntryId, timelineContainerRef)
   const selectedEntry = entries.find((entry) => entry.id === selectedEntryId)
   const orderedEntries = selectedEntry ? orderEntries(entries) : []
 
+  useEffect(() => {
+    if (view === 'list' && !selectedEntryId) {
+      const ordered = orderEntries(entries)
+      if (ordered[0]) {
+        onSelectEntry(ordered[0].id)
+      }
+    }
+  }, [onSelectEntry, selectedEntryId, view])
+
+  function changeView(nextView: ViewMode) {
+    setView(nextView)
+    try {
+      localStorage.setItem('view-mode', nextView)
+    } catch {
+      // Keep the current session state when storage is unavailable.
+    }
+  }
+
   return (
     <section className="themed-scrollbar min-w-0 md:h-dvh md:overflow-auto md:overscroll-contain md:pl-6 md:pr-1">
       <div className="h-8" aria-hidden="true" />
-      <h1 className="text-3xl">{t('timeline.title')}</h1>
+      <div className="hidden items-center justify-between md:flex">
+        <h1 className="text-3xl">{t('timeline.title')}</h1>
+        <ViewSwitcher view={view} onChange={changeView} />
+      </div>
       <div ref={timelineContainerRef} className="relative xl:flex xl:items-start xl:gap-6">
-        <div data-timeline-scroll className="min-w-0 flex-1 overflow-x-auto px-1.5 md:overflow-visible">
-          <div className="flex">
-            <div className="w-full min-w-136 shrink-0">
-              <Timeline selectedEntryId={selectedEntryId} onSelectEntry={selectEntry} />
+        {view === 'timeline' ? (
+          <>
+            <div data-timeline-scroll className="min-w-0 flex-1 overflow-x-auto px-1.5 md:overflow-visible">
+              <div className="flex">
+                <div className="w-full min-w-136 shrink-0">
+                  <Timeline selectedEntryId={selectedEntryId} onSelectEntry={onSelectEntry} />
+                </div>
+                {selectedEntry && (
+                  <div aria-hidden="true" className="hidden w-84 shrink-0 md:block xl:hidden" />
+                )}
+              </div>
             </div>
             {selectedEntry && (
-              <div aria-hidden="true" className="hidden w-84 shrink-0 md:block xl:hidden" />
+              <TimelineDetail
+                entry={selectedEntry}
+                entries={orderedEntries}
+                onSelectEntry={onSelectEntry}
+                onClose={() => {
+                  onSelectEntry(null)
+                }}
+              />
+            )}
+          </>
+        ) : (
+          <div className="mt-4 grid min-w-0 flex-1 gap-6 md:grid-cols-[minmax(320px,1fr)_320px] xl:grid-cols-[minmax(320px,1fr)_320px]">
+            <ListView
+              selectedEntryId={selectedEntryId}
+              onSelectEntry={onSelectEntry}
+            />
+            {selectedEntry && (
+              <div className="hidden md:block">
+                <TimelineDetail
+                  entry={selectedEntry}
+                  entries={orderedEntries}
+                  onSelectEntry={onSelectEntry}
+                  onClose={() => {
+                    onSelectEntry(null)
+                  }}
+                />
+              </div>
             )}
           </div>
-        </div>
-        {selectedEntry && (
-          <TimelineDetail
-            entry={selectedEntry}
-            entries={orderedEntries}
-            onSelectEntry={selectEntry}
-            onClose={() => {
-              selectEntry(null)
-            }}
-          />
-        )}
-        {selectedEntry && (
-          <div aria-hidden="true" className="hidden w-80 shrink-0 xl:block" />
         )}
       </div>
     </section>
