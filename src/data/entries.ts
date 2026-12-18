@@ -258,13 +258,13 @@ export const entries: Entry[] = [
     ),
     highlights: {
       en: [
-        'Extended a telemedicine platform used in small hospital projects: NestJS and GraphQL backend features, Flutter patient-app features with Firebase, and Elm web features.',
+        'Extended a telemedicine platform used in small hospital projects: NestJS and GraphQL backend features, Neo4j database, Flutter patient-app features with Firebase, and Elm web features.',
         'Built an internal anti-spam email client in Flutter from scratch.',
         "Built the backend and the Flutter mobile/web clients for an ML/AI job-board platform.",
         'Worked remotely on a GCP development machine through VS Code SSH, with Docker containers.',
       ],
       es: [
-        'Amplié una plataforma de telemedicina usada en pequeños proyectos hospitalarios: funciones de backend con NestJS y GraphQL, funciones de la app de pacientes en Flutter con Firebase y funciones web en Elm.',
+        'Amplié una plataforma de telemedicina usada en pequeños proyectos hospitalarios: funciones de backend con NestJS y GraphQL, base de datos Neo4j, funciones de la app de pacientes en Flutter con Firebase y funciones web en Elm.',
         'Construí desde cero un cliente interno de correo antispam en Flutter.',
         'Construí el backend y los clientes Flutter móvil y web de una plataforma de empleo con ML/IA.',
         'Trabajé en remoto sobre una máquina de desarrollo en GCP con VS Code SSH y contenedores Docker.',

@@ -6,20 +6,24 @@ const languages: { locale: Locale; labelKey: string; nameKey: string }[] = [
   { locale: 'es', labelKey: 'language.code.es', nameKey: 'language.spanish' },
 ]
 
-const buttonBaseClassName =
-  'min-h-12 min-w-12 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text'
 const activeButtonClassName = 'bg-campaign text-onfill-text hover:opacity-90'
 const inactiveButtonClassName =
   'text-muted-text hover:text-text hover:bg-card-bg'
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  compact?: boolean
+}
+
+export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   const { locale, setLocale, t } = useLanguage()
 
   return (
     <div
       role="group"
       aria-label={t('language.select')}
-      className="flex overflow-hidden rounded-full border border-border bg-page-bg"
+      className={`flex overflow-hidden rounded-full border border-border bg-page-bg ${
+        compact ? 'flex-col' : ''
+      }`}
     >
       {languages.map((language) => (
         <button
@@ -30,7 +34,7 @@ export function LanguageSwitcher() {
           onClick={() => {
             setLocale(language.locale)
           }}
-          className={`${buttonBaseClassName} ${
+          className={`${compact ? 'h-11 w-11' : 'min-h-12 min-w-12'} text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text ${
             locale === language.locale
               ? activeButtonClassName
               : inactiveButtonClassName

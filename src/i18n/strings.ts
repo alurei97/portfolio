@@ -19,6 +19,8 @@ export const strings: Record<Locale, Record<string, string>> = {
     'about.cv.short': 'CV',
     'about.profile.github': 'GitHub',
     'about.profile.linkedin': 'LinkedIn',
+    'about.rail.expand': 'Expand About column',
+    'about.rail.collapse': 'Collapse About column',
 
     'language.select': 'Choose language',
     'language.code.en': 'EN',
@@ -75,6 +77,8 @@ export const strings: Record<Locale, Record<string, string>> = {
     'about.cv.short': 'CV',
     'about.profile.github': 'GitHub',
     'about.profile.linkedin': 'LinkedIn',
+    'about.rail.expand': 'Expandir columna Sobre mí',
+    'about.rail.collapse': 'Contraer columna Sobre mí',
 
     'language.select': 'Seleccionar idioma',
     'language.code.en': 'EN',

@@ -42,7 +42,7 @@ export function TimelineDetail({
       data-timeline-detail
       data-selection-controls
       onKeyDown={handleKeyDown}
-      className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:z-40"
+      className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:sticky xl:top-4 xl:right-auto xl:z-20 xl:max-h-[calc(100dvh-2rem)] xl:w-80 xl:shrink-0 xl:self-start xl:shadow-none"
     >
       <div className="flex items-center justify-between gap-2 px-5 pt-3">
         <SelectionNavigation

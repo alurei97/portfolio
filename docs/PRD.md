@@ -62,10 +62,10 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Sync the selected entry with `#id`
   - [x] Add stable newest-first entry ordering
   - [x] Add previous/next and jump-list navigation to the detail panel
-- [ ] Desktop details
+- [x] Desktop details
   - [x] Add the timeline detail drawer beside or overlaying the lanes by breakpoint
   - [x] Dim non-selected cards and auto-pan horizontally to reveal the selected card
-  - [ ] Add the permanent list detail panel
+  - [x] Add the permanent list detail panel
   - [x] Add overlaps/At-the-same-time pills
 - [x] Entry detail content
   - [x] Render nerd line, serious line, highlights and loot
