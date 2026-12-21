@@ -78,11 +78,11 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M4 — Mobile**
 
-- [ ] Mobile shell
-  - [ ] Add the top language/theme bar
-  - [ ] Add the collapsed About accordion
-  - [ ] Add the Email, copy, CV, GitHub and LinkedIn button row
-  - [ ] Keep every tap target at 44px or larger
+- [x] Mobile shell
+  - [x] Add the top language/theme bar
+  - [x] Add the collapsed About accordion
+  - [x] Add the Email, copy, CV, GitHub and LinkedIn button row
+  - [x] Keep every tap target at 44px or larger
 - [ ] Mobile content
   - [ ] Add the grouped chronological list
   - [ ] Add the bottom sheet

@@ -13,6 +13,7 @@ type EmailCopyButtonProps = {
 const copyButtonClassName = [
   'flex h-12 w-12 shrink-0 items-center justify-center',
   'bg-page-bg text-text transition-colors hover:bg-card-bg',
+  'focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text',
 ].join(' ')
 
 export function EmailCopyButton({
@@ -27,8 +28,11 @@ export function EmailCopyButton({
   const containerClassName =
     'flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border'
 
-  const emailBaseClassName =
-    'flex min-w-0 flex-1 flex-col items-center justify-center bg-campaign text-onfill-text transition-opacity hover:opacity-80'
+  const emailBaseClassName = [
+    'flex min-w-0 flex-1 flex-col items-center justify-center',
+    'bg-campaign text-onfill-text transition-opacity hover:opacity-80',
+    'focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text',
+  ].join(' ')
   const emailClassName = compact
     ? `${emailBaseClassName} px-2 text-sm font-semibold`
     : `${emailBaseClassName} px-3 py-1 text-base font-semibold`

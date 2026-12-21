@@ -6,6 +6,12 @@ import { ThemeSwitcher } from '../ThemeSwitcher'
 import { useLanguage } from '../../context/LanguageContext'
 import { about } from '../../data/entries'
 
+const aboutDisclosureSummaryClassName = [
+  'flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-medium',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text',
+  '[&::-webkit-details-marker]:hidden',
+].join(' ')
+
 export function AboutMobile() {
   const { locale, t } = useLanguage()
 
@@ -17,7 +23,7 @@ export function AboutMobile() {
       </div>
       <AboutIdentity headingId="about-mobile-name" compact />
       <details className="group">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-medium [&::-webkit-details-marker]:hidden">
+        <summary className={aboutDisclosureSummaryClassName}>
           {t('about.mobile.label')}
           <span aria-hidden="true">
             <span className="group-open:hidden">↓</span>

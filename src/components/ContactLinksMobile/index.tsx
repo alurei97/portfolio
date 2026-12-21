@@ -2,8 +2,11 @@ import { about } from '../../data/entries'
 import { useContactLinks } from '../ContactLinks/useContactLinks'
 import { EmailCopyButton } from '../EmailCopyButton'
 
-const iconButtonClassName =
-  'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border text-text transition-colors hover:bg-card-bg'
+const iconButtonClassName = [
+  'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg',
+  'border border-border text-text transition-colors hover:bg-card-bg',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text',
+].join(' ')
 
 export function ContactLinksMobile() {
   const {
