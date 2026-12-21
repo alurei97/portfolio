@@ -5,6 +5,7 @@ import { useTimelineAutoPan } from '../../hooks/useTimelineAutoPan'
 import { orderEntries } from '../../lib/entryOrdering'
 import { Timeline } from '../Timeline'
 import { TimelineDetail } from '../TimelineDetail'
+import { MobileDetailSheet } from '../MobileDetailSheet'
 import { ListView } from '../ListView'
 import { ViewSwitcher, type ViewMode } from '../ViewSwitcher'
 
@@ -100,7 +101,21 @@ export function MainArea({
       </div>
       <div className="md:hidden">
         <h1 className="mb-4 text-2xl">{t('timeline.title')}</h1>
-        <ListView variant="mobile" />
+        <ListView
+          variant="mobile"
+          selectedEntryId={selectedEntryId}
+          onSelectEntry={onSelectEntry}
+        />
+        {selectedEntry && (
+          <MobileDetailSheet
+            entry={selectedEntry}
+            entries={orderedEntries}
+            onSelectEntry={onSelectEntry}
+            onClose={() => {
+              onSelectEntry(null)
+            }}
+          />
+        )}
       </div>
       <div
         ref={timelineContainerRef}

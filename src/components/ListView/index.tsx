@@ -3,6 +3,7 @@ import { entries } from '../../data/entries'
 import type { Entry } from '../../data/types'
 import { orderEntries } from '../../lib/entryOrdering'
 import { formatEntryDateRange } from '../../lib/timeline'
+import { EntryDatePill } from '../EntryDatePill'
 
 const typeDetails = {
   campaign: {
@@ -26,14 +27,12 @@ const rowClassName = [
   'aria-pressed:ring-2 aria-pressed:ring-inset',
 ].join(' ')
 
-const mobileRowClassName =
-  'min-h-20 rounded-lg border border-l-4 bg-card-bg p-3 text-left'
-
-const durationPillClassName =
-  'mt-2 inline-flex w-fit rounded-full border border-border px-2 py-1 text-xs text-muted-text'
-
 type ListViewProps =
-  | { variant: 'mobile' }
+  | {
+      variant: 'mobile'
+      selectedEntryId: string | null
+      onSelectEntry: (id: string) => void
+    }
   | {
       variant?: 'desktop'
       selectedEntryId: string | null
@@ -56,7 +55,7 @@ function getCurrentYear(): string {
 
 export function ListView(props: ListViewProps) {
   const isMobile = props.variant === 'mobile'
-  const selectedEntryId = isMobile ? null : props.selectedEntryId
+  const { selectedEntryId } = props
   const { locale, t } = useLanguage()
   const grouped = new Map<string, Entry[]>()
 
@@ -97,9 +96,6 @@ export function ListView(props: ListViewProps) {
               const description = isMobile
                 ? entry.tagline[locale]
                 : (entry.cardSummary?.[locale] ?? entry.tagline[locale])
-              const dateRangeClassName = isMobile
-                ? durationPillClassName
-                : 'mt-1 block text-xs text-muted-text'
               const cardContent = (
                 <>
                   <span
@@ -118,21 +114,26 @@ export function ListView(props: ListViewProps) {
                   <span className="mt-1 block line-clamp-2 text-sm italic text-muted-text">
                     {description}
                   </span>
-                  {dateRange && (
-                    <span className={dateRangeClassName}>{dateRange}</span>
-                  )}
+                  {dateRange && <EntryDatePill dateRange={dateRange} />}
                 </>
               )
 
               if (isMobile) {
                 return (
-                  <article
-                    key={entry.id}
-                    role="listitem"
-                    className={`${mobileRowClassName} border-border ${details.border}`}
-                  >
-                    {cardContent}
-                  </article>
+                  <div key={entry.id} role="listitem">
+                    <button
+                      type="button"
+                      data-selection-controls
+                      data-list-card
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        props.onSelectEntry(entry.id)
+                      }}
+                      className={`${rowClassName} border-border ${details.border}`}
+                    >
+                      {cardContent}
+                    </button>
+                  </div>
                 )
               }
 

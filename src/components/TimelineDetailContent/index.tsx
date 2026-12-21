@@ -1,43 +1,39 @@
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 import { findOverlappingEntries, getCurrentMonth } from '../../lib/entryOverlap'
+import { formatEntryDateRange } from '../../lib/timeline'
+import { EntryDatePill } from '../EntryDatePill'
 import { ScreenshotGallery } from '../ScreenshotGallery'
 
 interface TimelineDetailContentProps {
   entry: Entry
   entries: Entry[]
   onSelectEntry: (id: string) => void
+  headingId?: string
 }
 
-function formatMonth(month: string, locale: 'en' | 'es') {
-  const [year, monthNumber] = month.split('-').map(Number)
-  return new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(year, monthNumber - 1))
-}
-
-function formatDateRange(entry: Entry, locale: 'en' | 'es', present: string) {
-  if (entry.status === 'planned') {
-    return entry.start ? `${formatMonth(entry.start, locale)} — ...` : null
-  }
-  if (entry.status === 'ongoing') {
-    return entry.start ? `${formatMonth(entry.start, locale)} — ${present}` : present
-  }
-  if (entry.start && entry.end) {
-    return `${formatMonth(entry.start, locale)} — ${formatMonth(entry.end, locale)}`
-  }
-  return null
-}
+const overlapButtonClassName = [
+  'rounded-full bg-detail-pill px-2 py-1 text-xs font-semibold text-detail-summary',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text',
+].join(' ')
 
 export function TimelineDetailContent({
   entry,
   entries,
   onSelectEntry,
+  headingId = 'timeline-detail-title',
 }: TimelineDetailContentProps) {
   const { locale, t } = useLanguage()
-  const dateRange = formatDateRange(entry, locale, t('entry.status.ongoing'))
-  const overlappingEntries = findOverlappingEntries(entry, entries, getCurrentMonth())
+  const dateRange = formatEntryDateRange(
+    entry,
+    locale,
+    t('entry.status.ongoing'),
+  )
+  const overlappingEntries = findOverlappingEntries(
+    entry,
+    entries,
+    getCurrentMonth(),
+  )
 
   const typeDetails = {
     campaign: { icon: '●', className: 'text-campaign' },
@@ -48,7 +44,11 @@ export function TimelineDetailContent({
   return (
     <>
       {overlappingEntries.length > 0 && (
-        <div className="mb-3" data-selection-controls aria-label={t('entry.detail.sameTime')}>
+        <div
+          className="mb-3"
+          data-selection-controls
+          aria-label={t('entry.detail.sameTime')}
+        >
           <p className="mb-1.5 text-xs font-semibold text-detail-summary">
             {t('entry.detail.sameTime')}
           </p>
@@ -62,30 +62,38 @@ export function TimelineDetailContent({
                   event.stopPropagation()
                   onSelectEntry(overlap.id)
                 }}
-                className="inline-flex min-h-7 items-center rounded-full bg-detail-pill px-2.5 text-xs font-semibold text-detail-summary"
+                className={overlapButtonClassName}
               >
                 {overlap.cardTitle?.[locale] ?? overlap.title[locale]}
               </button>
             ))}
           </div>
         </div>
-      )}      
-      <p className={`mt-1 text-[11px] font-semibold uppercase tracking-wide ${typeDetails.className}`}>
+      )}
+      <p
+        className={`mt-1 text-[11px] font-semibold uppercase tracking-wide ${typeDetails.className}`}
+      >
         <span aria-hidden="true">{typeDetails.icon} </span>
         {t(`entry.type.${entry.type}`)}
       </p>
-      <h2 id="timeline-detail-title" className="mt-1 text-lg leading-tight font-semibold">
+      <h2 id={headingId} className="mt-1 text-lg leading-tight font-semibold">
         {entry.title[locale]}
       </h2>
-      {entry.org && <p className="mt-0.5 text-sm leading-tight text-muted-text">{entry.org[locale]}</p>}
-      {dateRange && <p className="mt-0.5 text-xs text-muted-text">{dateRange}</p>}
+      {entry.org && (
+        <p className="mt-0.5 text-sm leading-tight text-muted-text">
+          {entry.org[locale]}
+        </p>
+      )}
+      {dateRange && <EntryDatePill dateRange={dateRange} />}
       <p className="mt-3 border-l-2 border-border pl-3 text-sm leading-5 font-serif italic">
         {entry.tagline[locale]}
       </p>
       {/* entry.summary remains in the data model for a later layout. */}
       {entry.highlights[locale].length > 0 && (
         <section className="mt-4">
-          <h3 className="text-sm font-semibold">{t('entry.detail.highlights')}</h3>
+          <h3 className="text-sm font-semibold">
+            {t('entry.detail.highlights')}
+          </h3>
           <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[13px] leading-[1.35]">
             {entry.highlights[locale].map((highlight) => (
               <li key={highlight}>{highlight}</li>
@@ -95,7 +103,9 @@ export function TimelineDetailContent({
       )}
       {entry.tech.legendary.length > 0 && (
         <section className="mt-4">
-          <h3 className="text-sm font-semibold">{t('entry.detail.legendary')}</h3>
+          <h3 className="text-sm font-semibold">
+            {t('entry.detail.legendary')}
+          </h3>
           <ul className="mt-1.5 flex flex-wrap gap-1.5">
             {entry.tech.legendary.map((tech) => (
               <li
@@ -113,7 +123,10 @@ export function TimelineDetailContent({
           <h3 className="text-sm font-semibold">{t('entry.detail.common')}</h3>
           <ul className="mt-1.5 flex flex-wrap gap-1.5">
             {entry.tech.common.map((tech) => (
-              <li key={tech} className="rounded-full border border-border bg-page-bg px-2 py-1 text-xs text-muted-text">
+              <li
+                key={tech}
+                className="rounded-full border border-border bg-page-bg px-2 py-1 text-xs text-muted-text"
+              >
                 {tech}
               </li>
             ))}

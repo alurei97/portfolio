@@ -85,7 +85,7 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Keep every tap target at 44px or larger
 - [ ] Mobile content
   - [x] Add the grouped chronological list
-  - [ ] Add the bottom sheet
+  - [x] Add the bottom sheet
   - [ ] Add swipe handle and close/focus behavior
   - [ ] Quality gate passed
 
