@@ -43,7 +43,7 @@ export function useEntrySelection() {
         selectedEntryId !== null &&
         event.target instanceof Element &&
         !event.target.closest(
-          '[data-timeline-card], [data-timeline-detail], [data-selection-controls]',
+          '[data-timeline-card], [data-timeline-detail], [data-selection-controls], [data-view-switcher]',
         )
       ) {
         selectEntry(null)

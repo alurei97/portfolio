@@ -33,7 +33,7 @@ export function About({
   return (
     <aside
       className={`hidden flex-col md:flex md:h-dvh md:self-start md:overflow-hidden md:py-8 ${
-        collapsed ? 'xl:items-center xl:px-2.5' : ''
+        collapsed ? 'md:items-center md:px-2.5' : ''
       }`}
     >
       {!collapsed && (
@@ -44,7 +44,7 @@ export function About({
             aria-label={t('about.rail.collapse')}
             aria-expanded={true}
             onClick={onToggleCollapsed}
-            className="absolute top-0 right-0 hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-page-bg text-lg text-text xl:flex"
+            className="absolute top-0 right-0 hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-page-bg text-lg text-text md:flex"
           >
             <span aria-hidden="true">«</span>
           </button>
@@ -58,8 +58,8 @@ export function About({
         className={`flex flex-col gap-3.5 
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text 
           md:min-h-32 md:flex-1 md:overflow-y-auto md:overscroll-contain 
-          md:pr-2 md:scrollbar-thin md:[scrollbar-color:var(--color-border)_var(--color-card-bg)]
-          ${collapsed ? 'xl:hidden' : ''}`}
+          md:pr-0 md:scrollbar-thin md:[scrollbar-color:var(--color-border)_var(--color-card-bg)]
+          ${collapsed ? 'md:hidden' : ''}`}
       >
         <section className="-mb-5">
           <p id="about-bio" className="text-sm text-justify">
@@ -79,7 +79,7 @@ export function About({
         <AboutStackGroups idPrefix="desktop" />
       </div>
 
-      <footer className={`mt-auto shrink-0 bg-page-bg pt-3 ${collapsed ? 'xl:hidden' : ''}`}>
+      <footer className={`mt-auto shrink-0 bg-page-bg pt-3 ${collapsed ? 'md:hidden' : ''}`}>
         <ContactLinks />
         <div className="flex items-center justify-between pt-3">
           <LanguageSwitcher />
@@ -107,7 +107,7 @@ function AboutRail({
     'flex h-11 w-11 items-center justify-center rounded-lg border border-border text-sm font-semibold'
 
   return (
-    <div className="hidden h-full flex-col items-center gap-2 xl:flex">
+    <div className="hidden h-full flex-col items-center gap-2 md:flex">
       <button
         type="button"
         aria-label={t('about.rail.expand')}

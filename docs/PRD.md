@@ -70,11 +70,11 @@ Work in milestones and commit after each. Tick items as they are done.
 - [x] Entry detail content
   - [x] Render nerd line, serious line, highlights and loot
   - [x] Render screenshots and store/GitHub links
-- [ ] List view
-  - [ ] Add chronological year headers
-  - [ ] Add neutral rows with colored left borders and type labels
-  - [ ] Remember the Timeline/List choice
-  - [ ] Quality gate passed
+- [x] List view
+  - [x] Add chronological year headers
+  - [x] Add neutral rows with colored left borders and type labels
+  - [x] Remember the Timeline/List choice
+  - [x] Quality gate passed
 
 **M4 — Mobile**
 

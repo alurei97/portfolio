@@ -72,7 +72,9 @@ export function TimelineCard({
       ? ongoingClassNames[entry.type]
       : `${solidClassNames[entry.type]} text-onfill-text`
   const titleClassName =
-    isTall
+    item.height <= 36
+      ? 'block truncate'
+      : isTall
       ? 'block'
       : hasCompactMeta
         ? 'block'

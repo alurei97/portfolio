@@ -10,14 +10,18 @@ function getInitialRailState(): boolean {
     const manuallyCollapsed =
       localStorage.getItem('about-rail-collapsed') === 'true'
     const selectedEntryId = window.location.hash.slice(1)
-    const hasDesktopSelection =
-      window.matchMedia('(min-width: 1280px)').matches &&
+    const isMediumDesktop =
+      window.matchMedia('(min-width: 768px) and (max-width: 1279px)').matches
+    const hasMediumSelection =
+      isMediumDesktop &&
       entries.some((entry) => entry.id === selectedEntryId)
-    return manuallyCollapsed || hasDesktopSelection
+    return manuallyCollapsed || hasMediumSelection
   } catch {
     const selectedEntryId = window.location.hash.slice(1)
+    const isMediumDesktop =
+      window.matchMedia('(min-width: 768px) and (max-width: 1279px)').matches
     return (
-      window.matchMedia('(min-width: 1280px)').matches &&
+      isMediumDesktop &&
       entries.some((entry) => entry.id === selectedEntryId)
     )
   }
@@ -29,7 +33,10 @@ function App() {
 
   const selectEntryWithRail = useCallback(
     (id: string | null) => {
-      if (id && window.matchMedia('(min-width: 1280px)').matches) {
+      if (
+        id &&
+        window.matchMedia('(min-width: 768px) and (max-width: 1279px)').matches
+      ) {
         if (!railCollapsed) {
           setRailCollapsed(true)
         }
@@ -51,12 +58,21 @@ function App() {
     })
   }
 
+  function collapseRailForOpenDetail() {
+    if (
+      selectedEntryId &&
+      window.matchMedia('(min-width: 768px) and (max-width: 1279px)').matches
+    ) {
+      setRailCollapsed(true)
+    }
+  }
+
   return (
     <main
-      className={`flex min-h-dvh flex-col gap-4 bg-page-bg p-4 md:h-dvh md:grid md:grid-cols-[280px_minmax(0,1fr)] md:gap-0 md:overflow-hidden md:py-0 md:pl-8 md:pr-0 ${
+      className={`flex min-h-dvh flex-col gap-4 bg-page-bg p-4 md:h-dvh md:grid md:gap-0 md:overflow-hidden md:py-0 md:pl-8 md:pr-0 ${
         railCollapsed
-          ? 'xl:grid-cols-[64px_minmax(0,1fr)]'
-          : 'xl:grid-cols-[280px_minmax(0,1fr)]'
+          ? 'md:grid-cols-[64px_minmax(0,1fr)] xl:grid-cols-[64px_minmax(0,1fr)]'
+          : 'md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]'
       }`}
     >
       <AboutMobile />
@@ -67,6 +83,7 @@ function App() {
       <MainArea
         selectedEntryId={selectedEntryId}
         onSelectEntry={selectEntryWithRail}
+        onViewChange={collapseRailForOpenDetail}
       />
     </main>
   )

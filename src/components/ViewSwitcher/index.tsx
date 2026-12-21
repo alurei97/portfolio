@@ -14,6 +14,7 @@ export function ViewSwitcher({ view, onChange }: ViewSwitcherProps) {
     <div
       role="group"
       aria-label={t('timeline.view.label')}
+      data-view-switcher
       className="flex w-fit items-center overflow-hidden rounded-full border border-border bg-page-bg"
     >
       <button

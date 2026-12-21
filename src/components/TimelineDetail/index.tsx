@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 import { SelectionNavigation } from '../SelectionNavigation'
@@ -10,6 +10,7 @@ interface TimelineDetailProps {
   entries: Entry[]
   onSelectEntry: (id: string) => void
   onClose: () => void
+  verticalScrollTop?: number
 }
 
 export function TimelineDetail({
@@ -17,8 +18,12 @@ export function TimelineDetail({
   entries,
   onSelectEntry,
   onClose,
+  verticalScrollTop = 0,
 }: TimelineDetailProps) {
   const { t } = useLanguage()
+  const positionStyle = {
+    '--detail-top': `${String(Math.max(16, 96 - verticalScrollTop))}px`,
+  } as CSSProperties
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
@@ -42,7 +47,8 @@ export function TimelineDetail({
       data-timeline-detail
       data-selection-controls
       onKeyDown={handleKeyDown}
-      className="fixed top-4 right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:sticky xl:top-4 xl:right-auto xl:z-20 xl:max-h-[calc(100dvh-2rem)] xl:w-80 xl:shrink-0 xl:self-start xl:shadow-none"
+      style={positionStyle}
+      className="fixed top-(--detail-top) right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:sticky xl:top-4 xl:right-auto xl:z-20 xl:mt-6 xl:max-h-[calc(100dvh-2rem)] xl:w-80 xl:shrink-0 xl:self-start xl:shadow-none"
     >
       <div className="flex items-center justify-between gap-2 px-5 pt-3">
         <SelectionNavigation
