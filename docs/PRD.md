@@ -84,7 +84,7 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add the Email, copy, CV, GitHub and LinkedIn button row
   - [x] Keep every tap target at 44px or larger
 - [ ] Mobile content
-  - [ ] Add the grouped chronological list
+  - [x] Add the grouped chronological list
   - [ ] Add the bottom sheet
   - [ ] Add swipe handle and close/focus behavior
   - [ ] Quality gate passed

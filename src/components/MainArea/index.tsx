@@ -52,11 +52,27 @@ export function MainArea({
   const orderedEntries = selectedEntry ? orderEntries(entries) : []
 
   useEffect(() => {
-    if (view === 'list' && !selectedEntryId) {
+    const desktopMediaQuery = window.matchMedia('(min-width: 768px)')
+
+    function selectFirstEntryForDesktopList() {
+      if (view !== 'list' || selectedEntryId || !desktopMediaQuery.matches) {
+        return
+      }
+
       const ordered = orderEntries(entries)
       if (ordered[0]) {
         onSelectEntry(ordered[0].id)
       }
+    }
+
+    selectFirstEntryForDesktopList()
+    desktopMediaQuery.addEventListener('change', selectFirstEntryForDesktopList)
+
+    return () => {
+      desktopMediaQuery.removeEventListener(
+        'change',
+        selectFirstEntryForDesktopList,
+      )
     }
   }, [onSelectEntry, selectedEntryId, view])
 
@@ -77,18 +93,28 @@ export function MainArea({
       }}
       className={mainAreaClassName}
     >
-      <div className="h-8" aria-hidden="true" />
+      <div className="hidden h-8 md:block" aria-hidden="true" />
       <div className="relative z-50 hidden items-center justify-between md:flex">
         <h1 className="text-3xl">{t('timeline.title')}</h1>
         <ViewSwitcher view={view} onChange={changeView} />
       </div>
-      <div ref={timelineContainerRef} className="relative xl:flex xl:items-start xl:gap-6">
+      <div className="md:hidden">
+        <h1 className="mb-4 text-2xl">{t('timeline.title')}</h1>
+        <ListView variant="mobile" />
+      </div>
+      <div
+        ref={timelineContainerRef}
+        className="hidden md:relative md:block xl:flex xl:items-start xl:gap-6"
+      >
         {view === 'timeline' ? (
           <>
             <div data-timeline-scroll className={timelineScrollerClassName}>
               <div className="flex">
                 <div className="w-full min-w-136 shrink-0">
-                  <Timeline selectedEntryId={selectedEntryId} onSelectEntry={onSelectEntry} />
+                  <Timeline
+                    selectedEntryId={selectedEntryId}
+                    onSelectEntry={onSelectEntry}
+                  />
                 </div>
                 {selectedEntry && (
                   <div
@@ -113,6 +139,7 @@ export function MainArea({
         ) : (
           <div className={listLayoutClassName}>
             <ListView
+              variant="desktop"
               selectedEntryId={selectedEntryId}
               onSelectEntry={onSelectEntry}
             />
