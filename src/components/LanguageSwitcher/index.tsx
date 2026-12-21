@@ -9,6 +9,11 @@ const languages: { locale: Locale; labelKey: string; nameKey: string }[] = [
 const activeButtonClassName = 'bg-campaign text-onfill-text hover:opacity-90'
 const inactiveButtonClassName =
   'text-muted-text hover:text-text hover:bg-card-bg'
+const buttonClassName = [
+  'text-sm font-medium',
+  'focus-visible:outline-2 focus-visible:outline-offset-[-3px]',
+  'focus-visible:outline-text',
+].join(' ')
 
 interface LanguageSwitcherProps {
   compact?: boolean
@@ -34,7 +39,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
           onClick={() => {
             setLocale(locale === 'en' ? 'es' : 'en')
           }}
-          className={`${compact ? 'h-11 w-11' : 'min-h-12 min-w-12'} text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text ${
+          className={`${compact ? 'h-11 w-11' : 'min-h-12 min-w-12'} ${buttonClassName} ${
             locale === language.locale
               ? activeButtonClassName
               : inactiveButtonClassName

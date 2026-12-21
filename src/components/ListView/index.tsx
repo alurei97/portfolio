@@ -19,6 +19,13 @@ const typeDetails = {
   },
 } as const
 
+const rowClassName = [
+  'min-h-20 w-full rounded-lg border border-l-4 bg-card-bg p-3 text-left ring-text',
+  'focus-visible:outline-3 focus-visible:outline-offset-2',
+  'focus-visible:outline-training-foreground',
+  'aria-pressed:ring-2 aria-pressed:ring-inset',
+].join(' ')
+
 interface ListViewProps {
   selectedEntryId: string | null
   onSelectEntry: (id: string) => void
@@ -83,7 +90,7 @@ export function ListView({
                   onClick={() => {
                     onSelectEntry(entry.id)
                   }}
-                  className={`min-h-20 w-full rounded-lg border border-border border-l-4 ${details.border} bg-card-bg p-3 text-left ring-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-training-foreground aria-pressed:ring-2 aria-pressed:ring-inset`}
+                  className={`${rowClassName} border-border ${details.border}`}
                 >
                   <span className={`text-xs font-semibold uppercase ${details.text}`}>
                     {entry.type === 'campaign'

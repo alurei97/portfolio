@@ -1,6 +1,12 @@
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 
+const linkButtonClassName = [
+  'inline-flex min-h-11 items-center gap-2 rounded-lg',
+  'border border-border bg-page-bg px-3 text-sm font-semibold',
+  'transition-colors hover:bg-card-bg',
+].join(' ')
+
 interface EntryLinkButtonsProps {
   entry: Entry
 }
@@ -66,7 +72,7 @@ export function EntryLinkButtons({ entry }: EntryLinkButtonsProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-page-bg px-3 text-sm font-semibold transition-colors hover:bg-card-bg"
+          className={linkButtonClassName}
         >
           <LinkIcon kind={kind} />
           {label}

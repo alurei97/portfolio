@@ -5,6 +5,17 @@ import { MainArea } from './components/MainArea'
 import { entries } from './data/entries'
 import { useEntrySelection } from './hooks/useEntrySelection'
 
+const appLayoutClassName = [
+  'flex min-h-dvh flex-col gap-4 bg-page-bg p-4',
+  'md:h-dvh md:grid md:gap-0 md:overflow-hidden',
+  'md:py-0 md:pl-8 md:pr-0',
+].join(' ')
+
+const desktopColumnsClassName = {
+  expanded: 'md:grid-cols-[280px_minmax(0,1fr)]',
+  collapsed: 'md:grid-cols-[64px_minmax(0,1fr)]',
+} as const
+
 function getInitialRailState(): boolean {
   try {
     const manuallyCollapsed =
@@ -67,14 +78,12 @@ function App() {
     }
   }
 
+  const columnsClassName = railCollapsed
+    ? desktopColumnsClassName.collapsed
+    : desktopColumnsClassName.expanded
+
   return (
-    <main
-      className={`flex min-h-dvh flex-col gap-4 bg-page-bg p-4 md:h-dvh md:grid md:gap-0 md:overflow-hidden md:py-0 md:pl-8 md:pr-0 ${
-        railCollapsed
-          ? 'md:grid-cols-[64px_minmax(0,1fr)] xl:grid-cols-[64px_minmax(0,1fr)]'
-          : 'md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]'
-      }`}
-    >
+    <main className={`${appLayoutClassName} ${columnsClassName}`}>
       <AboutMobile />
       <About
         collapsed={railCollapsed}

@@ -2,6 +2,13 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
 
+const screenshotButtonClassName = [
+  'block aspect-3/4 w-full overflow-hidden rounded-lg',
+  'border border-border bg-page-bg',
+  'focus-visible:outline-2 focus-visible:outline-offset-2',
+  'focus-visible:outline-text',
+].join(' ')
+
 interface ScreenshotGalleryProps {
   screenshots: NonNullable<Entry['screenshots']>
 }
@@ -43,7 +50,7 @@ export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
               aria-label={t('entry.screenshot.open', {
                 alt: screenshot.alt[locale],
               })}
-              className="block aspect-3/4 w-full overflow-hidden rounded-lg border border-border bg-page-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+              className={screenshotButtonClassName}
             >
               <img
                 src={screenshot.src}

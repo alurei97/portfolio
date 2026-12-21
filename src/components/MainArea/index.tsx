@@ -8,6 +8,22 @@ import { TimelineDetail } from '../TimelineDetail'
 import { ListView } from '../ListView'
 import { ViewSwitcher, type ViewMode } from '../ViewSwitcher'
 
+const mainAreaClassName = [
+  'themed-scrollbar min-w-0',
+  'md:h-dvh md:overflow-auto md:overscroll-contain md:pl-6 md:pr-1',
+].join(' ')
+
+const timelineScrollerClassName = [
+  'min-w-0 flex-1 overflow-x-scroll px-1.5',
+  'md:max-w-full md:overflow-x-scroll md:overscroll-x-contain',
+  'xl:max-w-none xl:overflow-visible',
+].join(' ')
+
+const listLayoutClassName = [
+  'mt-4 grid min-w-0 flex-1 gap-6',
+  'md:grid-cols-[minmax(320px,1fr)_320px]',
+].join(' ')
+
 interface MainAreaProps {
   selectedEntryId: string | null
   onSelectEntry: (id: string | null) => void
@@ -59,7 +75,7 @@ export function MainArea({
       onScroll={(event) => {
         setVerticalScrollTop(event.currentTarget.scrollTop)
       }}
-      className="themed-scrollbar min-w-0 md:h-dvh md:overflow-auto md:overscroll-contain md:pl-6 md:pr-1"
+      className={mainAreaClassName}
     >
       <div className="h-8" aria-hidden="true" />
       <div className="relative z-50 hidden items-center justify-between md:flex">
@@ -69,7 +85,7 @@ export function MainArea({
       <div ref={timelineContainerRef} className="relative xl:flex xl:items-start xl:gap-6">
         {view === 'timeline' ? (
           <>
-            <div data-timeline-scroll className="min-w-0 flex-1 overflow-x-scroll px-1.5 md:max-w-full md:overflow-x-scroll md:overscroll-x-contain xl:max-w-none xl:overflow-visible">
+            <div data-timeline-scroll className={timelineScrollerClassName}>
               <div className="flex">
                 <div className="w-full min-w-136 shrink-0">
                   <Timeline selectedEntryId={selectedEntryId} onSelectEntry={onSelectEntry} />
@@ -95,7 +111,7 @@ export function MainArea({
             )}
           </>
         ) : (
-          <div className="mt-4 grid min-w-0 flex-1 gap-6 md:grid-cols-[minmax(320px,1fr)_320px] xl:grid-cols-[minmax(320px,1fr)_320px]">
+          <div className={listLayoutClassName}>
             <ListView
               selectedEntryId={selectedEntryId}
               onSelectEntry={onSelectEntry}

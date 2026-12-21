@@ -5,6 +5,15 @@ import { SelectionNavigation } from '../SelectionNavigation'
 import { TimelineDetailContent } from '../TimelineDetailContent'
 import { EntryLinkButtons } from '../EntryLinkButtons'
 
+const detailPanelClassName = [
+  'fixed top-(--detail-top) right-4 z-40 hidden',
+  'max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)]',
+  'flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg',
+  'md:flex',
+  'xl:sticky xl:top-4 xl:right-auto xl:z-20 xl:mt-6',
+  'xl:max-h-[calc(100dvh-2rem)] xl:w-80 xl:shrink-0 xl:self-start xl:shadow-none',
+].join(' ')
+
 interface TimelineDetailProps {
   entry: Entry
   entries: Entry[]
@@ -48,7 +57,7 @@ export function TimelineDetail({
       data-selection-controls
       onKeyDown={handleKeyDown}
       style={positionStyle}
-      className="fixed top-(--detail-top) right-4 z-40 hidden max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card-bg shadow-lg md:flex xl:sticky xl:top-4 xl:right-auto xl:z-20 xl:mt-6 xl:max-h-[calc(100dvh-2rem)] xl:w-80 xl:shrink-0 xl:self-start xl:shadow-none"
+      className={detailPanelClassName}
     >
       <div className="flex items-center justify-between gap-2 px-5 pt-3">
         <SelectionNavigation

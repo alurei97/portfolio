@@ -429,9 +429,10 @@ The open decision in section 16 (overlay vs push) is settled: there is no overla
 ### 17.1 Desktop states
 
 - **Idle (nothing selected):** the About column is expanded (about 280px) with the bio, stack tiers and buttons. There is no detail panel. The lanes use the remaining width.
-- **Entry selected:** the About column collapses to a 64px rail and a detail panel of about 320px appears on the right. The three lanes are about 240px each, so the four columns have similar widths and nothing is covered at 1280px.
+- **Entry selected at 1280px and up:** the About column stays expanded and the main area is reduced to make room for the detail panel. The detail panel remains about 320px beside the lanes, with no overlay.
+- **Entry selected at 768–1279px:** the About column collapses to a 64px rail and the detail panel overlays the lanes.
 - **Rail contents (top to bottom):** expand/collapse button (`»` / `«`), avatar, Email, Copy email, CV, GitHub, LinkedIn (44px icon buttons), then at the bottom the language and theme buttons. In the expanded column the language and theme buttons are also at the bottom, so they never move.
-- **Collapse rules:** a manual collapse or expand is remembered. Selecting an entry auto-collapses the column only if it was expanded. Closing the panel restores the previous state.
+- **Collapse rules:** a manual collapse or expand is remembered. Selecting an entry auto-collapses the column only if it was expanded. Closing the panel keeps the column collapsed until the user manually expands it.
 - **Auto-pan:** the timeline scrolls so the selected card is never covered by the panel. If the screen is too narrow for the lanes and the panel, the panel overlays the lanes and the timeline keeps the selected card in view.
 
 ### 17.2 Detail panel (desktop) and sheet (mobile)
@@ -499,6 +500,7 @@ Every milestone M0–M7 in the Progress tracker at the top ends with an extra it
 
 - [ ] No component over about 150 lines or about 4 levels of JSX nesting. What could be extracted?
 - [ ] No markup or group of classes repeated twice or more. Should it be a component?
+- [ ] No hard-to-scan `className` strings. Keep long Tailwind groups in named constants or multiline arrays, with JSX reading like a description.
 - [ ] No logic inside JSX that belongs in a custom hook or a pure function in `lib/`.
 - [ ] No hex colors and no visible hard-coded text. Colors come from tokens and text from the EN/ES dictionary.
 - [ ] No `any`. Types are shared, and content lives in `entries.ts`.
@@ -512,6 +514,7 @@ Every milestone M0–M7 in the Progress tracker at the top ends with an extra it
 - **Components:** one component, one responsibility. One folder per component with an `index` file and its test next to it. Stateful logic goes in custom hooks (`useSomething`).
 - **Pure logic first:** timeline layout, ordering, overlap detection and date helpers live in `lib/` as pure functions. Write their Vitest tests before building the UI that uses them.
 - **Tailwind:** define the color and spacing tokens as CSS variables and map them in the Tailwind theme (surface, muted, text, border, campaign, side quest, training, serious line). No raw hex values in components. No dynamically built class names (such as `bg-${x}`), because Tailwind cannot detect them: use a lookup map with full class names. Inline `style` only for computed numbers such as timeline `top`, `height`, `left` and `width`. Repeated class groups become components. Use arbitrary values only for the timeline scale or true one-offs. Check the documentation of the Tailwind version in use, because the configuration style differs between major versions.
+- **Tailwind readability:** break long class groups into named constants or multiline arrays instead of leaving dense template strings inside JSX. Prefer semantic names such as `panelClassName` and `segmentedButtonClassName`.
 - **i18n:** every visible string goes through the typed EN/ES dictionary from the first component, never added later.
 - **Accessibility:** semantic elements and accessible names from the start (cards are buttons, `aria-pressed` on the selected one).
 - **Imports and types:** use a `@/` path alias, no `any`, shared types in one place.

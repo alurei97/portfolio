@@ -2,6 +2,16 @@ import { useLanguage } from '../../context/LanguageContext'
 
 export type ViewMode = 'timeline' | 'list'
 
+const buttonClassName = [
+  'min-h-12 px-3 text-sm font-medium',
+  'focus-visible:outline-2 focus-visible:outline-offset-[-3px]',
+  'focus-visible:outline-text',
+].join(' ')
+
+const activeButtonClassName = 'bg-campaign text-onfill-text hover:opacity-90'
+const inactiveButtonClassName =
+  'text-muted-text hover:bg-card-bg hover:text-text'
+
 interface ViewSwitcherProps {
   view: ViewMode
   onChange: (view: ViewMode) => void
@@ -23,10 +33,10 @@ export function ViewSwitcher({ view, onChange }: ViewSwitcherProps) {
         onClick={() => {
           onChange(view === 'timeline' ? 'list' : 'timeline')
         }}
-        className={`min-h-12 px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text ${
+        className={`${buttonClassName} ${
           view === 'timeline'
-            ? 'bg-campaign text-onfill-text hover:opacity-90'
-            : 'text-muted-text hover:bg-card-bg hover:text-text'
+            ? activeButtonClassName
+            : inactiveButtonClassName
         }`}
       >
         {t('timeline.view.timeline')}
@@ -37,10 +47,10 @@ export function ViewSwitcher({ view, onChange }: ViewSwitcherProps) {
         onClick={() => {
           onChange(view === 'list' ? 'timeline' : 'list')
         }}
-        className={`min-h-12 px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-text ${
+        className={`${buttonClassName} ${
           view === 'list'
-            ? 'bg-campaign text-onfill-text hover:opacity-90'
-            : 'text-muted-text hover:bg-card-bg hover:text-text'
+            ? activeButtonClassName
+            : inactiveButtonClassName
         }`}
       >
         {t('timeline.view.list')}

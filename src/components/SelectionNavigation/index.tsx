@@ -2,6 +2,12 @@ import { useRef } from 'react'
 import type { Entry } from '../../data/types'
 import { useLanguage } from '../../context/LanguageContext'
 
+const jumpListClassName = [
+  'themed-scrollbar absolute top-full left-0 z-30',
+  'mt-2 max-h-80 min-w-64 overflow-auto rounded-xl',
+  'border border-border bg-card-bg p-2 shadow-lg',
+].join(' ')
+
 interface SelectionNavigationProps {
   entries: Entry[]
   selectedEntryId: string
@@ -90,7 +96,7 @@ export function SelectionNavigation({
           </span>
           <span aria-hidden="true">▾</span>
         </summary>
-        <ul className="themed-scrollbar absolute top-full left-0 z-30 mt-2 max-h-80 min-w-64 overflow-auto rounded-xl border border-border bg-card-bg p-2 shadow-lg">
+        <ul className={jumpListClassName}>
           {entries.map((entry) => (
             <li key={entry.id}>
               <button

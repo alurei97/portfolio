@@ -10,6 +10,11 @@ type EmailCopyButtonProps = {
   text: string
 }
 
+const copyButtonClassName = [
+  'flex h-12 w-12 shrink-0 items-center justify-center',
+  'bg-page-bg text-text transition-colors hover:bg-card-bg',
+].join(' ')
+
 export function EmailCopyButton({
   compact = false,
   copyEmail,
@@ -42,7 +47,7 @@ export function EmailCopyButton({
       <button
         type="button"
         aria-label={copyLabel}
-        className="flex h-12 w-12 shrink-0 items-center justify-center bg-page-bg text-text transition-colors hover:bg-card-bg"
+        className={copyButtonClassName}
         onClick={() => {
           void copyEmail()
         }}

@@ -15,6 +15,21 @@ interface AboutProps {
   onToggleCollapsed: () => void
 }
 
+const aboutContentClassName = [
+  'flex flex-col gap-3.5',
+  'focus-visible:outline-2 focus-visible:outline-offset-2',
+  'focus-visible:outline-text',
+  'md:min-h-32 md:flex-1 md:overflow-y-auto md:overscroll-contain md:pr-0',
+  'md:scrollbar-thin',
+  'md:[scrollbar-color:var(--color-border)_var(--color-card-bg)]',
+].join(' ')
+
+const collapseButtonClassName = [
+  'absolute top-0 right-0 hidden h-11 w-11',
+  'items-center justify-center rounded-full border border-border',
+  'bg-page-bg text-lg text-text md:flex',
+].join(' ')
+
 export function About({
   collapsed,
   onToggleCollapsed,
@@ -44,7 +59,7 @@ export function About({
             aria-label={t('about.rail.collapse')}
             aria-expanded={true}
             onClick={onToggleCollapsed}
-            className="absolute top-0 right-0 hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-page-bg text-lg text-text md:flex"
+            className={collapseButtonClassName}
           >
             <span aria-hidden="true">«</span>
           </button>
@@ -55,11 +70,7 @@ export function About({
         role="region"
         aria-labelledby="about-name"
         tabIndex={0}
-        className={`flex flex-col gap-3.5 
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text 
-          md:min-h-32 md:flex-1 md:overflow-y-auto md:overscroll-contain 
-          md:pr-0 md:scrollbar-thin md:[scrollbar-color:var(--color-border)_var(--color-card-bg)]
-          ${collapsed ? 'md:hidden' : ''}`}
+        className={`${aboutContentClassName} ${collapsed ? 'md:hidden' : ''}`}
       >
         <section className="-mb-5">
           <p id="about-bio" className="text-sm text-justify">
