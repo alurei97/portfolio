@@ -30,6 +30,8 @@ export const about: About = {
   },
 }
 
+export const contactEmail = `${about.contact.email.user}@${about.contact.email.domain}`
+
 export const entries: Entry[] = [
   // ───────────────────────── Campaigns (jobs) ─────────────────────────
   {

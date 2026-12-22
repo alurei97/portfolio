@@ -91,15 +91,15 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M5 — Contact**
 
-- [ ] Email and copy
-  - [ ] Add the runtime-built email address
-  - [ ] Add the mailto button
-  - [ ] Add copy fallback and a Copied announcement
-  - [ ] Show the visible address
-- [ ] Downloads and profiles
-  - [ ] Add the language-specific CV download
-  - [ ] Add GitHub and LinkedIn links
-  - [ ] Quality gate passed
+- [x] Email and copy
+  - [x] Add the runtime-built email address
+  - [x] Add the mailto button
+  - [x] Add copy fallback and a Copied announcement
+  - [x] Show the visible address
+- [x] Downloads and profiles
+  - [x] Add the language-specific CV download
+  - [x] Add GitHub and LinkedIn links
+  - [x] Quality gate passed
 
 **M6 — Quality**
 

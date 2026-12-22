@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
-import { about } from '../../data/entries'
+import { about, contactEmail } from '../../data/entries'
 
 type CopyStatus = 'idle' | 'copied' | 'failed'
 
@@ -16,6 +16,7 @@ function supportsClipboardWriteText(
 }
 
 function copyWithLegacyApi(text: string) {
+  const previousFocus = document.activeElement
   const textarea = document.createElement('textarea')
   textarea.value = text
   textarea.className = 'fixed -left-[9999px] opacity-0'
@@ -29,13 +30,16 @@ function copyWithLegacyApi(text: string) {
     return document.execCommand('copy')
   } finally {
     textarea.remove()
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+      previousFocus.focus()
+    }
   }
 }
 
 export function useContactLinks() {
   const { locale, t } = useLanguage()
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle')
-  const emailAddress = `${about.contact.email.user}@${about.contact.email.domain}`
+  const emailAddress = contactEmail
 
   useEffect(() => {
     if (copyStatus === 'idle') return
