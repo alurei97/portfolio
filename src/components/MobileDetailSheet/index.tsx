@@ -5,6 +5,7 @@ import { EntryLinkButtons } from '../EntryLinkButtons'
 import { SelectionNavigation } from '../SelectionNavigation'
 import { TimelineDetailContent } from '../TimelineDetailContent'
 import { useMobileDetailSheetBehavior } from './useMobileDetailSheetBehavior'
+import { useSheetEntrySwipe } from './useSheetEntrySwipe'
 
 const backdropClassName =
   'fixed inset-0 z-100 flex items-end overscroll-contain bg-page-bg/80 backdrop-blur-sm md:hidden'
@@ -75,6 +76,18 @@ export function MobileDetailSheet({
     isDragging,
     swipeAreaProps,
   } = useMobileDetailSheetBehavior(requestClose)
+  const { contentRef, swipeProps } = useSheetEntrySwipe(
+    entries,
+    entry.id,
+    onSelectEntry,
+    isClosing,
+  )
+  const sheetClassName = [
+    sheetBaseClassName,
+    sheetAccentClassNames[entry.type],
+    isDragging ? '' : sheetTransitionClassName,
+    isClosing ? 'translate-y-full' : '',
+  ].join(' ')
 
   return (
     <div
@@ -94,7 +107,8 @@ export function MobileDetailSheet({
         tabIndex={-1}
         data-selection-controls
         onKeyDown={handleDialogKeyDown}
-        className={`${sheetBaseClassName} ${sheetAccentClassNames[entry.type]} ${isDragging ? '' : sheetTransitionClassName} ${isClosing ? 'translate-y-full' : ''}`}
+        {...swipeProps}
+        className={sheetClassName}
         style={
           isClosing ? undefined : { translate: `0 ${String(dragOffset)}px` }
         }
@@ -119,7 +133,10 @@ export function MobileDetailSheet({
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div className="themed-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+        <div
+          ref={contentRef}
+          className="themed-scrollbar min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5 pb-4"
+        >
           <TimelineDetailContent
             entry={entry}
             entries={entries}
