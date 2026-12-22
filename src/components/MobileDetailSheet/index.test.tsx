@@ -29,6 +29,9 @@ describe('MobileDetailSheet', () => {
     expect(html).toContain('aria-modal="true"')
     expect(html).toContain('aria-labelledby="mobile-timeline-detail-title"')
     expect(html).toContain(`id="mobile-timeline-detail-title"`)
+    expect(html).toContain('tabindex="-1"')
+    expect(html).toContain('data-sheet-swipe-area="true"')
+    expect(html).not.toContain('data-sheet-swipe-handle')
     expect(html).toContain('aria-label="Close entry details"')
     expect(html).toContain('aria-label="Entry navigation"')
     expect(html).toContain(

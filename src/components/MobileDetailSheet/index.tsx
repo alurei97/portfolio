@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry, EntryType } from '../../data/types'
 import { EntryLinkButtons } from '../EntryLinkButtons'
 import { SelectionNavigation } from '../SelectionNavigation'
 import { TimelineDetailContent } from '../TimelineDetailContent'
+import { useMobileDetailSheetBehavior } from './useMobileDetailSheetBehavior'
 
 const backdropClassName =
   'fixed inset-0 z-100 flex items-end overscroll-contain bg-page-bg/80 backdrop-blur-sm md:hidden'
@@ -18,6 +19,9 @@ const sheetBaseClassName = [
   'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-2xl',
   'border border-border border-t-4 bg-card-bg shadow-lg',
 ].join(' ')
+
+const sheetTransitionClassName =
+  'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in'
 
 const closeButtonClassName = [
   'flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-xl',
@@ -38,32 +42,39 @@ export function MobileDetailSheet({
   onClose,
 }: MobileDetailSheetProps) {
   const { t } = useLanguage()
+  const [isClosing, setIsClosing] = useState(false)
+  const closingRef = useRef(false)
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    const mobileViewport = window.matchMedia('(max-width: 767px)')
-    const originalBodyOverflow = document.body.style.overflow
-
-    function syncBodyScrollLock() {
-      document.body.style.overflow = mobileViewport.matches
-        ? 'hidden'
-        : originalBodyOverflow
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onClose()
+    return () => {
+      if (closeTimerRef.current !== null) {
+        clearTimeout(closeTimerRef.current)
       }
     }
+  }, [])
 
-    syncBodyScrollLock()
-    mobileViewport.addEventListener('change', syncBodyScrollLock)
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      mobileViewport.removeEventListener('change', syncBodyScrollLock)
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = originalBodyOverflow
+  function requestClose() {
+    if (closingRef.current) {
+      return
     }
-  }, [onClose])
+    closingRef.current = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onClose()
+      return
+    }
+    setIsClosing(true)
+    closeTimerRef.current = setTimeout(onClose, 250)
+  }
+
+  const {
+    closeButtonRef,
+    dialogRef,
+    dragOffset,
+    handleDialogKeyDown,
+    isDragging,
+    swipeAreaProps,
+  } = useMobileDetailSheetBehavior(requestClose)
 
   return (
     <div
@@ -71,18 +82,28 @@ export function MobileDetailSheet({
       className={backdropClassName}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose()
+          requestClose()
         }
       }}
     >
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="mobile-timeline-detail-title"
+        tabIndex={-1}
         data-selection-controls
-        className={`${sheetBaseClassName} ${sheetAccentClassNames[entry.type]}`}
+        onKeyDown={handleDialogKeyDown}
+        className={`${sheetBaseClassName} ${sheetAccentClassNames[entry.type]} ${isDragging ? '' : sheetTransitionClassName} ${isClosing ? 'translate-y-full' : ''}`}
+        style={
+          isClosing ? undefined : { translate: `0 ${String(dragOffset)}px` }
+        }
       >
-        <div className="flex items-center justify-between gap-2 px-4 pt-3">
+        <div
+          data-sheet-swipe-area
+          {...swipeAreaProps}
+          className="flex touch-none items-center justify-between gap-2 px-4 pt-3 [&:has(details[open])]:touch-auto"
+        >
           <SelectionNavigation
             entries={entries}
             selectedEntryId={entry.id}
@@ -91,7 +112,8 @@ export function MobileDetailSheet({
           <button
             type="button"
             aria-label={t('selection.close')}
-            onClick={onClose}
+            ref={closeButtonRef}
+            onClick={requestClose}
             className={closeButtonClassName}
           >
             <span aria-hidden="true">×</span>
