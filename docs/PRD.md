@@ -104,7 +104,7 @@ Work in milestones and commit after each. Tick items as they are done.
 **M6 — Quality**
 
 - [ ] Accessibility
-  - [ ] Keyboard and screen-reader pass
+  - [x] Keyboard and screen-reader pass
   - [ ] Add drawer/sheet focus handling
   - [ ] Check contrast for every color pair in both themes
 - [ ] Performance and SEO
@@ -167,9 +167,9 @@ The approved mockups are in the Claude design canvas "Quest Log Portfolio – Mo
 
 | Type | Shape | Dark mode | Light mode (fill) | Light mode (text/borders) |
 | --- | --- | --- | --- | --- |
-| Campaign (jobs, main accent) | ● | #E8B04A | #E8B04A | #9A6410 |
-| Side quest (projects) | ◆ | #3FB8A0 | #3FB8A0 | #17806A |
-| Training (education) | ▲ | #9C86F0 | #9C86F0 | #6D55D6 |
+| Campaign (jobs, main accent) | ● | #E8B04A | #E8B04A | #89580E |
+| Side quest (projects) | ◆ | #3FB8A0 | #3FB8A0 | #11715E |
+| Training (education) | ▲ | #9C86F0 | #9C86F0 | #6247C8 |
 
 **Surface tokens**
 
@@ -418,7 +418,7 @@ These rules extend section 4. They apply to timeline cards and list rows.
 **Two lines per entry (nerd line and serious line):**
 
 - **Nerd line** (`tagline` in the data): quest-style, shown on tall timeline cards, in list rows (up to two lines on mobile), and in the detail view as a larger quote-style line.
-- **Serious line** (`summary` in the data): plain one-liner, shown only in the detail view, directly under the nerd line, in italics and a distinct blue (`#8DB8D8` in dark mode, `#3A6F96` in light mode). It must be worded differently from the CV text.
+- **Serious line** (`summary` in the data): plain one-liner, shown only in the detail view, directly under the nerd line, in italics and a distinct blue (`#8DB8D8` in dark mode, `#326185` in light mode). It must be worded differently from the CV text.
 
 **Open decision (owner to confirm):** in the timeline view the detail drawer currently overlays the right part of the lanes, which hides some cards while it is open. Alternative: push the layout so the lanes compress to make room (all cards stay visible and clickable, but lanes get narrow). Until confirmed, build the overlay version and keep it easy to change.
 
@@ -441,7 +441,7 @@ Top to bottom: navigation row, “At the same time” pill, type label, title, o
 
 - **Navigation row:** `‹  n / N ▾  ›` and a close button. The arrows step through all entries in one fixed order: planned, then ongoing, then done. Planned entries sort by newest start date, with undated entries last. Other entries sort by newest end date, then lane (Campaign, Side quest, Training), then longest duration. Remaining ties use English title and ID. Ongoing items use the current month as their end date. The counter is a button that opens a plain list of all entries to jump to any one. There is no dot strip and no scrolling strip.
 - **Ordering details:** tie-breakers are locale-independent, so changing language does not reorder navigation.
-- **At the same time pill:** shown only when the entry overlaps in time with others (their date ranges intersect). It sits directly above the type label, in a subtle blue tint (`#8DB8D8` on `rgba(141,184,216,.14)` in dark mode, `#3A6F96` on `rgba(58,111,150,.12)` in light). Clicking it selects that entry. If there are several, show one pill each, wrapping onto lines.
+- **At the same time pill:** shown only when the entry overlaps in time with others (their date ranges intersect). It sits directly above the type label, in a subtle blue tint (`#8DB8D8` on `rgba(141,184,216,.14)` in dark mode, `#326185` on `rgba(58,111,150,.12)` in light). Clicking it selects that entry. If there are several, show one pill each, wrapping onto lines.
 - **Esc** closes the panel, and arrow keys move to the previous or next entry when focus is inside the panel.
 
 ### 17.3 Flexible layout (no hard-coded pixel widths)
@@ -472,8 +472,8 @@ The canvas has a “SPEC – spacing redlines” screen that shows these measure
 ### 17.5 Light mode differences
 
 - Use the surface and accent tables in section 3. The page background is a warm sand (`#EFE8DA`) and cards and panels use `#F7F5EF`, so nothing is pure white.
-- Colored fills (cards, avatar, primary buttons) stay the same bright colors with dark text. Use the darker variants for any thin text or outline: `#9A6410` (gold), `#17806A` (green), `#6D55D6` (violet).
-- The planned (dashed) card uses `#17806A` for border and text in light mode.
+- Colored fills (cards, avatar, primary buttons) stay the same bright colors with dark text. Use the darker variants for any thin text or outline: `#89580E` (gold), `#11715E` (green), `#6247C8` (violet).
+- The planned (dashed) card uses `#11715E` for border and text in light mode.
 
 ### 17.6 Mobile differences
 
