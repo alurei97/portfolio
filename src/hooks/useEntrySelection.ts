@@ -61,7 +61,9 @@ export function useEntrySelection() {
       if (
         event.key === 'Escape' &&
         selectedEntryId !== null &&
-        document.querySelector('[role="dialog"][aria-modal="true"]') === null
+        !Array.from(
+          document.querySelectorAll('[role="dialog"][aria-modal="true"]'),
+        ).some((dialog) => dialog.getClientRects().length > 0)
       ) {
         selectEntry(null)
       }

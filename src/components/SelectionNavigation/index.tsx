@@ -67,7 +67,14 @@ export function SelectionNavigation({
   function selectEntry(id: string) {
     onSelectEntry(id)
     if (jumpListRef.current) {
+      const focusWasInList =
+        document.activeElement instanceof HTMLElement &&
+        document.activeElement.closest('ul')?.parentElement ===
+          jumpListRef.current
       jumpListRef.current.open = false
+      if (focusWasInList) {
+        jumpListRef.current.querySelector('summary')?.focus()
+      }
     }
   }
 

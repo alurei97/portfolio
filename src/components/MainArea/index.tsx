@@ -144,6 +144,7 @@ export function MainArea({
                 entry={selectedEntry}
                 entries={orderedEntries}
                 onSelectEntry={onSelectEntry}
+                isDrawer
                 onClose={() => {
                   onSelectEntry(null)
                 }}

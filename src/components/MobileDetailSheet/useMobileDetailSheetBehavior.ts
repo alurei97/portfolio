@@ -10,6 +10,7 @@ import {
   shouldCloseSheet,
   type SwipePosition,
 } from '../../lib/sheetSwipe'
+import { isolateModal } from '../../lib/isolateModal'
 
 const focusableElementSelector =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
@@ -25,16 +26,35 @@ export function useMobileDetailSheetBehavior(onClose: () => void) {
   useEffect(() => {
     const mobileViewport = window.matchMedia('(max-width: 767px)')
     const originalBodyOverflow = document.body.style.overflow
-    const previousFocus =
+    let previousFocus =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null
+    let restoreBackground: (() => void) | null = null
 
     function syncBodyScrollLock() {
       if (mobileViewport.matches) {
         document.body.style.overflow = 'hidden'
+        if (
+          !restoreBackground &&
+          (!previousFocus ||
+            previousFocus === document.body ||
+            previousFocus.getClientRects().length === 0)
+        ) {
+          previousFocus =
+            Array.from(
+              document.querySelectorAll<HTMLElement>(
+                '[data-list-card][aria-pressed="true"]',
+              ),
+            ).find((card) => card.getClientRects().length > 0) ?? null
+        }
         closeButtonRef.current?.focus()
+        if (!restoreBackground && dialogRef.current) {
+          restoreBackground = isolateModal(dialogRef.current)
+        }
       } else {
+        restoreBackground?.()
+        restoreBackground = null
         document.body.style.overflow = originalBodyOverflow
         if (dialogRef.current?.contains(document.activeElement)) {
           document
@@ -63,8 +83,10 @@ export function useMobileDetailSheetBehavior(onClose: () => void) {
     return () => {
       mobileViewport.removeEventListener('change', syncBodyScrollLock)
       document.removeEventListener('focusin', keepFocusInDialog)
+      restoreBackground?.()
       document.body.style.overflow = originalBodyOverflow
       if (
+        mobileViewport.matches &&
         previousFocus?.isConnected &&
         previousFocus.getClientRects().length > 0
       ) {
@@ -75,7 +97,18 @@ export function useMobileDetailSheetBehavior(onClose: () => void) {
 
   function handleDialogKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
     if (event.key === 'Escape') {
-      onClose()
+      const openDetails =
+        event.target instanceof Element
+          ? event.target.closest<HTMLDetailsElement>('details[open]')
+          : null
+      if (openDetails) {
+        openDetails.open = false
+        openDetails.querySelector('summary')?.focus()
+      } else {
+        onClose()
+      }
+      event.preventDefault()
+      event.stopPropagation()
       return
     }
 

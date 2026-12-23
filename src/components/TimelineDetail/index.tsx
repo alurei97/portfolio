@@ -4,6 +4,7 @@ import type { Entry } from '../../data/types'
 import { SelectionNavigation } from '../SelectionNavigation'
 import { TimelineDetailContent } from '../TimelineDetailContent'
 import { EntryLinkButtons } from '../EntryLinkButtons'
+import { useDetailFocus } from './useDetailFocus'
 
 const detailPanelClassName = [
   'fixed top-(--detail-top) right-4 z-40 hidden',
@@ -19,6 +20,7 @@ interface TimelineDetailProps {
   entries: Entry[]
   onSelectEntry: (id: string) => void
   onClose: () => void
+  isDrawer?: boolean
   verticalScrollTop?: number
 }
 
@@ -27,18 +29,43 @@ export function TimelineDetail({
   entries,
   onSelectEntry,
   onClose,
+  isDrawer = false,
   verticalScrollTop = 0,
 }: TimelineDetailProps) {
   const { t } = useLanguage()
+  const { closeButtonRef, restoreFocus } = useDetailFocus(isDrawer)
   const positionStyle = {
     '--detail-top': `${String(Math.max(16, 96 - verticalScrollTop))}px`,
   } as CSSProperties
 
+  function closeDetail() {
+    restoreFocus()
+    onClose()
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape') {
+      const openDetails =
+        event.target instanceof Element
+          ? event.target.closest<HTMLDetailsElement>('details[open]')
+          : null
+      if (openDetails) {
+        openDetails.open = false
+        openDetails.querySelector('summary')?.focus()
+      } else {
+        closeDetail()
+      }
+      event.stopPropagation()
+      event.preventDefault()
+      return
+    }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
       return
     }
-    if (event.target instanceof Element && event.target.closest('details[open]')) {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('details[open]')
+    ) {
       return
     }
 
@@ -52,6 +79,8 @@ export function TimelineDetail({
 
   return (
     <aside
+      role={isDrawer ? 'dialog' : undefined}
+      aria-modal={isDrawer ? false : undefined}
       aria-labelledby="timeline-detail-title"
       data-timeline-detail
       data-selection-controls
@@ -66,9 +95,10 @@ export function TimelineDetail({
           onSelectEntry={onSelectEntry}
         />
         <button
+          ref={closeButtonRef}
           type="button"
           aria-label={t('selection.close')}
-          onClick={onClose}
+          onClick={closeDetail}
           className="flex h-11 w-11 shrink-0 items-center justify-center text-xl"
         >
           <span

@@ -105,7 +105,7 @@ Work in milestones and commit after each. Tick items as they are done.
 
 - [ ] Accessibility
   - [x] Keyboard and screen-reader pass
-  - [ ] Add drawer/sheet focus handling
+  - [x] Add drawer/sheet focus handling
   - [ ] Check contrast for every color pair in both themes
 - [ ] Performance and SEO
   - [ ] Optimize/compress images
@@ -299,7 +299,7 @@ Small details that matter:
 ## 9. Accessibility
 
 - Every timeline card and list row is a real `<button>` with `aria-pressed` or `aria-selected`; visible focus ring.
-- Drawer and sheet: `role="dialog"`, focus moves in on open and returns on close, Esc closes, background not focusable while open.
+- Timeline drawer: a non-modal dialog; focus moves in when opened from a card and returns on close. Other cards remain usable. The mobile sheet is modal, traps focus, and restores it on close. Esc closes both.
 - Type is always shown by shape and text label as well as color (for color-blind visitors).
 - Respect `prefers-reduced-motion`.
 - Check at 320px width, at 200% zoom, with keyboard only and with a screen reader.

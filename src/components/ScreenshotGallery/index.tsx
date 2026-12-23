@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { Entry } from '../../data/types'
+import { isolateModal } from '../../lib/isolateModal'
 
 const screenshotButtonClassName = [
   'block aspect-3/4 w-full overflow-hidden rounded-lg',
@@ -15,30 +16,38 @@ interface ScreenshotGalleryProps {
 
 export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
   const { locale, t } = useLanguage()
-  const [fullscreenScreenshot, setFullscreenScreenshot] =
-    useState<(typeof screenshots)[number] | null>(null)
+  const [fullscreenScreenshot, setFullscreenScreenshot] = useState<
+    (typeof screenshots)[number] | null
+  >(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!fullscreenScreenshot) {
       return
     }
 
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setFullscreenScreenshot(null)
-      }
+    const previousFocus = document.activeElement
+    closeRef.current?.focus()
+    const dialog = dialogRef.current
+    if (!dialog) {
+      return
     }
-
-    document.addEventListener('keydown', closeOnEscape)
+    const restoreBackground = isolateModal(dialog)
     return () => {
-      document.removeEventListener('keydown', closeOnEscape)
+      restoreBackground()
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus()
+      }
     }
   }, [fullscreenScreenshot])
 
   return (
     <>
       <section className="mt-4">
-        <h3 className="text-sm font-semibold">{t('entry.detail.screenshots')}</h3>
+        <h3 className="text-sm font-semibold">
+          {t('entry.detail.screenshots')}
+        </h3>
         <div className="mt-1.5 grid grid-cols-2 gap-2">
           {screenshots.map((screenshot) => (
             <button
@@ -65,16 +74,28 @@ export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
       </section>
       {fullscreenScreenshot && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={fullscreenScreenshot.alt[locale]}
           data-selection-controls
           className="fixed inset-0 z-100 flex items-center justify-center bg-page-bg/95 p-4 backdrop-blur-sm"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.stopPropagation()
+              setFullscreenScreenshot(null)
+            } else if (event.key === 'Tab') {
+              event.preventDefault()
+              event.stopPropagation()
+              closeRef.current?.focus()
+            }
+          }}
           onClick={() => {
             setFullscreenScreenshot(null)
           }}
         >
           <button
+            ref={closeRef}
             type="button"
             aria-label={t('entry.screenshot.close')}
             onClick={() => {
