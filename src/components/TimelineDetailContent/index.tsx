@@ -36,9 +36,9 @@ export function TimelineDetailContent({
   )
 
   const typeDetails = {
-    campaign: { icon: '●', className: 'text-campaign' },
-    sidequest: { icon: '◆', className: 'text-sidequest' },
-    training: { icon: '▲', className: 'text-training' },
+    campaign: { icon: '●', className: 'text-campaign-foreground' },
+    sidequest: { icon: '◆', className: 'text-sidequest-foreground' },
+    training: { icon: '▲', className: 'text-training-foreground' },
   }[entry.type]
 
   return (

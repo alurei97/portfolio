@@ -3,13 +3,20 @@
 @theme {
   /* Type colors */
   --color-campaign: #E8B04A;
-  --color-campaign-foreground: #9A6410;
+  --color-campaign-foreground: #89580E;
 
   --color-sidequest: #3FB8A0;
-  --color-sidequest-foreground: #17806A;
+  --color-sidequest-foreground: #11715E;
 
   --color-training: #9C86F0;
-  --color-training-foreground: #6D55D6;
+  --color-training-foreground: #6247C8;
+
+  --color-campaign-dim: color-mix(in srgb, var(--color-campaign) 70%, var(--color-page-bg));
+  --color-sidequest-dim: color-mix(in srgb, var(--color-sidequest) 70%, var(--color-page-bg));
+  --color-training-dim: color-mix(in srgb, var(--color-training) 70%, var(--color-page-bg));
+  --color-campaign-dim-text: #1B1A22;
+  --color-sidequest-dim-text: #1B1A22;
+  --color-training-dim-text: #1B1A22;
 
   /* Surface colors (light defaults) */
   --color-page-bg: #EFE8DA;
@@ -18,12 +25,19 @@
   --color-text: #1B1A22;
   --color-muted-text: #5E5B6B;
   --color-onfill-text: #1B1A22;
-  --color-detail-summary: #3A6F96;
+  --color-detail-summary: #326185;
   --color-detail-pill: rgba(58, 111, 150, 0.12);
 }
 
 /* Dark mode - only when explicitly chosen */
 :root[data-theme="dark"] {
+  --color-campaign-foreground: #E8B04A;
+  --color-sidequest-foreground: #3FB8A0;
+  --color-training-foreground: #9C86F0;
+  --color-training-dim: color-mix(in srgb, var(--color-training) 77%, var(--color-page-bg));
+  --color-campaign-dim-text: #000000;
+  --color-sidequest-dim-text: #000000;
+  --color-training-dim-text: #000000;
   --color-page-bg: #15131C;
   --color-card-bg: #1F1C2A;
   --color-border: #34304A;

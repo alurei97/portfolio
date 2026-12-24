@@ -103,10 +103,10 @@ Work in milestones and commit after each. Tick items as they are done.
 
 **M6 — Quality**
 
-- [ ] Accessibility
+- [x] Accessibility
   - [x] Keyboard and screen-reader pass
   - [x] Add drawer/sheet focus handling
-  - [ ] Check contrast for every color pair in both themes
+  - [x] Check contrast for every color pair in both themes
 - [ ] Performance and SEO
   - [ ] Optimize/compress images
   - [ ] Reach Lighthouse 90+ across all categories
@@ -409,7 +409,7 @@ Check the current major versions of these actions before using them.
 These rules extend section 4. They apply to timeline cards and list rows.
 
 - **Selected item (all views):** a 2px solid ring in the text color (light on dark, dark on light) with a 2px offset. Do not rely on color alone. Set `aria-pressed` (or `aria-selected`) on the selected button.
-- **Timeline view, while the detail drawer is open:** dim all non-selected cards to about 70% opacity. Do not go lower, because text on the gold and green blocks becomes hard to read, and those cards stay clickable. Clicking another card swaps the drawer content without closing it.
+- **Timeline view, while the detail drawer is open:** dim non-selected card fills or outlines while keeping text fully opaque and readable. Cards stay clickable; clicking another card swaps the drawer content without closing it.
 - **List view (desktop):** ring only, no dimming. The info panel is permanent and the list stays fully readable.
 - **Mobile:** no lasting selection state, because the bottom sheet covers the screen. Show a pressed state while tapping, and keep the ring on the card behind the sheet.
 - **Keyboard focus vs selected:** use two different looks. Focus is a thicker offset outline in the accent color (visible with keyboard only, via `:focus-visible`). Selected is the ring described above. Never let the two be confused.

@@ -14,19 +14,28 @@ const solidClassNames: Record<EntryType, string> = {
   training: 'bg-training',
 }
 
-const plannedClassNames: Record<EntryType, string> = {
-  campaign: 'border-campaign-foreground bg-page-bg text-campaign-foreground',
-  sidequest: 'border-sidequest-foreground bg-page-bg text-sidequest-foreground',
-  training: 'border-training-foreground bg-page-bg text-training-foreground',
+const dimmedSolidClassNames: Record<EntryType, string> = {
+  campaign: 'bg-campaign-dim text-campaign-dim-text',
+  sidequest: 'bg-sidequest-dim text-sidequest-dim-text',
+  training: 'bg-training-dim text-training-dim-text',
 }
 
-const ongoingClassNames: Record<EntryType, string> = {
-  campaign:
-    'border-2 border-campaign-foreground bg-page-bg text-campaign-foreground',
-  sidequest:
-    'border-2 border-sidequest-foreground bg-page-bg text-sidequest-foreground',
-  training:
-    'border-2 border-training-foreground bg-page-bg text-training-foreground',
+const outlinedClassNames: Record<EntryType, string> = {
+  campaign: 'bg-page-bg text-campaign-foreground',
+  sidequest: 'bg-page-bg text-sidequest-foreground',
+  training: 'bg-page-bg text-training-foreground',
+}
+
+const borderClassNames: Record<EntryType, string> = {
+  campaign: 'border-campaign-foreground',
+  sidequest: 'border-sidequest-foreground',
+  training: 'border-training-foreground',
+}
+
+const dimmedBorderClassNames: Record<EntryType, string> = {
+  campaign: 'border-campaign-foreground/70',
+  sidequest: 'border-sidequest-foreground/70',
+  training: 'border-training-foreground/70',
 }
 
 interface TimelineCardProps {
@@ -66,19 +75,23 @@ export function TimelineCard({
     width: `calc(${String(subLaneWidth)}% - ${String(leftInset + rightInset)}px)`,
     height: item.height,
   }
-  const colorClassName = isPlanned
-    ? `border border-dashed ${plannedClassNames[entry.type]}`
-    : isOngoing
-      ? ongoingClassNames[entry.type]
-      : `${solidClassNames[entry.type]} text-onfill-text`
+  const outlinedBorder = isDimmed
+    ? dimmedBorderClassNames[entry.type]
+    : borderClassNames[entry.type]
+  const colorClassName =
+    isPlanned || isOngoing
+      ? `${isPlanned ? 'border border-dashed' : 'border-2'} ${outlinedBorder} ${outlinedClassNames[entry.type]}`
+      : isDimmed
+        ? dimmedSolidClassNames[entry.type]
+        : `${solidClassNames[entry.type]} text-onfill-text`
   const titleClassName =
     item.height <= 36
       ? 'block truncate'
       : isTall
-      ? 'block'
-      : hasCompactMeta
         ? 'block'
-        : 'flex h-full items-center'
+        : hasCompactMeta
+          ? 'block'
+          : 'flex h-full items-center'
   const contentClassName = isTall
     ? 'flex h-full flex-col justify-center py-1'
     : hasCompactMeta
@@ -100,7 +113,7 @@ export function TimelineCard({
       title={item.subLaneCount > 1 ? entry.title[locale] : undefined}
       className={`absolute block overflow-hidden rounded-lg px-2.5 ${verticalPaddingClassName} text-left
         focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-training-foreground
-        ${selectionClassName} ${isDimmed ? 'opacity-70' : ''} ${colorClassName}`}
+        ${selectionClassName} ${colorClassName}`}
       style={position}
     >
       <div className={contentClassName}>
@@ -112,12 +125,12 @@ export function TimelineCard({
         {hasCompactMeta && !isTall && (
           <>
             {item.height >= 66 && entry.org && (
-              <span className="mt-0.5 block truncate text-[11px] leading-tight opacity-90">
+              <span className="mt-0.5 block truncate text-[11px] leading-tight">
                 {entry.org[locale]}
               </span>
             )}
             {dateRange && (
-              <span className="mt-0.5 block truncate text-[10px] leading-tight opacity-90">
+              <span className="mt-0.5 block truncate text-[10px] leading-tight">
                 {dateRange}
               </span>
             )}
@@ -126,12 +139,12 @@ export function TimelineCard({
         {isTall && (
           <>
             {entry.org && (
-              <span className="mt-1 block text-[11px] leading-tight opacity-90">
+              <span className="mt-1 block text-[11px] leading-tight">
                 {entry.org[locale]}
               </span>
             )}
             {dateRange && (
-              <span className="mt-0.5 block text-[11px] leading-tight opacity-90">
+              <span className="mt-0.5 block text-[11px] leading-tight">
                 {dateRange}
               </span>
             )}

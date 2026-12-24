@@ -8,7 +8,7 @@ import { AboutMobile } from './index'
 vi.mock('../ThemeSwitcher', () => ({ ThemeSwitcher: () => null }))
 
 describe('AboutMobile', () => {
-  it('includes the full email address inside the About disclosure', () => {
+  it('keeps the email in the contact links outside the About disclosure', () => {
     const html = renderToStaticMarkup(
       <LanguageContext
         value={{
@@ -22,8 +22,11 @@ describe('AboutMobile', () => {
     )
     const details = html.match(/<details[\s\S]*?<\/details>/)?.[0]
 
-    expect(details).toContain(
-      `${about.contact.email.user}@${about.contact.email.domain}`,
-    )
+    const email = `${about.contact.email.user}@${about.contact.email.domain}`
+
+    expect(details).toBeDefined()
+    expect(details).not.toContain(email)
+    expect(html).toContain(`mailto:${email}`)
+    expect(html.replace(details ?? '', '')).toContain(`>${email}</span>`)
   })
 })
