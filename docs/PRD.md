@@ -108,7 +108,7 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add drawer/sheet focus handling
   - [x] Check contrast for every color pair in both themes
 - [ ] Performance and SEO
-  - [ ] Optimize/compress images
+  - [x] Optimize/compress images
   - [ ] Reach Lighthouse 90+ across all categories
   - [ ] Add meta tags and Open Graph/Twitter assets
   - [ ] Add the favicon and `robots.txt`

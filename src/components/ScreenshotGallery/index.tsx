@@ -66,6 +66,8 @@ export function ScreenshotGallery({ screenshots }: ScreenshotGalleryProps) {
                 alt={screenshot.alt[locale]}
                 width={screenshot.w}
                 height={screenshot.h}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </button>
