@@ -2,6 +2,9 @@ export type Locale = 'en' | 'es'
 
 export const strings: Record<Locale, Record<string, string>> = {
   en: {
+    'site.title': 'Alex Luque Reigal - Portfolio',
+    'site.description':
+      'Mobile engineer with 5+ years of Flutter who ships real apps to real players: streaming, subscriptions, offline games.',
     'about.bio.readMore': 'Read more ↓',
     'about.bio.readLess': 'Read less ↑',
     'about.mobile.label': 'About me',
@@ -65,6 +68,9 @@ export const strings: Record<Locale, Record<string, string>> = {
     'entry.screenshot.close': 'Close screenshot',
   },
   es: {
+    'site.title': 'Portfolio de Alex Luque Reigal',
+    'site.description':
+      'Ingeniero móvil con más de 5 años de Flutter que publica apps reales para jugadores reales: streaming, suscripciones, juegos offline.',
     'about.bio.readMore': 'Leer más ↓',
     'about.bio.readLess': 'Leer menos ↑',
     'about.mobile.label': 'Sobre mí',

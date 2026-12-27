@@ -110,7 +110,7 @@ Work in milestones and commit after each. Tick items as they are done.
 - [ ] Performance and SEO
   - [x] Optimize/compress images
   - [x] Reach Lighthouse 90+ across all categories
-  - [ ] Add meta tags and Open Graph/Twitter assets
+  - [x] Add meta tags and Open Graph/Twitter assets
   - [ ] Add the favicon and `robots.txt`
 - [ ] Edge cases
   - [ ] Verify 320px width

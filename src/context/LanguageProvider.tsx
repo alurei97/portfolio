@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { LanguageContext } from './LanguageContext'
 import { type Locale, strings } from '../i18n/strings'
+import { updateMetadata } from '../lib/updateMetadata'
 
 function getInitialLocale(): Locale {
   try {
@@ -17,6 +18,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    updateMetadata(locale)
     try {
       localStorage.setItem('locale', locale)
     } catch (error) {
