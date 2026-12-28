@@ -118,7 +118,7 @@ export function TimelineCard({
     >
       <div className={contentClassName}>
         <span
-          className={`${titleClassName} whitespace-pre-line font-bold leading-tight`}
+          className={`${titleClassName} whitespace-pre-line font-bold leading-tight wrap-anywhere`}
         >
           {parsedCardTitle}
         </span>

@@ -115,8 +115,8 @@ Work in milestones and commit after each. Tick items as they are done.
 - [ ] Edge cases
   - [x] Verify 320px width
   - [x] Verify long Spanish strings
-  - [ ] Verify entries without screenshots
-  - [ ] Verify very long titles
+  - [x] Verify entries without screenshots
+  - [x] Verify very long titles
   - [ ] Quality gate passed
 
 **M7 — Deploy**

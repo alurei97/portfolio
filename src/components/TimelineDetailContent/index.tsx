@@ -15,6 +15,7 @@ interface TimelineDetailContentProps {
 const overlapButtonClassName = [
   'rounded-full bg-detail-pill px-2 py-1 text-xs font-semibold text-detail-summary',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text',
+  'max-w-full wrap-anywhere',
 ].join(' ')
 
 export function TimelineDetailContent({
@@ -76,7 +77,7 @@ export function TimelineDetailContent({
         <span aria-hidden="true">{typeDetails.icon} </span>
         {t(`entry.type.${entry.type}`)}
       </p>
-      <h2 id={headingId} className="mt-1 text-lg leading-tight font-semibold">
+      <h2 id={headingId} className="mt-1 text-lg leading-tight font-semibold wrap-anywhere">
         {entry.title[locale]}
       </h2>
       {entry.org && (

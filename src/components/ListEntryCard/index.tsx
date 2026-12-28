@@ -66,7 +66,9 @@ export function ListEntryCard({
       <span className={`text-xs font-semibold uppercase ${details.text}`}>
         {details.icon} {t(`entry.type.${entry.type}`)}
       </span>
-      <span className="mt-1 block font-semibold">{entry.title[locale]}</span>
+      <span className="mt-1 block font-semibold wrap-anywhere">
+        {entry.title[locale]}
+      </span>
       <span className="mt-1 block line-clamp-2 text-sm italic text-muted-text">
         {description}
       </span>

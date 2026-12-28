@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/LanguageContext'
 
 const jumpListClassName = [
   'themed-scrollbar absolute top-full left-0 z-30',
-  'mt-2 max-h-80 min-w-64 overflow-auto rounded-xl',
+  'mt-2 max-h-80 w-64 overflow-auto rounded-xl',
   'border border-border bg-card-bg p-2 shadow-lg',
 ].join(' ')
 
@@ -112,7 +112,7 @@ export function SelectionNavigation({
                 onClick={() => {
                   selectEntry(entry.id)
                 }}
-                className="min-h-11 w-full rounded-lg px-3 text-left hover:bg-page-bg aria-[current=true]:font-semibold"
+                className="min-h-11 w-full rounded-lg px-3 text-left wrap-anywhere hover:bg-page-bg aria-current:font-semibold"
               >
                 {entry.title[locale]}
               </button>
