@@ -90,10 +90,10 @@ npm run preview
 ## Deployment
 
 The site is hosted on GitHub Pages at `/portfolio/`. The
-[`Deploy`](.github/workflows/deploy.yml) workflow runs manually through
-GitHub Actions, checks the project and publishes the `dist/` build. Its push
-trigger is currently disabled; select **Actions → Deploy → Run workflow** to
-publish. The base path is configured in [`vite.config.ts`](vite.config.ts).
+[`Deploy`](.github/workflows/deploy.yml) workflow runs on pushes to `main`,
+checks the project and publishes the `dist/` build. It can also be started
+manually through **Actions → Deploy → Run workflow**. The base path is
+configured in [`vite.config.ts`](vite.config.ts).
 
 ## License
 
