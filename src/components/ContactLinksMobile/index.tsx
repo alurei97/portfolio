@@ -4,7 +4,7 @@ import { EmailCopyButton } from '../EmailCopyButton'
 import { ProfileIcon } from '../ProfileIcon'
 
 const iconButtonClassName = [
-  'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg',
+  'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg max-[420px]:flex-1',
   'border border-border text-text transition-colors hover:bg-card-bg',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text',
 ].join(' ')
@@ -14,8 +14,11 @@ export function ContactLinksMobile() {
     useContactLinks()
 
   return (
-    <section aria-label={t('about.contact.label')} className="flex gap-2">
-      <div className="relative flex min-w-0 flex-1">
+    <section
+      aria-label={t('about.contact.label')}
+      className="flex flex-wrap gap-2 min-[420px]:flex-nowrap"
+    >
+      <div className="relative flex min-w-0 flex-1 max-[420px]:basis-full">
         <p
           aria-live="polite"
           className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-sm text-muted-text"

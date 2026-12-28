@@ -113,8 +113,8 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Add meta tags and Open Graph/Twitter assets
   - [x] Add the favicon and `robots.txt`
 - [ ] Edge cases
-  - [ ] Verify 320px width
-  - [ ] Verify long Spanish strings
+  - [x] Verify 320px width
+  - [x] Verify long Spanish strings
   - [ ] Verify entries without screenshots
   - [ ] Verify very long titles
   - [ ] Quality gate passed
