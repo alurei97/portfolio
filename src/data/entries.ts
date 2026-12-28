@@ -911,6 +911,10 @@ export const entries: Entry[] = [
       'Virtual and Augmented Reality Programming for 5G',
       'Programación realidad virtual y realidad aumentada aplicables en entornos 5G',
     ),
+    cardTitle: t(
+      'VR and AR for 5G',
+      'VR y AR para 5G',
+    ),
     org: same('Integra Conocimiento e Innovación S.L.'),
     start: '2027-01',
     end: '2027-02',

@@ -124,15 +124,15 @@ Work in milestones and commit after each. Tick items as they are done.
 - [x] Deployment pipeline
   - [x] Configure GitHub Pages or the selected hosting provider
   - [x] Make the deploy workflow green on `main`
-- [ ] Live verification
+- [x] Live verification
   - [x] Verify the live URL and HTTPS
-  - [ ] Verify EN/ES on the deployed site
-  - [ ] Verify light/dark on a real phone
-- [ ] Profile links
-  - [ ] Add the URL to LinkedIn
-  - [ ] Add the URL to the CV
-  - [ ] Add the URL to the GitHub profile README
-  - [ ] Quality gate passed
+  - [x] Verify EN/ES on the deployed site
+  - [x] Verify light/dark on a real phone
+- [x] Profile links
+  - [x] Add the URL to LinkedIn
+  - [x] Add the URL to the CV
+  - [x] Add the URL to the GitHub profile README
+  - [x] Quality gate passed
 
 ## 1. Goal and context
 
