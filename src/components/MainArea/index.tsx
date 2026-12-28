@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { entries } from '../../data/entries'
 import { useTimelineAutoPan } from '../../hooks/useTimelineAutoPan'
@@ -8,6 +8,7 @@ import { TimelineDetail } from '../TimelineDetail'
 import { MobileDetailSheet } from '../MobileDetailSheet'
 import { ListView } from '../ListView'
 import { ViewSwitcher, type ViewMode } from '../ViewSwitcher'
+import { useDesktopListSelection } from './useDesktopListSelection'
 
 const mainAreaClassName = [
   'themed-scrollbar min-w-0',
@@ -51,31 +52,7 @@ export function MainArea({
   useTimelineAutoPan(selectedEntryId, timelineContainerRef)
   const selectedEntry = entries.find((entry) => entry.id === selectedEntryId)
   const orderedEntries = selectedEntry ? orderEntries(entries) : []
-
-  useEffect(() => {
-    const desktopMediaQuery = window.matchMedia('(min-width: 768px)')
-
-    function selectFirstEntryForDesktopList() {
-      if (view !== 'list' || selectedEntryId || !desktopMediaQuery.matches) {
-        return
-      }
-
-      const ordered = orderEntries(entries)
-      if (ordered[0]) {
-        onSelectEntry(ordered[0].id)
-      }
-    }
-
-    selectFirstEntryForDesktopList()
-    desktopMediaQuery.addEventListener('change', selectFirstEntryForDesktopList)
-
-    return () => {
-      desktopMediaQuery.removeEventListener(
-        'change',
-        selectFirstEntryForDesktopList,
-      )
-    }
-  }, [onSelectEntry, selectedEntryId, view])
+  useDesktopListSelection(view, selectedEntryId, onSelectEntry)
 
   function changeView(nextView: ViewMode) {
     setView(nextView)

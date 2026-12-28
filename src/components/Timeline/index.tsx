@@ -42,9 +42,9 @@ export function Timeline({ selectedEntryId, onSelectEntry }: TimelineProps) {
         >
           {range.years.map(({ year, top }) => (
             <span
-              className="absolute right-0 border-t border-border pr-2 pt-1"
+              className="absolute right-0 w-8.5 border-t border-border pr-2 pt-1"
               key={year}
-              style={{ top, width: 34 }}
+              style={{ top }}
             >
               {year}
             </span>

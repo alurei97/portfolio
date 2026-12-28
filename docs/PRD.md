@@ -112,12 +112,12 @@ Work in milestones and commit after each. Tick items as they are done.
   - [x] Reach Lighthouse 90+ across all categories
   - [x] Add meta tags and Open Graph/Twitter assets
   - [x] Add the favicon and `robots.txt`
-- [ ] Edge cases
+- [x] Edge cases
   - [x] Verify 320px width
   - [x] Verify long Spanish strings
   - [x] Verify entries without screenshots
   - [x] Verify very long titles
-  - [ ] Quality gate passed
+  - [x] Quality gate passed
 
 **M7 — Deploy**
 
