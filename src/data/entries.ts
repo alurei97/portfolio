@@ -393,13 +393,12 @@ export const entries: Entry[] = [
   {
     id: "quest-log",
     type: "sidequest",
-    status: "ongoing",
-    // status: "completed",
+    status: "done",
     title: t("Quest Log — this portfolio", "Quest Log — este portfolio"),
     cardTitle: t("Quest Log", "Quest Log"),
     org: same("React / TypeScript"),
     start: "2026-12",
-    // end: "2026-12",
+    end: "2026-12",
     tagline: t(
       "A portfolio entry about the portfolio. To understand it, see: this entry.",
       "Una entrada del portfolio sobre el portfolio. Para entenderla, consulta: esta entrada.",
@@ -891,12 +890,12 @@ export const entries: Entry[] = [
     start: '2026-10',
     end: '2026-12',
     tagline: t(
-      'Currently leveling up: IoT for smart cities over 5G.',
-      'Subiendo de nivel ahora mismo: IoT para ciudades inteligentes sobre 5G.',
+      'IoT for smart cities over 5G.',
+      'IoT para ciudades inteligentes sobre 5G.',
     ),
     summary: t(
-      'Currently studying how connected devices and 5G power smart-city services, with hands-on labs on an Arduino ESP32 WROVER module.',
-      'Estudio cómo los dispositivos conectados y el 5G impulsan los servicios de las ciudades inteligentes, con prácticas en un módulo Arduino ESP32 WROVER.',
+      'How connected devices and 5G power smart-city services, with hands-on labs on an Arduino ESP32 WROVER module.',
+      'Cómo los dispositivos conectados y el 5G impulsan los servicios de las ciudades inteligentes, con prácticas en un módulo Arduino ESP32 WROVER.',
     ),
     highlights: {
       en: ['Hands-on labs with an Arduino ESP32 WROVER module.'],
@@ -904,4 +903,29 @@ export const entries: Entry[] = [
     },
     tech: { legendary: ['Arduino', 'ESP32'], common: ['IoT', '5G'] },
   },
+  {
+    id: 'vr-ar-5g',
+    type: 'training',
+    status: 'planned',
+    title: t(
+      'Virtual and Augmented Reality Programming for 5G',
+      'Programación realidad virtual y realidad aumentada aplicables en entornos 5G',
+    ),
+    org: same('Integra Conocimiento e Innovación S.L.'),
+    start: '2027-01',
+    end: '2027-02',
+    tagline: t(
+      'Currently leveling up: VR and AR for 5G.',
+      'Subiendo de nivel ahora mismo: VR y AR para 5G.',
+    ),
+    summary: t(
+      'VR and AR programming for 5G',
+      'Programación de VR y AR aplicables en entornos 5G',
+    ),
+    highlights: {
+      en: ['Hands-on labs with an Arduino ESP32 WROVER module.'],
+      es: ['Prácticas con un módulo Arduino ESP32 WROVER.'],
+    },
+    tech: { legendary: ['Arduino', 'ESP32'], common: ['IoT', '5G'] },
+  }
 ] satisfies Entry[]
