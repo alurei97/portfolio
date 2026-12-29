@@ -40,7 +40,7 @@ describe('TimelineDetail', () => {
     expect(html).toContain(entry.tech.legendary[0])
     expect(html).toContain(entry.tech.common[0])
     expect(html).toContain('data-selection-controls="true"')
-    expect(html).toContain('aria-label="↔ At the same time: Pitbox Wall"')
+    expect(html).toContain('aria-label="↔ At the same time: Pitbox Wall - F1 race weekend companion"')
   })
 
   it('exposes the timeline drawer as a named non-modal dialog', () => {

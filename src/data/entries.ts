@@ -390,11 +390,40 @@ export const entries: Entry[] = [
   //     common: [],
   //   },
   // },
+   {
+    id: "tripboard",
+    type: "sidequest",
+    status: "planned",
+    title: t("Tripboard - Trip planner for groups", "Tripboard - Planificador de viajes para grupos"),
+    cardTitle: t("Tripboard", "Tripboard"),
+    org: same("Kotlin · Spring Boot"),
+    start: "2027-01",
+    tagline: t(
+      "An app to plan trips with friends and family, with a shared itinerary and budgeting.",
+      "Una app para planificar viajes con amigos y familia, con itinerario compartido y presupuesto.",
+    ),
+    summary: t(
+      "",
+      "",
+    ),
+    cardSummary: t(
+      "Trip planner for groups",
+      "Planificador de viajes para grupos",
+    ),
+    highlights: {
+      en: [],
+      es: [],
+    },
+    tech: {
+      legendary: ["Kotlin", "Jetpack Compose","Spring Boot"],
+      common: [],
+    },
+  },
   {
     id: "quest-log",
     type: "sidequest",
     status: "done",
-    title: t("Quest Log — this portfolio", "Quest Log — este portfolio"),
+    title: t("Quest Log - this portfolio", "Quest Log - este portfolio"),
     cardTitle: t("Quest Log", "Quest Log"),
     org: same("React / TypeScript"),
     start: "2026-12",
@@ -429,17 +458,55 @@ export const entries: Entry[] = [
       legendary: ["React", "TypeScript"],
       common: ["Vite", "Tailwind CSS", "Vitest", "GitHub Actions", "i18n (EN/ES)", "CSS variables theming"],
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/quest-01.webp`,
+        alt: {
+          en: "Quest Log desktop timeline in the dark theme",
+          es: "Cronología de Quest Log en escritorio con el tema oscuro",
+        },
+        w: 1440,
+        h: 900,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/quest-02.webp`,
+        alt: {
+          en: "Quest Log detail panel beside the timeline in the light theme",
+          es: "Panel de detalle de Quest Log junto a la cronología con el tema claro",
+        },
+        w: 1440,
+        h: 900,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/quest-03.webp`,
+        alt: {
+          en: "Quest Log card list on mobile",
+          es: "Lista de tarjetas de Quest Log en móvil",
+        },
+        w: 780,
+        h: 1688,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/quest-04.webp`,
+        alt: {
+          en: "Quest Log entry detail on mobile",
+          es: "Detalle de una entrada de Quest Log en móvil",
+        },
+        w: 780,
+        h: 1688,
+      },
+    ],
   },
   {
     id: 'nani',
     type: 'sidequest',
     status: 'done',
     title: t(
-      'Nani? — Anime Randomizer & Tracker',
-      'Nani? — Aleatorizador y seguimiento de anime',
+      'Nani? - Anime Randomizer & Tracker',
+      'Nani? - Aleatorizador y seguimiento de anime',
     ),
     cardTitle: t('Nani?', 'Nani?'),
-    org: same('React Native / Expo'),
+    org: same('React Native · Expo'),
     start: '2026-10',
     end: '2026-11',
     tagline: t(
@@ -534,8 +601,12 @@ export const entries: Entry[] = [
     id: 'pitbox-wall',
     type: 'sidequest',
     status: 'done',
-    title: same('Pitbox Wall'),
-    org: same('Flutter · Android/iOS'),
+    title: t(
+      'Pitbox Wall - F1 race weekend companion',
+      'Pitbox Wall - Compañero para los fines de semana de F1',
+    ),
+    cardTitle: same('Pitbox Wall'),
+    org: same('Flutter'),
     start: '2026-09',
     end: '2026-09',
     tagline: t(
@@ -627,7 +698,11 @@ export const entries: Entry[] = [
     id: 'fliou-fliou',
     type: 'sidequest',
     status: 'done',
-    title: same('Fliou Fliou'),
+    title: t(
+      'Fliou Fliou - Offline card game against AI',
+      'Fliou Fliou - Juego de cartas offline contra la IA',
+    ),
+    cardTitle: same('Fliou Fliou'),
     org: same('Flutter'),
     start: '2026-07',
     end: '2026-08',
@@ -702,7 +777,11 @@ export const entries: Entry[] = [
     id: 'flame-arcade',
     type: 'sidequest',
     status: 'done',
-    title: same('Ballz Grabber'),
+    title: t(
+      'Ballz Grabber - Tiny arcade game',
+      'Ballz Grabber - Pequeño juego arcade',
+    ),
+    cardTitle: same('Ballz Grabber'),
     org: same('Flutter · Flame'),
     start: '2025-01',
     end: '2025-01',
@@ -728,13 +807,46 @@ export const entries: Entry[] = [
     links: {
       github: 'https://github.com/alurei97/ballz_grabber',
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/ballz-01.webp`,
+        alt: {
+          en: 'Ballz Grabber home screen with instructions and Play button',
+          es: 'Pantalla de inicio de Ballz Grabber con las instrucciones y el botón de jugar',
+        },
+        w: 840,
+        h: 1800,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/ballz-02.webp`,
+        alt: {
+          en: 'Ballz Grabber gameplay with falling balls, paddle and score',
+          es: 'Partida de Ballz Grabber con bolas cayendo, la paleta y la puntuación',
+        },
+        w: 840,
+        h: 1800,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/ballz-03.webp`,
+        alt: {
+          en: 'Ballz Grabber game over screen with the final score',
+          es: 'Pantalla de fin de partida de Ballz Grabber con la puntuación final',
+        },
+        w: 840,
+        h: 1800,
+      },
+    ],
   },
   {
     id: 'alertivity',
     type: 'sidequest',
     status: 'done',
-    title: t('Alertivity', 'Alertivity'),
-    org: t("Bachelor's thesis", 'Trabajo de Fin de Grado'),
+    title: t(
+      'Alertivity - Outdoor safety alerts app',
+      'Alertivity - App de alertas de seguridad al aire libre',
+    ),
+    cardTitle: same('Alertivity'),
+    org: same('Android · Java'),
     start: '2019-02',
     end: '2019-10',
     tagline: t(
@@ -775,6 +887,44 @@ export const entries: Entry[] = [
       github: 'https://github.com/alurei97/Alertivity/releases',
       demo: 'https://youtu.be/4ikQq9jpu2w',
     },
+    screenshots: [
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/alertivity-01.webp`,
+        alt: {
+          en: 'Alertivity map with a loaded route, ready to start',
+          es: 'Mapa de Alertivity con una ruta cargada, lista para empezar',
+        },
+        w: 540,
+        h: 1080,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/alertivity-02.webp`,
+        alt: {
+          en: 'Alertivity route in progress, timing how long the user has stayed still',
+          es: 'Ruta en curso en Alertivity, midiendo el tiempo que el usuario lleva quieto',
+        },
+        w: 720,
+        h: 1440,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/alertivity-03.webp`,
+        alt: {
+          en: 'Alertivity notification warning that the route time is running out',
+          es: 'Notificación de Alertivity avisando de que se acaba el tiempo de la ruta',
+        },
+        w: 540,
+        h: 1080,
+      },
+      {
+        src: `${import.meta.env.BASE_URL}screenshots/alertivity-04.webp`,
+        alt: {
+          en: 'Alertivity dialog to set the estimated route duration',
+          es: 'Diálogo de Alertivity para indicar la duración estimada de la ruta',
+        },
+        w: 540,
+        h: 1080,
+      },
+    ],
   },
 
   // ───────────────────────── Training ─────────────────────────
